@@ -13,7 +13,10 @@
 //       Registers and uploads every circuit that is not finalized
 //       (ensureCompDef resumes interrupted uploads).
 //
-// Names and accounts match target/idl/walnut.json: `init_lending_pool(
+// The IDL is target/idl/walnut.json, or WALNUT_IDL when set. For the slim
+// mainnet program set WALNUT_IDL=artifacts/mainnet/walnut.json.
+//
+// Names and accounts match the IDL: `init_lending_pool(
 // max_price_age_seconds, oracle, feed_id)` with accounts admin, market,
 // lending_pool, usdc_vault, system_program.
 
@@ -25,7 +28,7 @@ import {
 import { PublicKey } from "@solana/web3.js";
 import { createContext, resolveOptions } from "../bench/config.ts";
 import type { BenchContext } from "../bench/config.ts";
-import { ensureCompDef, type InitCompDefBuilder } from "../bench/program.ts";
+import { compDefInitializer, ensureCompDef } from "../bench/program.ts";
 import { PYTH_FEED_IDS, LAUNCH_ORACLE_PARAMS } from "../src/oracle.ts";
 import { compDefOffsetOf } from "../src/pda.ts";
 
@@ -233,14 +236,10 @@ async function compDefs(ctx: BenchContext, mode: string): Promise<void> {
       console.log(`comp def ${circuit}: finalized, skipping`);
       continue;
     }
-    const methods = ctx.program.methods as unknown as Record<
-      string,
-      (() => InitCompDefBuilder) | undefined
-    >;
-    const init = methods[initName];
+    const init = compDefInitializer(ctx.program.methods, circuit, initName);
     if (init === undefined) {
       throw new Error(
-        `IDL has no instruction ${initName} (see target/idl/walnut.json)`,
+        `IDL has neither ${initName} nor initCompDef (see WALNUT_IDL)`,
       );
     }
     const result = await ensureCompDef(
@@ -248,7 +247,7 @@ async function compDefs(ctx: BenchContext, mode: string): Promise<void> {
       ctx.programId,
       ctx.repoRoot,
       circuit,
-      init.call(ctx.program.methods),
+      init,
       ctx.payer,
     );
     console.log(`comp def ${circuit}: ${result}`);

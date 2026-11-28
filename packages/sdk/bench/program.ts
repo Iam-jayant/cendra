@@ -71,9 +71,15 @@ export interface SpikePositionAccount {
   revision: BN;
 }
 
-/** Load the camelCase IDL from target/idl/walnut.json at runtime. */
+/**
+ * Load the IDL at runtime: `WALNUT_IDL` (a path, relative to the repo root)
+ * when set, such as the slim mainnet IDL, else target/idl/walnut.json.
+ */
 export function loadWalnutIdl(repoRoot: string): anchor.Idl {
-  const idlPath = path.join(repoRoot, "target", "idl", "walnut.json");
+  const override = process.env["WALNUT_IDL"];
+  const idlPath = override
+    ? path.resolve(repoRoot, override)
+    : path.join(repoRoot, "target", "idl", "walnut.json");
   if (!fs.existsSync(idlPath)) {
     throw new Error(
       `Walnut IDL not found at ${idlPath}. Build the program first ` +
@@ -81,6 +87,29 @@ export function loadWalnutIdl(repoRoot: string): anchor.Idl {
     );
   }
   return JSON.parse(fs.readFileSync(idlPath, "utf8")) as anchor.Idl;
+}
+
+/**
+ * The call that registers `circuit`'s computation definition. The default
+ * build, and the program on devnet today, have one initializer per circuit
+ * (`perCircuit`). The slim mainnet build has only `init_comp_def`, which takes
+ * the circuit as an enum variant. Returns undefined when the IDL has neither.
+ */
+export function compDefInitializer(
+  methods: object,
+  circuit: string,
+  perCircuit: string,
+): InitCompDefBuilder | undefined {
+  const all = methods as Record<
+    string,
+    ((...args: unknown[]) => InitCompDefBuilder) | undefined
+  >;
+  const own = all[perCircuit];
+  if (own !== undefined) return own.call(methods);
+  const variant = circuit.replace(/_([a-z])/g, (_, c: string) =>
+    c.toUpperCase(),
+  );
+  return all["initCompDef"]?.call(methods, { [variant]: {} });
 }
 
 /** Construct the generic program and its typed method facade. */
