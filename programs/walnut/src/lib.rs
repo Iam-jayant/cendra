@@ -188,9 +188,76 @@ macro_rules! circuit_source {
     };
 }
 
+/// A circuit of the confidential path, as `init_comp_def` selects it.
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CompDefCircuit {
+    InitPoolState,
+    InitPositionState,
+    ShieldCredit,
+    Unshield,
+    RotatePositionKey,
+    LendOp,
+    DisclosePosition,
+    PoolOp,
+    PositionPrivate,
+    LiquidatePool,
+    PoolBand,
+}
+
+/// Registers `circuit` through the accounts struct annotated for it, so the
+/// offset, signature, size and weight still come from that circuit's build
+/// artifacts. The caller only picks the circuit; it cannot choose any of them.
+/// The Arcium program rejects a `comp_def_account` that is not the PDA of the
+/// selected circuit's offset.
+fn register_comp_def(accounts: &InitCompDef<'_>, circuit: CompDefCircuit) -> Result<()> {
+    macro_rules! register {
+        ($descriptor:ident, $name:tt) => {
+            init_computation_def(
+                &$descriptor {
+                    payer: accounts.payer.clone(),
+                    mxe_account: accounts.mxe_account.clone(),
+                    comp_def_account: accounts.comp_def_account.clone(),
+                    address_lookup_table: accounts.address_lookup_table.clone(),
+                    lut_program: accounts.lut_program.clone(),
+                    arcium_program: accounts.arcium_program.clone(),
+                    system_program: accounts.system_program.clone(),
+                },
+                circuit_source!($name),
+            )
+        };
+    }
+    match circuit {
+        CompDefCircuit::InitPoolState => register!(InitPoolStateCompDef, "init_pool_state"),
+        CompDefCircuit::InitPositionState => {
+            register!(InitPositionStateCompDef, "init_position_state")
+        }
+        CompDefCircuit::ShieldCredit => register!(InitShieldCreditCompDef, "shield_credit"),
+        CompDefCircuit::Unshield => register!(InitUnshieldCompDef, "unshield"),
+        CompDefCircuit::RotatePositionKey => {
+            register!(InitRotatePositionKeyCompDef, "rotate_position_key")
+        }
+        CompDefCircuit::LendOp => register!(InitLendOpCompDef, "lend_op"),
+        CompDefCircuit::DisclosePosition => {
+            register!(InitDisclosePositionCompDef, "disclose_position")
+        }
+        CompDefCircuit::PoolOp => register!(InitPoolOpCompDef, "pool_op"),
+        CompDefCircuit::PositionPrivate => {
+            register!(InitPositionPrivateCompDef, "position_private")
+        }
+        CompDefCircuit::LiquidatePool => register!(InitLiquidatePoolCompDef, "liquidate_pool"),
+        CompDefCircuit::PoolBand => register!(InitPoolBandCompDef, "pool_band"),
+    }
+}
+
 #[arcium_program]
 pub mod walnut {
     use super::*;
+
+    /// Registers the computation definition of one confidential-path circuit
+    /// with the MXE. Replaces one initializer per circuit in the mainnet build.
+    pub fn init_comp_def(ctx: Context<InitCompDef>, circuit: CompDefCircuit) -> Result<()> {
+        register_comp_def(ctx.accounts, circuit)
+    }
 
     #[cfg(feature = "legacy")]
     /// Registers the `add_together` computation definition with the MXE.
@@ -915,6 +982,7 @@ pub mod walnut {
         decrease_caps_handler(ctx, change)
     }
 
+    #[cfg(feature = "legacy")]
     /// Registers the `init_pool_state` computation definition with the MXE.
     pub fn init_pool_state_comp_def(ctx: Context<InitPoolStateCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("init_pool_state"))?;
@@ -986,6 +1054,7 @@ pub mod walnut {
 
     // ---- Task 5.1: production Position initialization ---------------------
 
+    #[cfg(feature = "legacy")]
     /// Registers the `init_position_state` computation definition with the MXE.
     pub fn init_position_state_comp_def(ctx: Context<InitPositionStateCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("init_position_state"))?;
@@ -1264,6 +1333,7 @@ pub mod walnut {
 
     // ---- Task 5.3: shield --------------------------------------------------
 
+    #[cfg(feature = "legacy")]
     /// Registers the `shield_credit` computation definition with the MXE.
     pub fn init_shield_credit_comp_def(ctx: Context<InitShieldCreditCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("shield_credit"))?;
@@ -1567,6 +1637,7 @@ pub mod walnut {
 
     // ---- Task 5.4: unshield ------------------------------------------------
 
+    #[cfg(feature = "legacy")]
     /// Registers the `unshield` computation definition with the MXE.
     pub fn init_unshield_comp_def(ctx: Context<InitUnshieldCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("unshield"))?;
@@ -2001,6 +2072,7 @@ pub mod walnut {
 
     // ---- Task 5.5: production Viewing Key rotation -------------------------
 
+    #[cfg(feature = "legacy")]
     /// Registers the `rotate_position_key` computation definition with the MXE.
     pub fn init_rotate_position_key_comp_def(
         ctx: Context<InitRotatePositionKeyCompDef>,
@@ -2200,12 +2272,14 @@ pub mod walnut {
         init_lending_pool_handler(ctx, max_price_age_seconds, oracle, feed_id)
     }
 
+    #[cfg(feature = "legacy")]
     /// Registers the `lend_op` computation definition with the MXE.
     pub fn init_lend_op_comp_def(ctx: Context<InitLendOpCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("lend_op"))?;
         Ok(())
     }
 
+    #[cfg(feature = "legacy")]
     /// Registers the `disclose_position` computation definition with the MXE.
     pub fn init_disclose_position_comp_def(
         ctx: Context<InitDisclosePositionCompDef>,
@@ -3607,18 +3681,21 @@ pub mod walnut {
 
     // ---- walnut-private (ADR-0004): encrypted-amount operations -------------
 
+    #[cfg(feature = "legacy")]
     /// Registers the `pool_op` computation definition.
     pub fn init_pool_op_comp_def(ctx: Context<InitPoolOpCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("pool_op"))?;
         Ok(())
     }
 
+    #[cfg(feature = "legacy")]
     /// Registers the `position_private` computation definition.
     pub fn init_position_private_comp_def(ctx: Context<InitPositionPrivateCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("position_private"))?;
         Ok(())
     }
 
+    #[cfg(feature = "legacy")]
     /// Registers the `liquidate_pool` computation definition.
     pub fn init_liquidate_pool_comp_def(ctx: Context<InitLiquidatePoolCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("liquidate_pool"))?;
@@ -4236,6 +4313,7 @@ pub mod walnut {
         abandon_private_op_handler(ctx)
     }
 
+    #[cfg(feature = "legacy")]
     /// Registers the `pool_band` computation definition.
     pub fn init_pool_band_comp_def(ctx: Context<InitPoolBandCompDef>) -> Result<()> {
         init_computation_def(ctx.accounts, circuit_source!("pool_band"))?;
@@ -4864,6 +4942,27 @@ pub struct ShieldCreditCallback<'info> {
     /// The attempt's Operation Intent; `classify_callback` verifies it.
     #[account(mut)]
     pub operation_intent: Box<Account<'info, OperationIntent>>,
+}
+
+/// Accounts of `init_comp_def`: the set every per-circuit initializer uses.
+#[derive(Accounts)]
+pub struct InitCompDef<'info> {
+    #[account(mut)]
+    pub payer: Signer<'info>,
+    #[account(mut, address = derive_mxe_pda!())]
+    pub mxe_account: Box<Account<'info, MXEAccount>>,
+    #[account(mut)]
+    /// CHECK: comp_def_account, checked by the arcium program against the
+    /// selected circuit's offset; not initialized yet
+    pub comp_def_account: UncheckedAccount<'info>,
+    #[account(mut, address = derive_mxe_lut_pda!(mxe_account.lut_offset_slot))]
+    /// CHECK: address_lookup_table, checked by the arcium program
+    pub address_lookup_table: UncheckedAccount<'info>,
+    #[account(address = LUT_PROGRAM_ID)]
+    /// CHECK: lut_program is the Address Lookup Table program
+    pub lut_program: UncheckedAccount<'info>,
+    pub arcium_program: Program<'info, Arcium>,
+    pub system_program: Program<'info, System>,
 }
 
 #[init_computation_definition_accounts("shield_credit", payer)]
