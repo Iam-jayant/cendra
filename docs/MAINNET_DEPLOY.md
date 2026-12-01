@@ -52,14 +52,29 @@ It writes `artifacts/mainnet/`: `walnut.so`, `walnut.json` (IDL) and
 `circuits/` with `SHA256SUMS`. It also overwrites `target/deploy/walnut.so`,
 so run `arcium build` again before devnet or localnet work.
 
+The program is compiled from a temporary copy of the workspace whose crate type
+is `cdylib` only, because Cargo skips link-time optimization for a crate that
+also builds as a library. The script stops if link-time optimization did not run
+or if the compiler reports any stack frame over the SBF limit. The compiler
+itself exits successfully on such a warning, so do not build the mainnet program
+any other way. `-Zfmt-debug=none` blanks `{:?}` output: a native
+`ProgramError` logs without its name. Error numbers and Anchor error names are
+unaffected. Sizes are in [`MAINNET_COST.md`](MAINNET_COST.md).
+
 Cargo features in `programs/walnut/Cargo.toml`:
 
 - `legacy` (default): the spike circuits, `position_op`, the public-amount
   `lend_op` and `liquidate`, the v1 supply flows, reserve withdrawal and empty
-  pool recovery. The mainnet build leaves it out (41 of 103 instructions).
-- `offchain-circuits`: each `init_*_comp_def` registers a release URL and
+  pool recovery, and the per-circuit `init_*_comp_def` instructions. The
+  mainnet build leaves it out (52 of 104 instructions).
+- `offchain-circuits`: comp def registration records a release URL and
   `circuit_hash!` instead of expecting an on-chain upload. The URL is set in the
   `circuit_source!` macro in `programs/walnut/src/lib.rs`.
+
+Both builds have `init_comp_def(circuit)`, which registers any of the 11 live
+circuits; it is the only initializer in the mainnet build. The caller picks the
+circuit. The program picks its signature, size, weight, URL and hash, and the
+Arcium program rejects a comp def account of another circuit.
 
 Kept: governance and pause controls, the balance flows (shield and unshield), the
 private pool, collateral and liquidation flows, health check, disclosure, key
@@ -126,8 +141,8 @@ curl -sL https://github.com/Iam-jayant/walnut-solana/releases/download/circuits-
 4. `arcium deploy --cluster-offset 2026 …` on mainnet, then check that the
    deployed program is the one in `artifacts/mainnet/`.
 5. Register the 11 comp defs, with the mainnet RPC and wallet configured:
-   `WALNUT_ALL_CIRCUITS=1 node packages/sdk/scripts/lend-deploy.ts comp-defs run`
-   (it reads the IDL from `target/idl/walnut.json`).
+   `WALNUT_ALL_CIRCUITS=1 WALNUT_IDL=artifacts/mainnet/walnut.json node packages/sdk/scripts/lend-deploy.ts comp-defs run`.
+   Set `WALNUT_IDL` for every deploy script against the mainnet program.
 6. Initialize the market, pool state and lending pool, then
    `lend-deploy.ts private-setup`. Market initialization has no mainnet script
    yet; today it lives in the devnet demo `balance-demo.ts`.

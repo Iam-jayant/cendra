@@ -11,7 +11,7 @@
 
 <br/>
 
-[![Solana Devnet](https://img.shields.io/badge/Solana-Devnet_live-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea?cluster=devnet)
+[![Public preview](https://img.shields.io/badge/Solana-Public_preview_·_test_funds-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea?cluster=devnet)
 [![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet_TBD-lightgrey?logo=solana&logoColor=black)](#8-addresses--revenue)
 [![Arcium MPC](https://img.shields.io/badge/Arcium_MPC-v0.16.0-FFD208?logoColor=black)](https://arcium.com)
 [![Anchor Framework](https://img.shields.io/badge/Anchor-v1.0.2-black)](https://anchor-lang.com)
@@ -131,7 +131,7 @@ Solvency is proven as a boolean predicate inside Arcium MPC circuits: *"is this 
 
 ## 7. Features
 
-Status on Solana Devnet today:
+Status in the public preview (test funds only):
 
 - ✅ **Shield / unshield** SOL and USDC into confidential balances
 - ✅ **Collateral management**: add and withdraw SOL collateral privately
@@ -153,19 +153,19 @@ Status on Solana Devnet today:
 
 ### Deployed addresses
 
-| Entity | Devnet (live) | Mainnet |
+| Entity | Public preview (test funds) | Mainnet |
 | :--- | :--- | :--- |
 | **Walnut program** | [`5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea?cluster=devnet) | `TBD` |
 | **Lending market** | [`Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr`](https://explorer.solana.com/address/Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr?cluster=devnet) | `TBD` |
-| **USDC mint** | [`GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT`](https://explorer.solana.com/address/GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT?cluster=devnet) (devnet test mint) | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (native USDC) |
+| **USDC mint** | [`GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT`](https://explorer.solana.com/address/GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT?cluster=devnet) (test mint) | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (native USDC) |
 | **Wrapped SOL mint** | `So11111111111111111111111111111111111111112` | `So11111111111111111111111111111111111111112` |
 | **wSOL vault** | [`8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP`](https://explorer.solana.com/address/8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP?cluster=devnet) | `TBD` |
 | **USDC vault** | [`4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ`](https://explorer.solana.com/address/4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ?cluster=devnet) | `TBD` |
 | **Treasury authority** | `TBD` | `TBD` |
 | **Treasury USDC account** | `TBD` | `TBD` |
-| **Arcium cluster offset** | `456` (shared devnet cluster) | `2026` |
+| **Arcium cluster offset** | `456` (shared preview cluster) | `2026` |
 
-> Mainnet rows marked `TBD` are filled in at launch. Devnet values come from [`config/networks/devnet.json`](config/networks/devnet.json).
+> Mainnet rows marked `TBD` are filled in at launch. Preview values come from the [network profile](config/networks/devnet.json).
 
 ### How Walnut earns revenue
 
@@ -185,7 +185,7 @@ Illustrative example at the 80% utilization kink with the launch rate curve (bor
 
 | Partner | How Walnut uses it |
 | :--- | :--- |
-| **[Arcium](https://arcium.com)** | MPC network. All private logic is written as Arcis circuits and executed by an Arcium MXE cluster (offset `456` on devnet, `2026` on mainnet). Arcium client `v0.16.0`. |
+| **[Arcium](https://arcium.com)** | MPC network. All private logic is written as Arcis circuits and executed by an Arcium MXE cluster (offset `456` in the preview, `2026` on mainnet). Arcium client `v0.16.0`. |
 | **[Pyth Network](https://pyth.network)** | SOL/USD price oracle for LTV, health checks and liquidations, with maximum age (60 s), confidence (2%) and sanity-clamp checks. |
 | **[Solana](https://solana.com) & [Anchor](https://anchor-lang.com)** | L1 settlement and the program framework (Anchor `1.0.2`). |
 | **Phantom, Solflare and other wallets** | Detected automatically through the Wallet Standard; no wallet-specific code needed. |
@@ -344,7 +344,7 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 | **Transparent Solana lenders** | Kamino, Jupiter Lend, Save, marginfi | No | Yes | Deep liquidity and strong integrations, but every position is public |
 | **Transparent EVM lenders** | Aave, Compound | No | No | Established, but public and on other chains |
 | **FHE-based confidential DeFi** | Zama, Fhenix | Yes | No (EVM) | Confidential lending and vaults on Ethereum using FHE; different chain and different cryptography |
-| **Early MPC / Arcium experiments** | Hackathon-stage private lending projects on Solana | Yes | Yes | Mostly prototypes; Walnut is deployed on devnet with a full app, SDK and CI |
+| **Early MPC / Arcium experiments** | Hackathon-stage private lending projects on Solana | Yes | Yes | Mostly prototypes; Walnut is live in public preview with a full app, SDK and CI |
 
 **Walnut's edge:** it is the combination of **Solana-native speed and cost**, **MPC-based privacy** (no single party can see plaintext), a **complete product** (app, SDK, tests, runbooks), and **selective disclosure** for compliance. Walnut doesn't need to beat incumbents on liquidity on day one; it serves users and sizes those markets can't serve because they are public.
 
@@ -352,7 +352,7 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 ## 13. Go to market
 
-1. **Devnet beta (now).** Open app and SDK, public demos, feedback from builders and the Arcium and Solana communities.
+1. **Public preview (now).** Test funds only. Open app and SDK, public demos, feedback from builders and the Arcium and Solana communities.
 2. **Mainnet launch.** Start with capped limits and conservative risk parameters, then raise caps as the system proves itself.
 3. **Private-first segments.** DAO treasuries, market makers and funds that can't use public lending today.
 4. **Integrations.** Wallets, portfolio apps and aggregators through the SDK; Arcium ecosystem partners.
@@ -373,7 +373,7 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 **Done**
 - [x] Anchor program with encrypted positions and optimistic locking
-- [x] 7 Arcis circuits registered on the Arcium devnet cluster
+- [x] 7 Arcis circuits registered on the Arcium preview cluster
 - [x] Lending pool with kinked rates, indexes and utilization bands
 - [x] Confidential borrow, repay, supply, withdraw, health check and liquidation
 - [x] Viewing Keys, key rotation and selective disclosure
@@ -403,21 +403,21 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 **Prerequisites:** Node.js 20 or newer, pnpm 9.15.9. To build the program and circuits you also need Linux or WSL2 with the pinned toolchain: Rust, Solana CLI 3.1.10, Anchor 1.0.2 and Arcium 0.16.0 (exact versions in [`toolchain.versions`](toolchain.versions), setup guide in [`docs/WSL2_SETUP.md`](docs/WSL2_SETUP.md)).
 
-**Web app (devnet):**
+**Web app (public preview):**
 
 ```bash
 git clone https://github.com/Iam-jayant/walnut-solana.git
 cd walnut-solana
 pnpm install
 
-# Optional: use your own RPC endpoint (defaults to the public devnet RPC)
+# Optional: use your own RPC endpoint (defaults to the public preview RPC)
 cp web/.env.example web/.env.local
 
 pnpm --filter @walnut/web dev
 # open http://localhost:3000
 ```
 
-Connect a Solana wallet set to **devnet**. Get devnet SOL from the [Solana faucet](https://faucet.solana.com).
+Connect a Solana wallet switched to the preview network and holding test funds.
 
 **Build program and circuits (Linux / WSL2):**
 
@@ -426,7 +426,7 @@ pnpm check:toolchain   # verify pinned versions
 pnpm build             # arcium build
 ```
 
-**Deploy to devnet and try the end-to-end demos:** follow [`docs/DEVNET_DEPLOY.md`](docs/DEVNET_DEPLOY.md), then:
+**Deploy to the preview network and try the end-to-end demos:** follow the [deployment guide](docs/DEVNET_DEPLOY.md), then:
 
 ```bash
 bash scripts/lend-devnet.sh                 # build, upgrade, init pool, register circuits (resumable)
@@ -469,8 +469,8 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs JS checks, Rust
 ├── web/                       # Next.js 16 web app and landing page
 ├── keeper/                    # Keeper scaffold (band refresh currently runs as a Vercel cron route in web/)
 ├── tests/                     # Anchor / Arcium integration tests
-├── scripts/                   # Toolchain checks, devnet deploy, test harnesses
-├── config/networks/           # Public network profiles (devnet)
+├── scripts/                   # Toolchain checks, deploy and test harnesses
+├── config/networks/           # Public network profiles
 ├── brand/                     # Logo, colours, X and social assets, usage rules
 ├── docs/                      # Specs, architecture, privacy and threat models, runbooks, ADRs (index: docs/README.md)
 ├── security/                  # Advisory exceptions
