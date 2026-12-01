@@ -2,14 +2,15 @@
 
 import React from "react";
 import { formatUnits } from "../lib/format.ts";
-import { USDC_DECIMALS } from "../lib/config.ts";
+import { PREVIEW_LABEL, USDC_DECIMALS } from "../lib/config.ts";
 import { useWalnut } from "./walnut-provider.tsx";
 import type { AppTab } from "./app-sidebar.tsx";
 
 const TAB_TITLES: Record<string, { title: string; subtitle: string }> = {
   dashboard: {
     title: "Dashboard",
-    subtitle: "Overview of your confidential portfolio, debt, and lending positions",
+    subtitle:
+      "Overview of your confidential portfolio, debt, and lending positions",
   },
   deposit: {
     title: "Deposit (Shield)",
@@ -29,23 +30,28 @@ const TAB_TITLES: Record<string, { title: string; subtitle: string }> = {
   },
   collateral: {
     title: "Manage Collateral",
-    subtitle: "Deposit and withdraw collateral backing your confidential borrowing",
+    subtitle:
+      "Deposit and withdraw collateral backing your confidential borrowing",
   },
   borrow: {
     title: "Borrow & Repay",
-    subtitle: "Confidential debt positions with private MPC solvency verification",
+    subtitle:
+      "Confidential debt positions with private MPC solvency verification",
   },
   supply: {
     title: "Supply & Earn",
-    subtitle: "Supply USDC to the lending pool to earn real-time APY with private shares",
+    subtitle:
+      "Supply USDC to the lending pool to earn real-time APY with private shares",
   },
   earn: {
     title: "Supply & Earn",
-    subtitle: "Supply USDC to the lending pool to earn real-time APY with private shares",
+    subtitle:
+      "Supply USDC to the lending pool to earn real-time APY with private shares",
   },
   activity: {
     title: "Activity",
-    subtitle: "Real-time Arcium MPC computation queue and Solana onchain operations",
+    subtitle:
+      "Real-time Arcium MPC computation queue and Solana onchain operations",
   },
   liquidations: {
     title: "Liquidations",
@@ -62,13 +68,18 @@ interface AppHeaderBarProps {
   onToggleSidebar?: () => void;
 }
 
-export function AppHeaderBar({ activeTab, onToggleSidebar }: AppHeaderBarProps) {
+export function AppHeaderBar({
+  activeTab,
+  onToggleSidebar,
+}: AppHeaderBarProps) {
   const { price } = useWalnut();
 
-  const tabInfo = TAB_TITLES[activeTab] ?? TAB_TITLES.dashboard ?? {
-    title: "Dashboard",
-    subtitle: "Overview of your confidential portfolio, debt, and lending positions",
-  };
+  const tabInfo = TAB_TITLES[activeTab] ??
+    TAB_TITLES.dashboard ?? {
+      title: "Dashboard",
+      subtitle:
+        "Overview of your confidential portfolio, debt, and lending positions",
+    };
   const usdc = (v: bigint) => formatUnits(v, USDC_DECIMALS);
 
   return (
@@ -109,10 +120,18 @@ export function AppHeaderBar({ activeTab, onToggleSidebar }: AppHeaderBarProps) 
           </div>
         </div>
 
-        {/* Clean, minimal Pyth Oracle SOL Price indicator */}
-        <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-black/[0.04] shadow-[0_2px_8px_rgba(0,0,0,0.02)] text-xs font-medium text-gray-600">
-          <span className="text-gray-400 font-normal">SOL:</span>
-          <span className="font-semibold text-black">${usdc(price.price)}</span>
+        <div className="flex flex-col items-end gap-1.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-semibold text-amber-900 text-center">
+            {PREVIEW_LABEL}
+          </span>
+
+          {/* Clean, minimal Pyth Oracle SOL Price indicator */}
+          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-black/[0.04] shadow-[0_2px_8px_rgba(0,0,0,0.02)] text-xs font-medium text-gray-600">
+            <span className="text-gray-400 font-normal">SOL:</span>
+            <span className="font-semibold text-black">
+              ${usdc(price.price)}
+            </span>
+          </div>
         </div>
       </div>
     </header>

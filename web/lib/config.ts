@@ -1,8 +1,12 @@
-// Public configuration of the Walnut devnet deployment. No secrets live here.
+// Public configuration of the Walnut public preview deployment. No secrets live here.
 import { PublicKey } from "@solana/web3.js";
 
 export const NETWORK = "devnet";
 export const NETWORK_LABEL = "Solana";
+/** Shown wherever the app names its network: the funds here have no value. */
+export const PREVIEW_LABEL = "Public preview · test funds only";
+/** The mainnet program address. Replace when it is deployed. */
+export const MAINNET_PROGRAM_ADDRESS = "TBD";
 export const PROGRAM_ID = new PublicKey(
   "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
 );

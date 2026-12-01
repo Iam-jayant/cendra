@@ -96,7 +96,7 @@ export function CodeTerminal() {
               <div className="table w-full">
                 <div className="table-row">
                   <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px] w-8">1</span>
-                  <span className="table-cell text-[#6B7280]">// Confidential lending on Solana Devnet via Arcium MPC</span>
+                  <span className="table-cell text-[#6B7280]">// Confidential lending on Solana via Arcium MPC</span>
                 </div>
                 <div className="table-row">
                   <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">2</span>
@@ -116,7 +116,7 @@ export function CodeTerminal() {
                 </div>
                 <div className="table-row">
                   <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">5</span>
-                  <span className="table-cell text-[#6B7280]">// Initialize Walnut on Solana Devnet (Cluster 456)</span>
+                  <span className="table-cell text-[#6B7280]">// Initialize Walnut (public preview, test funds only)</span>
                 </div>
                 <div className="table-row">
                   <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">6</span>
@@ -127,7 +127,7 @@ export function CodeTerminal() {
                 <div className="table-row">
                   <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">7</span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">connection</span><span className="text-[#FF7B72]">:</span> <span className="text-[#FF7B72]">new</span> <span className="text-[#79C0FF]">Connection</span><span className="text-[#E6EDF3]">(</span><span className="text-[#7EE787]">&quot;https://api.devnet.solana.com&quot;</span><span className="text-[#E6EDF3]">),</span>
+                    <span className="text-[#E6EDF3]">connection</span><span className="text-[#FF7B72]">:</span> <span className="text-[#FF7B72]">new</span> <span className="text-[#79C0FF]">Connection</span><span className="text-[#E6EDF3]">(</span><span className="text-[#E6EDF3]">RPC_URL</span><span className="text-[#E6EDF3]">),</span>
                   </span>
                 </div>
                 <div className="table-row">
@@ -139,7 +139,7 @@ export function CodeTerminal() {
                 <div className="table-row">
                   <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">9</span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">clusterOffset</span><span className="text-[#FF7B72]">:</span> <span className="text-[#79C0FF]">456</span><span className="text-[#E6EDF3]">,</span>
+                    <span className="text-[#E6EDF3]">clusterOffset</span><span className="text-[#FF7B72]">:</span> <span className="text-[#E6EDF3]">CLUSTER_OFFSET</span><span className="text-[#E6EDF3]">,</span>
                   </span>
                 </div>
                 <div className="table-row">

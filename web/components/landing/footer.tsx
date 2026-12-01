@@ -2,10 +2,20 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ShieldIcon, BorrowIcon, EarnIcon, ChartIcon } from "./icons.tsx";
+import {
+  ArrowUpRight,
+  ShieldIcon,
+  BorrowIcon,
+  EarnIcon,
+  ChartIcon,
+} from "./icons.tsx";
 import { PartnerLogo } from "./partner-logo.tsx";
 import { WalnutLogo } from "../brand-logo.tsx";
-import { PROGRAM_ID } from "../../lib/config.ts";
+import {
+  MAINNET_PROGRAM_ADDRESS,
+  PREVIEW_LABEL,
+  PROGRAM_ID,
+} from "../../lib/config.ts";
 import { LINKS } from "./links.ts";
 
 const APP_HREF = "/app";
@@ -17,28 +27,65 @@ const pillSoon =
 
 function Glyph({ d }: { d: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d={d} />
     </svg>
   );
 }
 
-type PillItem = { label: string; href: string; logo?: string; glyph?: string; internal?: boolean };
+type PillItem = {
+  label: string;
+  href: string;
+  logo?: string;
+  glyph?: string;
+  internal?: boolean;
+};
 
 const PILLS: PillItem[] = [
-  { label: "Launch app", href: APP_HREF, glyph: "M5 12h14M13 6l6 6-6 6", internal: true },
-  { label: "Litepaper", href: LINKS.litepaper, glyph: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" },
+  {
+    label: "Launch app",
+    href: APP_HREF,
+    glyph: "M5 12h14M13 6l6 6-6 6",
+    internal: true,
+  },
+  {
+    label: "Litepaper",
+    href: LINKS.litepaper,
+    glyph: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
+  },
   { label: "GitHub", href: LINKS.github, logo: "/logos/github.svg" },
   { label: "X", href: LINKS.x, logo: "/logos/x.svg" },
   { label: "Telegram", href: LINKS.telegram, logo: "/logos/telegram.svg" },
   { label: "Discord", href: LINKS.discord, logo: "/logos/discord.svg" },
-  { label: "Pitch deck", href: LINKS.pitchDeck, glyph: "M3 4h18v12H3zM12 16v4M8 20h8" },
-  { label: "Demo video", href: LINKS.demoVideo, glyph: "M3 6h12v12H3zM15 10l6-3v10l-6-3" },
+  {
+    label: "Pitch deck",
+    href: LINKS.pitchDeck,
+    glyph: "M3 4h18v12H3zM12 16v4M8 20h8",
+  },
+  {
+    label: "Demo video",
+    href: LINKS.demoVideo,
+    glyph: "M3 6h12v12H3zM15 10l6-3v10l-6-3",
+  },
 ];
 
 function Pill({ item }: { item: PillItem }) {
   const icon = item.logo ? (
-    <PartnerLogo src={item.logo} name={item.label} size={16} className="rounded-[4px]" />
+    <PartnerLogo
+      src={item.logo}
+      name={item.label}
+      size={16}
+      className="rounded-[4px]"
+    />
   ) : (
     <Glyph d={item.glyph ?? ""} />
   );
@@ -70,23 +117,41 @@ function Pill({ item }: { item: PillItem }) {
 const PRODUCTS = [
   { title: "Shield", sub: "Wrap SOL and USDC privately", icon: <ShieldIcon /> },
   { title: "Borrow", sub: "Private collateral and debt", icon: <BorrowIcon /> },
-  { title: "Supply & Earn", sub: "Yield on hidden balances", icon: <EarnIcon /> },
-  { title: "Liquidations", sub: "Confidential health checks", icon: <ChartIcon /> },
+  {
+    title: "Supply & Earn",
+    sub: "Yield on hidden balances",
+    icon: <EarnIcon />,
+  },
+  {
+    title: "Liquidations",
+    sub: "Confidential health checks",
+    icon: <ChartIcon />,
+  },
 ];
 
 const WORKS_WITH = [
   { name: "Solana", logo: "/logos/sol.png", href: "https://solana.com" },
   { name: "Arcium", logo: "/logos/arcium.png", href: "https://arcium.com" },
-  { name: "Pyth Network", logo: "/logos/pyth.png", href: "https://pyth.network" },
+  {
+    name: "Pyth Network",
+    logo: "/logos/pyth.png",
+    href: "https://pyth.network",
+  },
   { name: "Phantom", logo: "/logos/phantom.svg", href: "https://phantom.com" },
-  { name: "Solflare", logo: "/logos/solflare.svg", href: "https://solflare.com" },
+  {
+    name: "Solflare",
+    logo: "/logos/solflare.svg",
+    href: "https://solflare.com",
+  },
 ];
 
 function CopyAddress({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex items-center gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3">
-      <code className="min-w-0 flex-1 truncate font-mono text-[12px] sm:text-[13px] text-black/80">{value}</code>
+      <code className="min-w-0 flex-1 truncate font-mono text-[12px] sm:text-[13px] text-black/80">
+        {value}
+      </code>
       <button
         type="button"
         onClick={async () => {
@@ -128,7 +193,11 @@ export function Footer() {
               {PILLS.map((item) => (
                 <Pill key={item.label} item={item} />
               ))}
-              <button type="button" onClick={() => setContactModalOpen(true)} className={`${pill} cursor-pointer`}>
+              <button
+                type="button"
+                onClick={() => setContactModalOpen(true)}
+                className={`${pill} cursor-pointer`}
+              >
                 <Glyph d="M4 6h16v12H4zM4 7l8 6 8-6" />
                 Contact
               </button>
@@ -149,8 +218,12 @@ export function Footer() {
                     {p.icon}
                   </span>
                   <span>
-                    <span className="block text-[15px] font-semibold text-black">{p.title}</span>
-                    <span className="block text-[13px] text-black/55">{p.sub}</span>
+                    <span className="block text-[15px] font-semibold text-black">
+                      {p.title}
+                    </span>
+                    <span className="block text-[13px] text-black/55">
+                      {p.sub}
+                    </span>
                   </span>
                 </Link>
               ))}
@@ -162,8 +235,19 @@ export function Footer() {
             <div className="text-[13px] text-black/50 mb-4">Works with</div>
             <div className="flex flex-wrap gap-2.5">
               {WORKS_WITH.map((w) => (
-                <a key={w.name} href={w.href} target="_blank" rel="noreferrer" className={pill}>
-                  <PartnerLogo src={w.logo} name={w.name} size={20} className="rounded-md" />
+                <a
+                  key={w.name}
+                  href={w.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={pill}
+                >
+                  <PartnerLogo
+                    src={w.logo}
+                    name={w.name}
+                    size={20}
+                    className="rounded-md"
+                  />
                   {w.name}
                 </a>
               ))}
@@ -172,14 +256,24 @@ export function Footer() {
 
           {/* Program ID */}
           <div className="mt-10">
-            <div className="text-[13px] text-black/50 mb-3">Program ID</div>
+            <div className="text-[13px] text-black/50 mb-3">
+              Mainnet program ID
+            </div>
+            <div className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 font-mono text-[13px] text-black/80">
+              {MAINNET_PROGRAM_ADDRESS}
+            </div>
+            <div className="text-[13px] text-black/50 mt-5 mb-3">
+              Preview program ID · test funds only
+            </div>
             <CopyAddress value={PROGRAM_ID.toBase58()} />
           </div>
 
           {/* Bottom line */}
           <div className="mt-8 mb-8 flex flex-col gap-2 text-[12px] text-black/45 sm:flex-row sm:items-center sm:justify-between select-none">
             <span>© 2026 Walnut Protocol · Confidential onchain finance</span>
-            <span>Experimental software. Not financial advice.</span>
+            <span>
+              {PREVIEW_LABEL}. Experimental software. Not financial advice.
+            </span>
           </div>
         </div>
 
@@ -192,7 +286,13 @@ export function Footer() {
             style={{ minHeight: "150px", maxHeight: "380px" }}
           >
             <defs>
-              <linearGradient id="walnutFadeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient
+                id="walnutFadeGradient"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#111111" stopOpacity="0.22" />
                 <stop offset="35%" stopColor="#111111" stopOpacity="0.14" />
                 <stop offset="70%" stopColor="#111111" stopOpacity="0.04" />
@@ -207,7 +307,8 @@ export function Footer() {
               textLength="1580"
               lengthAdjust="spacingAndGlyphs"
               style={{
-                fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                fontFamily:
+                  "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                 fontWeight: 900,
                 fontSize: "250px",
               }}
@@ -220,7 +321,8 @@ export function Footer() {
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24"
             style={{
-              background: "linear-gradient(to bottom, transparent 0%, #F5F3EF 100%)",
+              background:
+                "linear-gradient(to bottom, transparent 0%, #F5F3EF 100%)",
             }}
           />
         </div>
@@ -237,11 +339,20 @@ export function Footer() {
                 onClick={() => setContactModalOpen(false)}
                 className="rounded-lg p-1 text-black/50 hover:bg-black/5 hover:text-black transition cursor-pointer"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
               </button>
             </div>
             <p className="text-sm text-black/70 mb-5">
-              Building confidential DeFi on Solana or looking to integrate private lending? Get in touch with our protocol engineering team.
+              Building confidential DeFi on Solana or looking to integrate
+              private lending? Get in touch with our protocol engineering team.
             </p>
             <div className="space-y-3">
               <a
@@ -249,8 +360,12 @@ export function Footer() {
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Email Us</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">contact@walnut.so</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">
+                    Email Us
+                  </div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">
+                    contact@walnut.so
+                  </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>
@@ -261,8 +376,12 @@ export function Footer() {
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Telegram Community</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">@walnut_solana</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">
+                    Telegram Community
+                  </div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">
+                    @walnut_solana
+                  </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>

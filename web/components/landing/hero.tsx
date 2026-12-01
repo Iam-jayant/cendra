@@ -1,12 +1,21 @@
 "use client";
 
+import { MAINNET_PROGRAM_ADDRESS, PREVIEW_LABEL } from "../../lib/config.ts";
 import React from "react";
 import { Navbar } from "./navbar.tsx";
 import { WalnutLogo } from "../brand-logo.tsx";
 
 function ChevronDownSmall() {
   return (
-    <svg className="w-3 h-3 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-3 h-3 ml-0.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M6 9l6 6 6-6" />
     </svg>
   );
@@ -14,7 +23,16 @@ function ChevronDownSmall() {
 
 function LockGlyph() {
   return (
-    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="h-3.5 w-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <rect x="5" y="11" width="14" height="9" rx="2" />
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
@@ -23,7 +41,16 @@ function LockGlyph() {
 
 function CheckGlyph() {
   return (
-    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="h-3.5 w-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
@@ -48,7 +75,9 @@ function PositionCard() {
   return (
     <div className="relative w-[360px] rounded-[20px] border border-white/15 bg-white/[0.06] p-5 backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
       <div className="flex items-center justify-between">
-        <div className="text-[13px] font-medium text-white/80">Your position</div>
+        <div className="text-[13px] font-medium text-white/80">
+          Your position
+        </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-2.5 py-1 text-[11px] font-medium text-white/80">
           <LockGlyph /> Encrypted
         </span>
@@ -80,7 +109,8 @@ function PositionCard() {
       </div>
 
       <div className="mt-4 text-[11px] leading-relaxed text-white/45">
-        Computed in Arcium MPC. Only the result leaves the circuit, never your numbers.
+        Computed in Arcium MPC. Only the result leaves the circuit, never your
+        numbers.
       </div>
     </div>
   );
@@ -100,10 +130,13 @@ export function Hero() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0"
             style={{
-              backgroundImage: "radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px)",
+              backgroundImage:
+                "radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px)",
               backgroundSize: "26px 26px",
-              WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 62% 45%, #000 20%, transparent 78%)",
-              maskImage: "radial-gradient(ellipse 80% 70% at 62% 45%, #000 20%, transparent 78%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 80% 70% at 62% 45%, #000 20%, transparent 78%)",
+              maskImage:
+                "radial-gradient(ellipse 80% 70% at 62% 45%, #000 20%, transparent 78%)",
             }}
           />
           {/* Layer 2: soft light from the top right */}
@@ -123,7 +156,15 @@ export function Hero() {
             fill="none"
           >
             {[420, 330, 240].map((r, i) => (
-              <circle key={r} cx="450" cy="450" r={r} stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray={i === 1 ? "2 8" : undefined} />
+              <circle
+                key={r}
+                cx="450"
+                cy="450"
+                r={r}
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="1"
+                strokeDasharray={i === 1 ? "2 8" : undefined}
+              />
             ))}
           </svg>
           <div className="pointer-events-none absolute -right-24 top-1/2 z-0 hidden -translate-y-1/2 opacity-[0.10] lg:block">
@@ -141,7 +182,8 @@ export function Hero() {
               <h1
                 className="text-[38px] min-[400px]:text-[46px] sm:text-6xl lg:text-[80px] xl:text-[96px] tracking-tight text-white mb-7 select-none"
                 style={{
-                  fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                  fontFamily:
+                    "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                   fontWeight: 200,
                   lineHeight: 1.02,
                   WebkitFontSmoothing: "antialiased",
@@ -153,7 +195,9 @@ export function Hero() {
               </h1>
 
               <p className="max-w-[560px] text-base sm:text-lg lg:text-xl font-normal leading-[1.55] text-white/65">
-                The Walnut Protocol brings confidential lending, shielded balances, and private yield natively to Solana, powered by Arcium multi-party computation.
+                The Walnut Protocol brings confidential lending, shielded
+                balances, and private yield natively to Solana, powered by
+                Arcium multi-party computation.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -188,12 +232,27 @@ export function Hero() {
                 <div className="text-[11px] text-white/50 mb-0.5">Network</div>
                 <div className="flex items-center gap-2 text-lg sm:text-xl font-medium text-white tracking-tight">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Solana Devnet
+                  Solana
+                </div>
+                <div className="mt-0.5 text-[11px] text-white/70">
+                  {PREVIEW_LABEL}
                 </div>
               </div>
               <div className="rounded-[12px] border border-white/12 bg-white/[0.05] backdrop-blur-md px-5 py-3 sm:px-6 sm:py-3.5 min-w-[150px] sm:min-w-[190px]">
-                <div className="text-[11px] text-white/50 mb-0.5">Privacy engine</div>
-                <div className="text-lg sm:text-xl font-medium text-white tracking-tight">Arcium MPC</div>
+                <div className="text-[11px] text-white/50 mb-0.5">
+                  Mainnet address
+                </div>
+                <div className="text-lg sm:text-xl font-medium text-white tracking-tight">
+                  {MAINNET_PROGRAM_ADDRESS}
+                </div>
+              </div>
+              <div className="rounded-[12px] border border-white/12 bg-white/[0.05] backdrop-blur-md px-5 py-3 sm:px-6 sm:py-3.5 min-w-[150px] sm:min-w-[190px]">
+                <div className="text-[11px] text-white/50 mb-0.5">
+                  Privacy engine
+                </div>
+                <div className="text-lg sm:text-xl font-medium text-white tracking-tight">
+                  Arcium MPC
+                </div>
               </div>
             </div>
 

@@ -3,6 +3,7 @@
 import React from "react";
 import { TokenLogo } from "./token-logo.tsx";
 import { WalnutLogo } from "./brand-logo.tsx";
+import { PREVIEW_LABEL } from "../lib/config.ts";
 
 interface AppWelcomeProps {
   onConnect: () => void;
@@ -60,7 +61,7 @@ export function AppWelcome({ onConnect, connecting }: AppWelcomeProps) {
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[12px] font-medium text-white/80 backdrop-blur">
           <WalnutLogo size={14} tone="bone" />
-          Walnut Protocol · Solana Devnet
+          Walnut Protocol · {PREVIEW_LABEL}
         </span>
 
         <h1
@@ -124,7 +125,10 @@ export function AppWelcome({ onConnect, connecting }: AppWelcomeProps) {
                     </p>
                   </div>
                 </div>
-                <span className="h-2.5 w-16 rounded-full bg-white/15" aria-label="Hidden balance" />
+                <span
+                  className="h-2.5 w-16 rounded-full bg-white/15"
+                  aria-label="Hidden balance"
+                />
               </div>
             ))}
           </div>
@@ -138,7 +142,9 @@ export function AppWelcome({ onConnect, connecting }: AppWelcomeProps) {
             className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5"
           >
             <p className="text-[13px] font-semibold text-white">{title}</p>
-            <p className="mt-1 text-[12px] leading-snug text-white/55">{text}</p>
+            <p className="mt-1 text-[12px] leading-snug text-white/55">
+              {text}
+            </p>
           </li>
         ))}
       </ul>
