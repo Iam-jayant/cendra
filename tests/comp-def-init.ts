@@ -50,6 +50,12 @@ describe("Walnut: consolidated computation definition registration", () => {
   const program = anchor.workspace.Walnut as Program<Walnut>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
+  // uploadCircuit creates each raw circuit account and resizes it right away,
+  // so every send must wait for confirmation, not just for processing.
+  const confirmed = new anchor.AnchorProvider(connection, provider.wallet, {
+    commitment: "confirmed",
+    preflightCommitment: "confirmed",
+  });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const arcium = getArciumProgram(provider).account as any;
 
@@ -108,13 +114,15 @@ describe("Walnut: consolidated computation definition registration", () => {
   });
 
   for (const [circuit, variant] of CIRCUITS) {
-    it(`registers ${circuit} through init_comp_def`, async function () {
+    it(`registers ${circuit} through init_comp_def`, async () => {
       const address = compDefAddress(circuit);
-      if (await connection.getAccountInfo(address)) this.skip();
-      await register(variant, address);
+      // A rerun on the same validator resumes an interrupted upload.
+      if (!(await connection.getAccountInfo(address))) {
+        await register(variant, address);
+      }
 
       const bytes = fs.readFileSync(`build/${circuit}.arcis`);
-      await uploadCircuit(provider, circuit, program.programId, bytes, true);
+      await uploadCircuit(confirmed, circuit, program.programId, bytes, false, 40);
 
       const account = await arcium.computationDefinitionAccount.fetch(
         address,
