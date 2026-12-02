@@ -7,6 +7,7 @@
 - [DIAGRAMS.md](DIAGRAMS.md): lifecycle, callback, intent, Viewing Key and interest diagrams
 - [PRIVACY_MODEL.md](PRIVACY_MODEL.md): what stays encrypted and who can see it
 - [THREAT_MODEL.md](THREAT_MODEL.md): threat analysis
+- [MATHS.md](MATHS.md): interest, shares, liquidation and revenue formulas with worked examples
 - [ORACLE_CHECKPOINT.md](ORACLE_CHECKPOINT.md): Pyth checkpoint rules
 - [adr/](adr): architecture decision records
 - [specs/](specs): the full requirements, design and task specs (moved from `.kiro/specs`)
@@ -15,12 +16,10 @@
 ## Deploying and running
 
 - [WSL2_SETUP.md](WSL2_SETUP.md): toolchain setup on Windows
-- [DEVNET_DEPLOY.md](DEVNET_DEPLOY.md): devnet deployment
-- [MAINNET_DEPLOY.md](MAINNET_DEPLOY.md): mainnet plan (new program id, off-chain circuits on GitHub Releases)
+- [MAINNET_DEPLOY.md](MAINNET_DEPLOY.md): mainnet deployment guide (program build, off-chain circuits on GitHub Releases)
 - [MAINNET_COST.md](MAINNET_COST.md): mainnet SOL cost breakdown
 - [OPERATIONS.md](OPERATIONS.md): operations runbook
 - [CI.md](CI.md): CI jobs and their local equivalents
-- Demos: [DEVNET_DEMO.md](DEVNET_DEMO.md), [DEVNET_SUPPLY_DEMO.md](DEVNET_SUPPLY_DEMO.md), [DEVNET_LEND_DEMO.md](DEVNET_LEND_DEMO.md), [DEVNET_LOAN_DEMO.md](DEVNET_LOAN_DEMO.md)
 
 ## Reviews
 

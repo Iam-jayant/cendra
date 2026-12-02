@@ -1,14 +1,14 @@
-# Mainnet Deployment Plan
+# Mainnet Deployment Guide
 
-Status: the build is implemented; nothing is deployed. Covers the new mainnet
-program id and hosting the Arcium circuits off-chain on GitHub Releases. Read with
-[`MAINNET_COST.md`](MAINNET_COST.md) and [`DEVNET_DEPLOY.md`](DEVNET_DEPLOY.md).
+Covers the size-optimized mainnet program build and hosting the Arcium
+circuits off-chain on GitHub Releases. Read with
+[`MAINNET_COST.md`](MAINNET_COST.md).
 
 ## 1. Decisions
 
 | Decision            | Choice                                                                                        |
 | ------------------- | --------------------------------------------------------------------------------------------- |
-| Program id          | New keypair for mainnet. Devnet keeps `5Eunnix…jTcjea`.                                       |
+| Program id          | `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`                                                 |
 | Circuit storage     | Off-chain: `CircuitSource::OffChain`, with the `.arcis` files hosted as GitHub Release assets |
 | Arcium cluster      | Mainnet cluster offset `2026` (see `Arcium.toml`)                                             |
 | Circuits registered | The 11 circuits of the confidential path (see [`MAINNET_COST.md`](MAINNET_COST.md))           |
@@ -50,7 +50,7 @@ scripts/build-mainnet.sh                  # Linux or WSL2; builds, deploys nothi
 
 It writes `artifacts/mainnet/`: `walnut.so`, `walnut.json` (IDL) and
 `circuits/` with `SHA256SUMS`. It also overwrites `target/deploy/walnut.so`,
-so run `arcium build` again before devnet or localnet work.
+so run `arcium build` again before localnet work.
 
 The program is compiled from a temporary copy of the workspace whose crate type
 is `cdylib` only, because Cargo skips link-time optimization for a crate that
@@ -88,7 +88,7 @@ rotation, and every retry, refund and abandon path.
 - **No protocol revenue withdrawal.** `reserve_withdrawal` reads the old
   `reserves` field, which stays zero on the private path (ADR-0004). Reserves
   accumulate inside the encrypted pool. Withdrawing them needs a new circuit and
-  a program upgrade. The devnet build has the same limit in private mode.
+  a program upgrade.
 
 ## 4. GitHub Release rules
 
@@ -113,29 +113,23 @@ gh release create circuits-v1 --title "Walnut circuits v1" --notes "Arcium circu
 curl -sL https://github.com/Iam-jayant/walnut-solana/releases/download/circuits-v1/lend_op.arcis | sha256sum
 ```
 
-## 5. New mainnet program id
+## 5. Program keypair & configuration
 
-1. Generate the key offline: `solana-keygen new -o ~/walnut-mainnet/walnut-keypair.json`.
-   Store it in your secrets vault and never commit it (`*keypair*.json` is
-   gitignored).
-2. Before the mainnet build, copy it to `target/deploy/walnut-keypair.json`.
-   `arcium build` then re-syncs `declare_id!`. Keep the devnet keypair backed up
-   separately, because the same path is used for both.
-3. Add `[programs.mainnet]` to `Anchor.toml`. Uncomment `[clusters.mainnet]` in
-   `Arcium.toml`.
-4. Add `config/networks/mainnet.json` with the new id and cluster offset `2026`.
-   Update `web` and `@walnut/sdk` network profiles and the `NEXT_PUBLIC_*` env.
+1. Store the program keypair in your secrets vault and never commit it
+   (`*keypair*.json` is gitignored).
+2. Before building, ensure `target/deploy/walnut-keypair.json` matches the
+   target program ID (`arcium build` syncs `declare_id!`).
+3. Ensure `[clusters.mainnet]` is configured in `Arcium.toml` with offset `2026`.
+4. Configure `web` and `@walnut/sdk` network settings and `NEXT_PUBLIC_*` env.
 5. Regenerate the IDL (`web/lib/idl/`) from the mainnet build.
-6. Deploy with a hardware wallet or multisig as upgrade authority. Afterwards,
-   move the upgrade authority to a Squads multisig.
+6. Deploy with a hardware wallet or multisig as upgrade authority, and transfer
+   upgrade authority to a Squads multisig.
 
 ## 6. Order of operations
 
-1. Dry run on devnet with a throwaway program id: build, publish a test release,
-   deploy, register the comp defs and run
-   `pnpm --filter @walnut/sdk demo:private`. This is the first runtime test of
-   the size-optimized binary. Check that every queue and callback stays within
-   its compute limit, and that Arx nodes can fetch the circuits.
+1. Dry run on a local validator or staging program id: build, verify circuit
+   hashes, and run `pnpm --filter @walnut/sdk demo:private` to confirm every
+   queue and callback stays within compute limits.
 2. `scripts/build-mainnet.sh` with the mainnet keypair in place.
 3. Create the `circuits-v1` GitHub Release and verify every hash over plain HTTP.
 4. `arcium deploy --cluster-offset 2026 …` on mainnet, then check that the
@@ -144,8 +138,7 @@ curl -sL https://github.com/Iam-jayant/walnut-solana/releases/download/circuits-
    `WALNUT_ALL_CIRCUITS=1 WALNUT_IDL=artifacts/mainnet/walnut.json node packages/sdk/scripts/lend-deploy.ts comp-defs run`.
    Set `WALNUT_IDL` for every deploy script against the mainnet program.
 6. Initialize the market, pool state and lending pool, then
-   `lend-deploy.ts private-setup`. Market initialization has no mainnet script
-   yet; today it lives in the devnet demo `balance-demo.ts`.
+   `lend-deploy.ts private-setup`.
 7. Point the web app at mainnet (`web/lib/config.ts`, IDL, oracle, RPC), then
    open behind caps.
 

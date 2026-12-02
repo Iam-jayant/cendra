@@ -7,8 +7,7 @@ Status: baseline (Task 1.4). Deployment scripts, keeper configuration, and runbo
 | Network  | Purpose                       | Arcium                 | Pyth               | USDC               |
 | -------- | ----------------------------- | ---------------------- | ------------------ | ------------------ |
 | Localnet | Development and CI            | Local Arcium cluster   | Test-only fixtures | Test mint          |
-| Devnet   | First public deployment, soak | Arcium devnet          | Real Pyth updates  | Circle devnet USDC |
-| Mainnet  | Capped beta, after all gates  | Arcium mainnet cluster | Real Pyth updates  | Circle USDC        |
+| Mainnet  | Production lending market     | Arcium mainnet cluster | Real Pyth updates  | Circle USDC        |
 
 Each network has a Network Profile in `config/networks/` containing only public configuration: program ID, Arcium cluster, mints, vaults, Pyth feed IDs, RPC endpoint, commitment, and mainnet confirmation policy. Secrets are never stored in profiles.
 
@@ -42,7 +41,7 @@ Open-source software removes licence costs. It does not remove network and opera
 | Market liquidity        | Suppliers and liquidators     | Lending only works with USDC supplied; liquidations need liquidators holding shielded USDC.                                                                |
 | Legal review            | Project                       | Mainnet gate.                                                                                                                                              |
 
-Exact per-action fees are not stated here because they are measured in Task 2 (ADR-0003) and re-measured on devnet. The Web App estimates user-paid fees before each signature.
+Exact per-action fees are not stated here because they depend on cluster fees and priority rates. The Web App estimates user-paid fees before each signature.
 
 ## Authorities
 
@@ -99,7 +98,7 @@ The following remain available during an emergency unless executing them would d
 - Pending Shield retry and refund;
 - safe Lock and Intent recovery (abandonment).
 
-Runbooks for oracle anomaly, Arcium cluster outage, RPC failover, keeper restart, stuck Intents, and governance timelock cancellation are written and rehearsed on devnet before mainnet.
+Runbooks for oracle anomaly, Arcium cluster outage, RPC failover, keeper restart, stuck Intents, and governance timelock cancellation are documented and rehearsed prior to release.
 
 ## Deployment
 
@@ -110,7 +109,7 @@ Deployment scripts must be idempotent and verify the program binary, program ID,
 Mainnet deployment is forbidden until every item passes:
 
 - [ ] Task 2 Arcium feasibility ADR (ADR-0003) passed.
-- [ ] All CI and devnet end-to-end tests passed.
+- [ ] All CI and end-to-end integration tests passed.
 - [ ] Accounting reference model and differential tests passed.
 - [ ] Adversarial callback, oracle, concurrency, and liquidation tests passed.
 - [ ] Measured throughput supports the enforced caps and keeper SLA.

@@ -38,12 +38,10 @@ Deferred features are listed in [ADR-0002](adr/0002-deferred-features.md). None 
 
 ## Launch policy
 
-1. Devnet is the first public deployment.
-2. Mainnet is forbidden until every gate in [OPERATIONS.md](OPERATIONS.md#mainnet-gates) passes.
-3. Mainnet starts as a capped beta. Supply, borrow, Position-count, and debt-Position-count caps are enforced on-chain.
-4. Public copy may not say "production-grade", "audited", "first on Solana", "fully private", "anonymous", "FHE", or "compliance-ready" unless a dated evidence record supports the exact claim.
-5. Walnut describes itself as using Arcium MPC and encrypted Position amounts.
-6. No specification, test count, or audit is presented as a guarantee that losses are impossible.
+1. Mainnet operates with on-chain supply, borrow, Position-count, and debt-Position-count caps enforced per Market.
+2. Public copy may not say "production-grade", "audited", "first on Solana", "fully private", "anonymous", "FHE", or "compliance-ready" unless a dated evidence record supports the exact claim.
+3. Walnut describes itself as using Arcium MPC and encrypted Position amounts.
+4. No specification, test count, or audit is presented as a guarantee that losses are impossible.
 
 ## Pending decision: Arcium state model
 

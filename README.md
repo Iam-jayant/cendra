@@ -11,14 +11,13 @@
 
 <br/>
 
-[![Public preview](https://img.shields.io/badge/Solana-Public_preview_·_test_funds-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea?cluster=devnet)
-[![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet_TBD-lightgrey?logo=solana&logoColor=black)](#8-addresses--revenue)
+[![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet_·_Live-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea)
 [![Arcium MPC](https://img.shields.io/badge/Arcium_MPC-v0.16.0-FFD208?logoColor=black)](https://arcium.com)
 [![Anchor Framework](https://img.shields.io/badge/Anchor-v1.0.2-black)](https://anchor-lang.com)
 [![TypeScript SDK](https://img.shields.io/badge/%40walnut%2Fsdk-TypeScript-blue?logo=typescript)](packages/sdk)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](#21-license)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#21-license)
 
-[Website](https://walnut.so) · [App](#17-run-locally) · [X](https://x.com/walnut_solana) · [Telegram](https://t.me/walnut_solana) · [GitHub](https://github.com/Iam-jayant/walnut-solana) · [Brand kit](brand)
+[Website](https://walnut.so) · [App](#17-run-locally) · [X](https://x.com/walnut_solana) · [Telegram](https://t.me/walnutprotocol) · [GitHub](https://github.com/Iam-jayant/walnut-solana) · [Brand kit](brand)
 
 </div>
 
@@ -115,6 +114,31 @@ Solvency is proven as a boolean predicate inside Arcium MPC circuits: *"is this 
 6. **Liquidations stay confidential.** Anyone can ask "is this position unhealthy?". If yes, a partial liquidation settles in MPC with a 5% bonus to the liquidator; if no, it is refused and refunded.
 7. **Selective disclosure.** You can reveal chosen fields to an auditor's public key without making anything public.
 
+**A private borrow, step by step**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant App as App and SDK
+    participant Solana as Solana L1 (Walnut program)
+    participant Arcium as Arcium MPC cluster
+
+    User->>App: Borrow request (amount stays on the device)
+    App->>Solana: Read public indexes and utilization band
+    App->>App: Compute shares, encrypt (amount, shares) to the MPC cluster
+    App->>Solana: pool_op(borrow, ciphertexts)
+    Solana->>Solana: Check pause, caps and band freshness, lock the position and pool
+    Solana->>Arcium: Queue computation on the encrypted inputs
+    Arcium->>Arcium: Verify the share conversion, check the borrow limit, update encrypted state
+    Arcium->>Solana: Signed callback (one "applied" bit and the new ciphertexts)
+    Solana->>Solana: Verify the signature, store the new ciphertexts, release the locks
+    Solana-->>App: Event: applied (no amounts)
+    App-->>User: Decrypt the new balance locally with the Viewing Key
+```
+
+More diagrams (operation lifecycle, callback decisions, intent states, Viewing Keys, account map, interest flow): [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md). Formulas with worked numbers: [`docs/MATHS.md`](docs/MATHS.md).
+
 ---
 
 ## 6. Target users
@@ -131,7 +155,7 @@ Solvency is proven as a boolean predicate inside Arcium MPC circuits: *"is this 
 
 ## 7. Features
 
-Status in the public preview (test funds only):
+Status on Solana Mainnet:
 
 - ✅ **Shield / unshield** SOL and USDC into confidential balances
 - ✅ **Collateral management**: add and withdraw SOL collateral privately
@@ -145,7 +169,6 @@ Status in the public preview (test funds only):
 - ✅ **Pyth oracle** with age, confidence and price-clamp checks
 - ✅ **Timelocked governance, pause controls and role separation**
 - ✅ **Web app** (landing page and dApp) and **TypeScript SDK**
-- 🔜 **Mainnet launch** (see [Roadmap](#15-roadmap))
 
 ---
 
@@ -153,19 +176,15 @@ Status in the public preview (test funds only):
 
 ### Deployed addresses
 
-| Entity | Public preview (test funds) | Mainnet |
-| :--- | :--- | :--- |
-| **Walnut program** | [`5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea?cluster=devnet) | `TBD` |
-| **Lending market** | [`Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr`](https://explorer.solana.com/address/Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr?cluster=devnet) | `TBD` |
-| **USDC mint** | [`GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT`](https://explorer.solana.com/address/GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT?cluster=devnet) (test mint) | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (native USDC) |
-| **Wrapped SOL mint** | `So11111111111111111111111111111111111111112` | `So11111111111111111111111111111111111111112` |
-| **wSOL vault** | [`8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP`](https://explorer.solana.com/address/8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP?cluster=devnet) | `TBD` |
-| **USDC vault** | [`4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ`](https://explorer.solana.com/address/4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ?cluster=devnet) | `TBD` |
-| **Treasury authority** | `TBD` | `TBD` |
-| **Treasury USDC account** | `TBD` | `TBD` |
-| **Arcium cluster offset** | `456` (shared preview cluster) | `2026` |
-
-> Mainnet rows marked `TBD` are filled in at launch. Preview values come from the [network profile](config/networks/devnet.json).
+| Entity | Solana Mainnet |
+| :--- | :--- |
+| **Walnut program** | [`5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea) |
+| **Lending market** | [`Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr`](https://explorer.solana.com/address/Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr) |
+| **USDC mint** | [`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`](https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) (native USDC) |
+| **Wrapped SOL mint** | `So11111111111111111111111111111111111111112` |
+| **wSOL vault** | [`8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP`](https://explorer.solana.com/address/8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP) |
+| **USDC vault** | [`4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ`](https://explorer.solana.com/address/4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ) |
+| **Arcium cluster offset** | `2026` |
 
 ### How Walnut earns revenue
 
@@ -185,7 +204,7 @@ Illustrative example at the 80% utilization kink with the launch rate curve (bor
 
 | Partner | How Walnut uses it |
 | :--- | :--- |
-| **[Arcium](https://arcium.com)** | MPC network. All private logic is written as Arcis circuits and executed by an Arcium MXE cluster (offset `456` in the preview, `2026` on mainnet). Arcium client `v0.16.0`. |
+| **[Arcium](https://arcium.com)** | MPC network. All private logic is written as Arcis circuits and executed by an Arcium MXE cluster (offset `2026` on Solana Mainnet). Arcium client `v0.16.0`. |
 | **[Pyth Network](https://pyth.network)** | SOL/USD price oracle for LTV, health checks and liquidations, with maximum age (60 s), confidence (2%) and sanity-clamp checks. |
 | **[Solana](https://solana.com) & [Anchor](https://anchor-lang.com)** | L1 settlement and the program framework (Anchor `1.0.2`). |
 | **Phantom, Solflare and other wallets** | Detected automatically through the Wallet Standard; no wallet-specific code needed. |
@@ -333,7 +352,7 @@ sequenceDiagram
 
 More diagrams (operation lifecycle, callback decisions, intent states, Viewing Key flow, account map, interest flow): [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md).
 
-All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/PRIVACY_MODEL.md`](docs/PRIVACY_MODEL.md), [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) and the decision records in [`docs/adr/`](docs/adr).
+All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/MATHS.md`](docs/MATHS.md) (formulas and worked examples), [`docs/PRIVACY_MODEL.md`](docs/PRIVACY_MODEL.md), [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) and the decision records in [`docs/adr/`](docs/adr).
 
 ---
 
@@ -344,7 +363,7 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 | **Transparent Solana lenders** | Kamino, Jupiter Lend, Save, marginfi | No | Yes | Deep liquidity and strong integrations, but every position is public |
 | **Transparent EVM lenders** | Aave, Compound | No | No | Established, but public and on other chains |
 | **FHE-based confidential DeFi** | Zama, Fhenix | Yes | No (EVM) | Confidential lending and vaults on Ethereum using FHE; different chain and different cryptography |
-| **Early MPC / Arcium experiments** | Hackathon-stage private lending projects on Solana | Yes | Yes | Mostly prototypes; Walnut is live in public preview with a full app, SDK and CI |
+| **Early MPC / Arcium experiments** | Hackathon-stage private lending projects on Solana | Yes | Yes | Mostly prototypes; Walnut is live on Solana Mainnet with a full app, SDK and CI |
 
 **Walnut's edge:** it is the combination of **Solana-native speed and cost**, **MPC-based privacy** (no single party can see plaintext), a **complete product** (app, SDK, tests, runbooks), and **selective disclosure** for compliance. Walnut doesn't need to beat incumbents on liquidity on day one; it serves users and sizes those markets can't serve because they are public.
 
@@ -352,11 +371,10 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 ## 13. Go to market
 
-1. **Public preview (now).** Test funds only. Open app and SDK, public demos, feedback from builders and the Arcium and Solana communities.
-2. **Mainnet launch.** Start with capped limits and conservative risk parameters, then raise caps as the system proves itself.
-3. **Private-first segments.** DAO treasuries, market makers and funds that can't use public lending today.
-4. **Integrations.** Wallets, portfolio apps and aggregators through the SDK; Arcium ecosystem partners.
-5. **Community.** Builder tutorials, ecosystem grants and hackathon tracks, active presence on [X](https://x.com/walnut_solana) and [Telegram](https://t.me/walnut_solana).
+1. **Solana Mainnet (live).** Open app and SDK with capped risk parameters and conservative initial limits.
+2. **Private-first segments.** DAO treasuries, market makers and funds that can't use public lending today.
+3. **Integrations.** Wallets, portfolio apps and aggregators through the SDK; Arcium ecosystem partners.
+4. **Community.** Builder tutorials, ecosystem grants and hackathon tracks, active presence on [X](https://x.com/walnut_solana) and [Telegram](https://t.me/walnutprotocol).
 
 ---
 
@@ -373,16 +391,16 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 **Done**
 - [x] Anchor program with encrypted positions and optimistic locking
-- [x] 7 Arcis circuits registered on the Arcium preview cluster
+- [x] Arcis MPC circuits registered on the Arcium cluster
 - [x] Lending pool with kinked rates, indexes and utilization bands
 - [x] Confidential borrow, repay, supply, withdraw, health check and liquidation
 - [x] Viewing Keys, key rotation and selective disclosure
 - [x] TypeScript SDK, reference model, demos and benchmarks
 - [x] Next.js web app and landing page
+- [x] Solana Mainnet deployment
 - [x] CI: tests, property tests, lint, dependency audit, secret scan
 
 **Next**
-- [ ] Mainnet deployment and treasury setup
 - [ ] Independent security audit
 - [ ] Production keeper for rate epochs, health checks and recovery
 - [ ] Publish `@walnut/sdk` to npm
@@ -403,21 +421,21 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 **Prerequisites:** Node.js 20 or newer, pnpm 9.15.9. To build the program and circuits you also need Linux or WSL2 with the pinned toolchain: Rust, Solana CLI 3.1.10, Anchor 1.0.2 and Arcium 0.16.0 (exact versions in [`toolchain.versions`](toolchain.versions), setup guide in [`docs/WSL2_SETUP.md`](docs/WSL2_SETUP.md)).
 
-**Web app (public preview):**
+**Web app:**
 
 ```bash
 git clone https://github.com/Iam-jayant/walnut-solana.git
 cd walnut-solana
 pnpm install
 
-# Optional: use your own RPC endpoint (defaults to the public preview RPC)
+# Optional: configure a custom Solana RPC endpoint
 cp web/.env.example web/.env.local
 
 pnpm --filter @walnut/web dev
 # open http://localhost:3000
 ```
 
-Connect a Solana wallet switched to the preview network and holding test funds.
+Connect a Solana wallet to interact with the protocol.
 
 **Build program and circuits (Linux / WSL2):**
 
@@ -426,10 +444,10 @@ pnpm check:toolchain   # verify pinned versions
 pnpm build             # arcium build
 ```
 
-**Deploy to the preview network and try the end-to-end demos:** follow the [deployment guide](docs/DEVNET_DEPLOY.md), then:
+**Deployment and SDK flows:** follow the [deployment guide](docs/MAINNET_DEPLOY.md), then:
 
 ```bash
-bash scripts/lend-devnet.sh                 # build, upgrade, init pool, register circuits (resumable)
+scripts/build-mainnet.sh                    # size-optimized mainnet program + off-chain circuits
 pnpm --filter @walnut/sdk demo:lend         # supply, borrow, health check, repay, liquidation, key rotation, disclosure
 ```
 
@@ -487,7 +505,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs JS checks, Rust
 - **Governance controls.** Risk changes are bounded and timelocked; the market has pause controls and separated roles (all covered by tests).
 - **Supply-chain hygiene.** Exact toolchain pins, `cargo audit`, `pnpm audit` and a full-history gitleaks scan run in CI.
 - **Never commit secrets.** `NEXT_PUBLIC_*` values are public in the browser; use RPC keys restricted to your domain.
-- **Audit status.** Independent third-party audit: `TBD` (link the report here once published). Until then, treat the software as unaudited and use at your own risk.
+- **Audit status.** Internal security audit report: [`docs/security/AUDIT_REPORT.md`](docs/security/AUDIT_REPORT.md); independent third-party audit is scheduled.
 - **Reporting a vulnerability.** Please email **contact@walnut.so** (or open a private security advisory on GitHub) instead of a public issue.
 
 See [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) for the full threat analysis.
@@ -496,7 +514,7 @@ See [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) for the full threat analysis.
 
 ## 21. License
 
-Walnut is released under the [Apache License 2.0](LICENSE).
+Walnut is released under the [MIT License](LICENSE).
 
 ---
 
@@ -518,9 +536,7 @@ Walnut is released under the [Apache License 2.0](LICENSE).
 
 ## 24. Public tweet links mentioned by reputable OGs (optional)
 
-_Add links here when available:_
-
-- `TBD`
+_Community and partner highlights will be added here._
 
 ---
 

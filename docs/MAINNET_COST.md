@@ -26,7 +26,7 @@ Arcium.
 
 | Build                                                           | Bytes     | Rent (SOL) |
 | --------------------------------------------------------------- | --------- | ---------- |
-| Full program, default settings (devnet build)                   | 3,074,656 | about 15.6 |
+| Full program, default settings                                  | 3,074,656 | about 15.6 |
 | Slim, default settings                                          | 2,138,248 | 10.86      |
 | Slim, `opt-level = "z"`, no logs, `location-detail=none`        | 1,684,552 | 8.56       |
 | **Mainnet build**: the above plus the changes in the next table | 1,471,048 | **7.47**   |
