@@ -70,14 +70,14 @@ export function FinalCta() {
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>
               <a
-                href="https://t.me/walnut_solana"
+                href="https://t.me/walnutprotocol"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Telegram Community</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">@walnut_solana</div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">@walnutprotocol</div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>

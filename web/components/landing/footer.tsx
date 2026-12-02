@@ -11,19 +11,13 @@ import {
 } from "./icons.tsx";
 import { PartnerLogo } from "./partner-logo.tsx";
 import { WalnutLogo } from "../brand-logo.tsx";
-import {
-  MAINNET_PROGRAM_ADDRESS,
-  PREVIEW_LABEL,
-  PROGRAM_ID,
-} from "../../lib/config.ts";
+import { PROGRAM_ID } from "../../lib/config.ts";
 import { LINKS } from "./links.ts";
 
 const APP_HREF = "/app";
 
 const pill =
   "inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3.5 py-2 text-[13px] font-medium text-black/75 transition hover:border-black/25 hover:text-black";
-const pillSoon =
-  "inline-flex items-center gap-2 rounded-full border border-dashed border-black/[0.12] bg-transparent px-3.5 py-2 text-[13px] font-medium text-black/40 cursor-default";
 
 function Glyph({ d }: { d: string }) {
   return (
@@ -62,6 +56,8 @@ const PILLS: PillItem[] = [
     href: LINKS.litepaper,
     glyph: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
   },
+  { label: "Docs", href: LINKS.docs, glyph: "M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4zM8 8h8M8 12h8" },
+  { label: "Maths", href: LINKS.maths, glyph: "M5 12h14M12 5v14M7 19l10-14" },
   { label: "GitHub", href: LINKS.github, logo: "/logos/github.svg" },
   { label: "X", href: LINKS.x, logo: "/logos/x.svg" },
   { label: "Telegram", href: LINKS.telegram, logo: "/logos/telegram.svg" },
@@ -76,9 +72,16 @@ const PILLS: PillItem[] = [
     href: LINKS.demoVideo,
     glyph: "M3 6h12v12H3zM15 10l6-3v10l-6-3",
   },
+  {
+    label: "Ambassador program",
+    href: LINKS.ambassador,
+    glyph: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+  },
+  { label: "Brand kit", href: LINKS.brandKit, glyph: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" },
 ];
 
 function Pill({ item }: { item: PillItem }) {
+  if (!item.href) return null;
   const icon = item.logo ? (
     <PartnerLogo
       src={item.logo}
@@ -89,15 +92,6 @@ function Pill({ item }: { item: PillItem }) {
   ) : (
     <Glyph d={item.glyph ?? ""} />
   );
-  if (!item.href) {
-    return (
-      <span className={pillSoon} aria-disabled="true" title="Coming soon">
-        {icon}
-        {item.label}
-        <span className="text-[10px] uppercase tracking-wider">Soon</span>
-      </span>
-    );
-  }
   if (item.internal) {
     return (
       <Link href={item.href} className={pill}>
@@ -257,13 +251,7 @@ export function Footer() {
           {/* Program ID */}
           <div className="mt-10">
             <div className="text-[13px] text-black/50 mb-3">
-              Mainnet program ID
-            </div>
-            <div className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 font-mono text-[13px] text-black/80">
-              {MAINNET_PROGRAM_ADDRESS}
-            </div>
-            <div className="text-[13px] text-black/50 mt-5 mb-3">
-              Preview program ID · test funds only
+              Program ID
             </div>
             <CopyAddress value={PROGRAM_ID.toBase58()} />
           </div>
@@ -271,9 +259,7 @@ export function Footer() {
           {/* Bottom line */}
           <div className="mt-8 mb-8 flex flex-col gap-2 text-[12px] text-black/45 sm:flex-row sm:items-center sm:justify-between select-none">
             <span>© 2026 Walnut Protocol · Confidential onchain finance</span>
-            <span>
-              {PREVIEW_LABEL}. Experimental software. Not financial advice.
-            </span>
+            <span>Solana · Arcium MPC. Not financial advice.</span>
           </div>
         </div>
 
@@ -370,7 +356,7 @@ export function Footer() {
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>
               <a
-                href="https://t.me/walnut_solana"
+                href="https://t.me/walnutprotocol"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
@@ -380,7 +366,7 @@ export function Footer() {
                     Telegram Community
                   </div>
                   <div className="text-sm font-semibold text-black group-hover:text-black">
-                    @walnut_solana
+                    @walnutprotocol
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
