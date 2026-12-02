@@ -27,6 +27,7 @@ import {
 import { useNowSeconds } from "./use-now.ts";
 import { useWalnut } from "./walnut-provider.tsx";
 import { TokenLogo } from "./token-logo.tsx";
+import { TokenMenu, type TokenOption } from "./token-menu.tsx";
 
 export type Tab =
   | "deposit"
@@ -67,7 +68,12 @@ interface AmountFormProps {
   needsUnlock: boolean;
   mode?: "private" | "public";
   strict?: boolean;
-  onToggleAsset?: () => void;
+  /** When set, the input token is chosen from a dropdown. */
+  tokenMenu?: {
+    selected: string;
+    options: ReadonlyArray<TokenOption>;
+    onSelect: (id: string) => void;
+  };
   outputMultiplier?: number;
   onSubmit: (amount: bigint) => Promise<boolean | void>;
 }
@@ -123,25 +129,12 @@ function AmountForm(props: AmountFormProps) {
             className="min-w-0 flex-1 bg-transparent text-3xl md:text-4xl font-normal text-gray-900 outline-none placeholder:text-gray-400"
             aria-label={`Amount in ${props.inputSymbol}`}
           />
-          {props.onToggleAsset ? (
-            <button
-              type="button"
-              onClick={props.onToggleAsset}
-              className="bg-white border border-black/[0.06] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs hover:bg-gray-50 transition cursor-pointer shrink-0"
-              title="Click to switch token"
-            >
-              <TokenIcon symbol={props.inputSymbol} />
-              <span className="text-sm font-semibold text-gray-900">{props.inputSymbol}</span>
-              <svg
-                className="w-3.5 h-3.5 text-gray-400"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
+          {props.tokenMenu ? (
+            <TokenMenu
+              selected={props.tokenMenu.selected}
+              options={props.tokenMenu.options}
+              onSelect={props.tokenMenu.onSelect}
+            />
           ) : (
             <div className="bg-white border border-black/[0.06] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs shrink-0">
               <TokenIcon symbol={props.inputSymbol} />
@@ -291,7 +284,7 @@ export function ActionPanel({
   const [asset, setAsset] = useState<Asset>("sol");
   const [collateralMode, setCollateralMode] = useState<"add" | "remove">("add");
 
-  const toggleAsset = () => setAsset(asset === "sol" ? "usdc" : "sol");
+  const selectAsset = (id: string) => setAsset(id === "usdc" ? "usdc" : "sol");
 
   const {
     balances,
@@ -376,7 +369,24 @@ export function ActionPanel({
         max={walletMax}
         maxLabel="Available in wallet"
         cta={isSol ? "Shield SOL" : "Shield USDC"}
-        onToggleAsset={toggleAsset}
+        tokenMenu={{
+          selected: asset,
+          onSelect: selectAsset,
+          options: [
+            {
+              id: "sol",
+              symbol: "SOL",
+              name: "Solana",
+              detail: walletBalances === null ? undefined : formatUnits(walletBalances.sol, SOL_DECIMALS),
+            },
+            {
+              id: "usdc",
+              symbol: "USDC",
+              name: "USD Coin",
+              detail: walletBalances === null ? undefined : formatUnits(walletBalances.usdc, USDC_DECIMALS),
+            },
+          ],
+        }}
         note={
           isSol
             ? "SOL is wrapped automatically in the same transaction. The deposit amount becomes private once the MPC network credits it."
@@ -405,9 +415,26 @@ export function ActionPanel({
         symbol={isSol ? "SOL" : "USDC"}
         decimals={isSol ? SOL_DECIMALS : USDC_DECIMALS}
         max={free}
-        maxLabel="Free private balance"
+        maxLabel="Shielded balance"
         cta={isSol ? "Unshield SOL" : "Unshield USDC"}
-        onToggleAsset={toggleAsset}
+        tokenMenu={{
+          selected: asset,
+          onSelect: selectAsset,
+          options: [
+            {
+              id: "sol",
+              symbol: "cSOL",
+              name: "Confidential SOL",
+              detail: balances === null ? "Locked" : formatUnits(balances.freeSol, SOL_DECIMALS),
+            },
+            {
+              id: "usdc",
+              symbol: "cUSDC",
+              name: "Confidential USDC",
+              detail: balances === null ? "Locked" : formatUnits(balances.freeUsdc, USDC_DECIMALS),
+            },
+          ],
+        }}
         note={
           isSol
             ? "Withdrawing SOL takes two wallet confirmations: the private withdrawal, then unwrapping to native SOL."
@@ -416,7 +443,7 @@ export function ActionPanel({
         needsUnlock
         warning={(a) =>
           free !== null && a > free
-            ? "This is more than your free private balance, so the withdrawal will be refused."
+            ? "This is more than your shielded balance, so the withdrawal will be refused."
             : null
         }
         onSubmit={(a) => w.withdraw(asset, a)}
@@ -461,13 +488,13 @@ export function ActionPanel({
         <AmountForm
           key={`col-${collateralMode}`}
           inputLabel={add ? "Collateral to deposit" : "Collateral to remove"}
-          outputLabel={add ? "Borrowing power added" : "Free SOL returned"}
+          outputLabel={add ? "Borrowing power added" : "Shielded SOL returned"}
           inputSymbol={add ? "SOL" : "cSOL"}
           outputSymbol={add ? "cSOL" : "SOL"}
           symbol="SOL"
           decimals={SOL_DECIMALS}
           max={max}
-          maxLabel={add ? "Free SOL" : "Removable collateral"}
+          maxLabel={add ? "Shielded SOL" : "Removable collateral"}
           cta={add ? "Deposit Collateral" : "Remove Collateral"}
           mode={mode}
           strict={privateMode}
@@ -477,7 +504,7 @@ export function ActionPanel({
               ? check(
                   LendOp.AddCollateral,
                   a,
-                  "This is more than your free SOL.",
+                  "This is more than your shielded SOL.",
                 )
               : check(
                   LendOp.WithdrawCollateral,
@@ -530,11 +557,11 @@ export function ActionPanel({
         cta="Borrow USDC"
         mode={mode}
         strict={privateMode}
-        note="Borrowed USDC lands in your private free balance, and interest accrues on it continuously. Withdraw it to your wallet from the Withdraw tab."
+        note="Borrowed USDC lands in your shielded balance, and interest accrues on it continuously. Withdraw it to your wallet from the Withdraw tab."
         needsUnlock
         warning={(a) =>
           !privateMode && a > liquidity
-            ? "The pool does not have this much free USDC right now."
+            ? "The pool does not have enough available USDC right now."
             : check(LendOp.Borrow, a, "This would exceed your borrow limit.")
         }
         onSubmit={(a) =>
@@ -566,13 +593,13 @@ export function ActionPanel({
         cta="Repay USDC"
         mode={mode}
         strict={privateMode}
-        note="Repayment is paid from your private free USDC and includes the interest accrued so far. Deposit USDC first if you need more."
+        note="Repayment is paid from your shielded USDC and includes the interest accrued so far. Deposit USDC first if you need more."
         needsUnlock
         warning={(a) =>
           check(
             LendOp.Repay,
             a,
-            "This is more than your free USDC or your outstanding debt.",
+            "This is more than your shielded USDC or your outstanding debt.",
           )
         }
         onSubmit={(a) =>
@@ -597,14 +624,14 @@ export function ActionPanel({
         symbol="USDC"
         decimals={USDC_DECIMALS}
         max={balances === null ? null : balances.freeUsdc}
-        maxLabel="Free private USDC"
+        maxLabel="Shielded USDC"
         cta="Supply USDC"
         mode={mode}
         strict={privateMode}
         note="Supplied USDC earns interest from borrowers. Your supplied balance stays private. Deposit USDC first if you need more."
         needsUnlock
         warning={(a) =>
-          check(LendOp.Supply, a, "This is more than your free private USDC.")
+          check(LendOp.Supply, a, "This is more than your shielded USDC.")
         }
         onSubmit={(a) =>
           privateMode
@@ -633,11 +660,11 @@ export function ActionPanel({
         cta="Withdraw supply"
         mode={mode}
         strict={privateMode}
-        note="Your supply plus the interest it earned returns to your private free USDC. Withdraw it to your wallet from the Withdraw tab."
+        note="Your supply plus the interest it earned returns to your shielded USDC. Withdraw it to your wallet from the Withdraw tab."
         needsUnlock
         warning={(a) =>
           !privateMode && a > liquidity
-            ? "The pool does not have this much free USDC right now. Borrowers need to repay first."
+            ? "The pool does not have enough available USDC right now. Borrowers need to repay first."
             : check(
                 LendOp.WithdrawSupply,
                 a,

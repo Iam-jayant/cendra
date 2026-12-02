@@ -268,28 +268,28 @@ export function Overview({ onSelectTab }: { onSelectTab?: ((tab: AppTab) => void
 
         {/* The 7 Core Private Position Tiles */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-6">
-          {/* 1. Free SOL */}
+          {/* 1. Shielded SOL */}
           <Stat
-            label="Free SOL"
+            label="Shielded SOL"
             unit="SOL"
             value={balances ? sol(balances.freeSol) : <Hidden />}
             hint="Available to withdraw or deposit as collateral"
             badge={
               <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                Shielded
+                Available
               </span>
             }
           />
 
-          {/* 2. Free USDC */}
+          {/* 2. Shielded USDC */}
           <Stat
-            label="Free USDC"
+            label="Shielded USDC"
             unit="USDC"
             value={balances ? usdc(balances.freeUsdc) : <Hidden />}
             hint="Available to withdraw or supply to pool"
             badge={
               <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                Shielded
+                Available
               </span>
             }
           />

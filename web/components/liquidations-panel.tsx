@@ -139,7 +139,7 @@ export function LiquidationsPanel() {
                 Private balances are locked
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
-                Unlock your viewing key to liquidate using your confidential free USDC.
+                Unlock your viewing key to liquidate using your shielded USDC.
               </p>
             </div>
           </div>
@@ -316,7 +316,7 @@ export function LiquidationsPanel() {
         {/* Balance row with 50% & Max quick-fill buttons */}
         <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-black/[0.04]">
           <span className="text-xs text-gray-500">
-            Your free {privateMode ? "private" : ""} USDC:{" "}
+            Your {privateMode ? "shielded" : "available"} USDC:{" "}
             <span className="font-medium text-gray-800">
               {free === null
                 ? privateMode
@@ -373,12 +373,12 @@ export function LiquidationsPanel() {
           </div>
         )}
 
-        {/* Over free balance warning */}
+        {/* Over shielded balance warning */}
         {overFree && (
           <p className="mt-3 rounded-xl bg-red-50 px-3.5 py-2 text-xs text-red-700 border border-red-200/60">
             {free === null
-              ? "Unlock private balances to liquidate with free USDC."
-              : "This amount is more than your free private USDC balance."}
+              ? "Unlock private balances to liquidate with shielded USDC."
+              : "This amount is more than your shielded USDC balance."}
           </p>
         )}
 
@@ -431,7 +431,7 @@ export function LiquidationsPanel() {
             : !amountValid
             ? "Enter an amount to repay"
             : overFree
-            ? "Insufficient free USDC"
+            ? "Insufficient shielded USDC"
             : "Liquidate Position"}
         </button>
       </div>

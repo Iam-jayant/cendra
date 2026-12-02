@@ -142,7 +142,7 @@ const ERROR_TEXT: Record<number, string> = {
   6163: "The market's supply cap is reached. Try a smaller amount or try again later.",
   6164: "The market's borrow cap would be exceeded. Try a smaller amount or try again later.",
   6165: "This amount is above the per-asset cap.",
-  6166: "The pool does not have enough free USDC right now. Try a smaller amount or try again later.",
+  6166: "The pool does not have enough available USDC right now. Try a smaller amount or try again later.",
   6167: "The price account does not match the market's oracle. Refresh the page and try again.",
   6168: "The price account could not be verified. Refresh the page and try again.",
   6169: "The lending market configuration is invalid." + RETRY,

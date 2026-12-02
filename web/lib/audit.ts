@@ -60,13 +60,13 @@ export const DISCLOSURE_FIELDS: ReadonlyArray<{
   {
     key: "freeSol",
     bit: DisclosureField.FreeSol,
-    label: "Free SOL",
+    label: "Shielded SOL",
     unit: "SOL",
   },
   {
     key: "freeUsdc",
     bit: DisclosureField.FreeUsdc,
-    label: "Free USDC",
+    label: "Shielded USDC",
     unit: "USDC",
   },
   {

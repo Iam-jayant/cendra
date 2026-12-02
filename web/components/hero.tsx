@@ -2,13 +2,12 @@
 
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
-import { FAUCET_URL } from "../lib/config.ts";
 import { Button, LockIcon } from "./ui.tsx";
 
 const POINTS = [
   [
     "Encrypted balances",
-    "Free balances, collateral and debt are stored encrypted on-chain.",
+    "Shielded balances, collateral and debt are stored encrypted on-chain.",
   ],
   [
     "Arcium MPC",
