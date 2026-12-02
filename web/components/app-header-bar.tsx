@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
-import { formatUnits } from "../lib/format.ts";
-import { PREVIEW_LABEL, USDC_DECIMALS } from "../lib/config.ts";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { formatUnits, shortAddress } from "../lib/format.ts";
+import { USDC_DECIMALS } from "../lib/config.ts";
 import { useWalnut } from "./walnut-provider.tsx";
 import type { AppTab } from "./app-sidebar.tsx";
+import { WalletAvatar } from "./wallet-avatar.tsx";
 
 const TAB_TITLES: Record<string, { title: string; subtitle: string }> = {
   dashboard: {
@@ -72,6 +74,7 @@ export function AppHeaderBar({
   activeTab,
   onToggleSidebar,
 }: AppHeaderBarProps) {
+  const { publicKey } = useWallet();
   const { price } = useWalnut();
 
   const tabInfo = TAB_TITLES[activeTab] ??
@@ -120,11 +123,7 @@ export function AppHeaderBar({
           </div>
         </div>
 
-        <div className="flex flex-col items-end gap-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-semibold text-amber-900 text-center">
-            {PREVIEW_LABEL}
-          </span>
-
+        <div className="flex items-center gap-2.5">
           {/* Clean, minimal Pyth Oracle SOL Price indicator */}
           <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-black/[0.04] shadow-[0_2px_8px_rgba(0,0,0,0.02)] text-xs font-medium text-gray-600">
             <span className="text-gray-400 font-normal">SOL:</span>
@@ -132,6 +131,18 @@ export function AppHeaderBar({
               ${usdc(price.price)}
             </span>
           </div>
+
+          {publicKey !== null && (
+            <div
+              className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white border border-black/[0.05] shadow-[0_2px_8px_rgba(0,0,0,0.02)] text-xs font-medium text-gray-800"
+              title={publicKey.toBase58()}
+            >
+              <WalletAvatar address={publicKey.toBase58()} size={28} />
+              <span className="font-mono font-semibold text-[11px] text-black">
+                {shortAddress(publicKey.toBase58())}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </header>

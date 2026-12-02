@@ -2,11 +2,12 @@
 
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
-import { FAUCET_URL, NETWORK_LABEL } from "../lib/config.ts";
+import { NETWORK_LABEL } from "../lib/config.ts";
 import { shortAddress } from "../lib/format.ts";
 import { useWalnut } from "./walnut-provider.tsx";
 import { Button, LockIcon } from "./ui.tsx";
 import { WalnutLogo } from "./brand-logo.tsx";
+import { WalletAvatar } from "./wallet-avatar.tsx";
 
 export function Logo() {
   return (
@@ -47,10 +48,11 @@ export function Header() {
             <Button
               variant="dark"
               onClick={() => void disconnect()}
-              className="py-1.5"
+              className="py-1.5 pl-2 pr-3"
               title="Disconnect wallet"
             >
-              {shortAddress(publicKey.toBase58())}
+              <WalletAvatar address={publicKey.toBase58()} size={20} />
+              <span>{shortAddress(publicKey.toBase58())}</span>
             </Button>
           ) : (
             <Button

@@ -369,7 +369,7 @@ export function AppSidebar({
                 title={isCollapsed ? publicKey.toBase58() : undefined}
               >
                 {/* Profile picture generated from the wallet address */}
-                <WalletAvatar address={publicKey.toBase58()} size={32} />
+                <WalletAvatar address={publicKey.toBase58()} size={36} />
                 {!isCollapsed && (
                   <div className="min-w-0">
                     <p className="text-[12px] font-semibold text-black truncate leading-tight">
