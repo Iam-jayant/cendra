@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Walnut-Solana: private lending on Solana coordinated with Arcium MPC"
 edition = "2021"
 publish = false
+license = "MIT"
 
 [lib]
 crate-type = ["cdylib", "lib"]
