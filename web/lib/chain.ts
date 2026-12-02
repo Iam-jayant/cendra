@@ -422,7 +422,7 @@ export function pythToUsdcPerSol(price: bigint, exponent: number): bigint {
     : scaled / 10n ** BigInt(-exponent);
 }
 
-/** Reads the Pyth devnet SOL/USD price; falls back to 150 USDC. */
+/** Reads the Pyth SOL/USD price; falls back to 150 USDC. */
 export async function fetchSolPrice(
   connection: Connection,
 ): Promise<PriceInfo> {

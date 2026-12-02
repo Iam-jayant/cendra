@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 /*
@@ -65,6 +66,13 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         {children}
+        {/* Vercel Web Analytics. It reports nothing until Analytics is enabled
+            for the project in the Vercel dashboard. The script is served from
+            this site, so no third party sees visitors. */}
+        <Script id="vercel-analytics" strategy="afterInteractive">
+          {"window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };"}
+        </Script>
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );

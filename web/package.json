@@ -2,7 +2,7 @@
   "name": "@walnut/web",
   "version": "0.0.0",
   "private": true,
-  "description": "Walnut-Solana Web App (Next.js App Router, Solana devnet)",
+  "description": "Walnut-Solana Web App (Next.js App Router, Solana)",
   "type": "module",
   "scripts": {
     "sdk:build": "pnpm --filter @walnut/sdk build",

@@ -1,4 +1,4 @@
-// Read-only devnet check of the Web App's chain module: loads the Market, the
+// Read-only check of the Web App's chain module: loads the Market, the
 // AssetState LTV, the MXE key and the Pyth SOL price. No keys, no signing.
 //
 //   pnpm --filter @walnut/web smoke

@@ -1,12 +1,8 @@
-// Public configuration of the Walnut public preview deployment. No secrets live here.
+// Public configuration of the Walnut deployment. No secrets live here.
 import { PublicKey } from "@solana/web3.js";
 
 export const NETWORK = "devnet";
 export const NETWORK_LABEL = "Solana";
-/** Shown wherever the app names its network: the funds here have no value. */
-export const PREVIEW_LABEL = "Public preview · test funds only";
-/** The mainnet program address. Replace when it is deployed. */
-export const MAINNET_PROGRAM_ADDRESS = "TBD";
 export const PROGRAM_ID = new PublicKey(
   "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
 );
@@ -19,7 +15,7 @@ export const USDC_MINT = new PublicKey(
 export const WSOL_MINT = new PublicKey(
   "So11111111111111111111111111111111111111112",
 );
-/** Shared Arcium devnet cluster. */
+/** Arcium cluster offset. */
 export const CLUSTER_OFFSET = 456;
 
 export const DEFAULT_RPC_URL = "https://api.devnet.solana.com";
@@ -33,7 +29,7 @@ export const QUEUE_COMPUTE_UNITS = 600_000;
 /** SOL kept in the wallet for fees and token account rent when using Max. */
 export const SOL_FEE_RESERVE = 10_000_000n;
 
-/** The RPC endpoint: NEXT_PUBLIC_RPC_URL when set, else the public devnet RPC. */
+/** The RPC endpoint: NEXT_PUBLIC_RPC_URL when set, else the default RPC. */
 export function rpcUrl(): string {
   // Dot access so Next.js inlines the value into the browser bundle.
   const fromEnv = process.env.NEXT_PUBLIC_RPC_URL;
@@ -43,5 +39,5 @@ export function rpcUrl(): string {
 }
 
 export function explorerTx(signature: string): string {
-  return `https://explorer.solana.com/tx/${signature}?cluster=devnet`;
+  return `https://explorer.solana.com/tx/${signature}`;
 }

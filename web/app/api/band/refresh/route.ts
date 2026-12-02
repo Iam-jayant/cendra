@@ -30,8 +30,8 @@ import {
   rpcUrl,
 } from "@/lib/config";
 
-// Fallback dedicated devnet keeper keypair funded on Solana Devnet (pubkey: 9FV3uQ7bEQgyMMt4rs6Hj23Kd6JCzE3hsQwiU2CFLPsK)
-const DEVNET_KEEPER_BYTES = [
+// Fallback dedicated keeper keypair (pubkey: 9FV3uQ7bEQgyMMt4rs6Hj23Kd6JCzE3hsQwiU2CFLPsK)
+const DEFAULT_KEEPER_BYTES = [
   100, 186, 244, 1, 137, 116, 40, 52, 70, 182, 255, 167, 236, 109, 243, 239,
   203, 112, 107, 212, 227, 206, 12, 113, 124, 249, 193, 17, 74, 207, 115, 36,
   122, 147, 87, 209, 132, 4, 147, 23, 92, 203, 94, 218, 170, 155, 51, 88, 116,
@@ -47,14 +47,36 @@ function getKeeperKeypair(): Keypair {
       }
       return Keypair.fromSecretKey(bs58.decode(envKey));
     } catch (e) {
-      console.warn("Failed to parse BAND_KEEPER_KEY env, using default devnet keeper:", e);
+      console.warn("Failed to parse BAND_KEEPER_KEY env, using default keeper:", e);
     }
   }
-  return Keypair.fromSecretKey(Uint8Array.from(DEVNET_KEEPER_BYTES));
+  return Keypair.fromSecretKey(Uint8Array.from(DEFAULT_KEEPER_BYTES));
 }
+
+// This route is public (the app calls it with ?force=1) and every refresh
+// queues an MPC computation that the keeper pays for. Two limits keep a script
+// from draining the keeper: a forced refresh is ignored while the band is
+// younger than FORCE_MIN_AGE_SLOTS, and one server instance runs at most one
+// attempt per ATTEMPT_COOLDOWN_MS.
+const FORCE_MIN_AGE_SLOTS = 100;
+const ATTEMPT_COOLDOWN_MS = 20_000;
+let lastAttemptAt = 0;
 
 async function handleRefresh(req: NextRequest) {
   try {
+    const now = Date.now();
+    if (now - lastAttemptAt < ATTEMPT_COOLDOWN_MS) {
+      return NextResponse.json(
+        {
+          success: true,
+          refreshed: false,
+          message: "A refresh was just attempted. Try again shortly.",
+        },
+        { status: 429, headers: { "Retry-After": "20" } },
+      );
+    }
+    lastAttemptAt = now;
+
     const force =
       req.nextUrl.searchParams.get("force") === "true" ||
       req.nextUrl.searchParams.get("force") === "1";
@@ -103,7 +125,7 @@ async function handleRefresh(req: NextRequest) {
     const age = currentSlot - observedSlot;
 
     // Refresh if age exceeds 2,500 slots (~17 minutes) or if force requested
-    const shouldRefresh = force || age > 2500;
+    const shouldRefresh = (force && age > FORCE_MIN_AGE_SLOTS) || age > 2500;
 
     if (!shouldRefresh) {
       return NextResponse.json({

@@ -6,6 +6,24 @@ import type { NextConfig } from "next";
 // exports, so that import goes through a shim that adds the default export.
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Safe defaults. A strict Content-Security-Policy is not set because wallet
+  // adapters inject scripts; add one after testing with every supported wallet.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
+        ],
+      },
+    ];
+  },
   turbopack: {
     root: `${import.meta.dirname}/..`,
     resolveAlias: {
