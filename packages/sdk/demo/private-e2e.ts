@@ -1693,10 +1693,14 @@ class PrivateE2E {
         after.collateralSol,
         this.collateralBefore,
       );
+      // The add step shields only the shortfall, so free SOL left by an
+      // earlier run is used first and returns here.
       this.check(
         "free SOL back (withdrawn collateral)",
         after.freeSol,
-        this.freeSolBefore + COLLATERAL_LAMPORTS,
+        this.freeSolBefore > COLLATERAL_LAMPORTS
+          ? this.freeSolBefore
+          : COLLATERAL_LAMPORTS,
       );
       return { detail: `withdrew ${sol(COLLATERAL_LAMPORTS)} SOL collateral` };
     });
