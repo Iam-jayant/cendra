@@ -1,7 +1,7 @@
 //! A small, dependency-free SHA-256.
 //!
 //! The Operation Intent commitments (`commitment.rs`) need a collision-resistant
-//! hash, but none of the crates Walnut may depend on (`anchor-lang`,
+//! hash, but none of the crates Cendra may depend on (`anchor-lang`,
 //! `arcium-anchor`, `arcium-client`, `arcium-macros`) exposes one: Anchor 1.0
 //! dropped `solana_program::hash`, and the Arcium helpers keep theirs private.
 //! Task 3.2 may not add a crate, so this module implements FIPS 180-4 SHA-256

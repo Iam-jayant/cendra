@@ -2,7 +2,7 @@
 //!
 //! A Lock records that one operation holds write authority over an account
 //! until a Lock-expiry slot. The safety invariant is NOT "only one computation
-//! is executing" (Walnut cannot prove that after expiry); it is "only one
+//! is executing" (Cendra cannot prove that after expiry); it is "only one
 //! generation is current, and only a callback bound to that generation may
 //! commit." Lock expiry therefore permits *abandonment*, it does not assert
 //! that an old computation has stopped. (Design: "Generations and Locks";

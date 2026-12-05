@@ -11,7 +11,7 @@
 //! OperationCounter = PDA[ "operation_counter" | owner (32) ]
 //! ```
 //!
-//! * The program-level constant separates Intents from every other Walnut PDA.
+//! * The program-level constant separates Intents from every other Cendra PDA.
 //! * `owner` is the operation owner. Two owners can never share an address.
 //! * `sequence` is a monotonically increasing number taken from the owner's
 //!   [`OperationCounter`]. One sequence value is consumed per Intent, so two

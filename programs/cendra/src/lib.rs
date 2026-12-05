@@ -1,9 +1,9 @@
-//! Walnut-Solana program.
+//! Cendra-Solana program.
 //!
 //! This is the Arcium/Anchor workspace scaffold plus the Task 2 feasibility
 //! gate. It contains the standard `add_together` hello-world computation used
 //! to verify the toolchain (Task 1.5) and the Task 2.2 persistent encrypted
-//! Position state spike (`init_position` / `apply_position_delta`). No Walnut
+//! Position state spike (`init_position` / `apply_position_delta`). No Cendra
 //! financial logic is added until the Arcium feasibility gate (Task 2) passes.
 //!
 //! Task 4.1 adds the first production instructions: `initialize_market` and
@@ -250,7 +250,7 @@ fn register_comp_def(accounts: &InitCompDef<'_>, circuit: CompDefCircuit) -> Res
 }
 
 #[arcium_program]
-pub mod walnut {
+pub mod cendra {
     use super::*;
 
     /// Registers the computation definition of one confidential-path circuit
@@ -1869,7 +1869,7 @@ pub mod walnut {
         abandon_unshield_handler(ctx)
     }
 
-    // ---- walnut-diffn: position_op -------------------------------------------
+    // ---- cendra-diffn: position_op -------------------------------------------
 
     #[cfg(feature = "legacy")]
     /// Registers the `position_op` computation definition with the MXE.
@@ -2258,7 +2258,7 @@ pub mod walnut {
         abandon_rotation_handler(ctx)
     }
 
-    // ---- walnut-lend ---------------------------------------------------------
+    // ---- cendra-lend ---------------------------------------------------------
 
     /// Admin, idempotent: creates the `LendingPool` (seeding the supply totals
     /// from the USDC vault balance) and records the oracle account, feed id and
@@ -3679,7 +3679,7 @@ pub mod walnut {
         abandon_supply_flow_handler(ctx)
     }
 
-    // ---- walnut-private (ADR-0004): encrypted-amount operations -------------
+    // ---- cendra-private (ADR-0004): encrypted-amount operations -------------
 
     #[cfg(feature = "legacy")]
     /// Registers the `pool_op` computation definition.
@@ -5160,7 +5160,7 @@ pub struct InitUnshieldCompDef<'info> {
     pub system_program: Program<'info, System>,
 }
 
-// ---- walnut-diffn: position_op accounts and helpers ---------------------------
+// ---- cendra-diffn: position_op accounts and helpers ---------------------------
 
 /// `position_op(state, owner: Shared, op: u8, amount: u64, price: u64,
 /// ltv_bps: u64)` arguments: the stored state, the bare `Shared` output owner
@@ -6845,7 +6845,7 @@ pub struct InitRecoverEmptyPoolCompDef<'info> {
     pub system_program: Program<'info, System>,
 }
 
-// ---- walnut-lend: helpers, accounts ---------------------------------------
+// ---- cendra-lend: helpers, accounts ---------------------------------------
 
 /// Reads and validates the Pyth `PriceUpdateV2` account against the pool's
 /// oracle configuration. Returns the conservative price (USDC base units per
@@ -7354,7 +7354,7 @@ pub struct InitDisclosePositionCompDef<'info> {
     pub system_program: Program<'info, System>,
 }
 
-// ---- walnut-private (ADR-0004): helpers and account structs --------------------
+// ---- cendra-private (ADR-0004): helpers and account structs --------------------
 
 /// The computation offset a callback belongs to (the Intent's offset, or the
 /// retry offset + 1), as in `supply_flow_callback`.

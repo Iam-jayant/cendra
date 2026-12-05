@@ -10,7 +10,7 @@
 
 use arcis::*;
 
-/// Arcis circuits for Walnut-Solana.
+/// Arcis circuits for Cendra-Solana.
 ///
 /// Scaffold plus the Task 2.2 Arcium feasibility gate.
 ///
@@ -364,7 +364,7 @@ mod circuits {
     // ---- Demo: position_op ---------------------------------------------------
 
     /// Demo position operation on the stored Position state: 0 add collateral,
-    /// 1 withdraw collateral, 2 borrow, 3 repay (see the walnut-diffn design).
+    /// 1 withdraw collateral, 2 borrow, 3 repay (see the cendra-diffn design).
     /// `debt_shares_usdc` holds plain debt in USDC base units. Public `op`,
     /// `amount`, `price` and `ltv_bps` are multiplied and compared only; there
     /// is no division. A refusal returns the state unchanged, still resealed
@@ -444,9 +444,9 @@ mod circuits {
         )
     }
 
-    // ---- walnut-lend: lend_op ------------------------------------------------
+    // ---- cendra-lend: lend_op ------------------------------------------------
 
-    /// Lending position operation (walnut-lend design): 0 add collateral,
+    /// Lending position operation (cendra-lend design): 0 add collateral,
     /// 1 withdraw collateral, 2 borrow, 3 repay, 4 supply, 5 withdraw supply,
     /// 6 health check, 7 liquidate. `shares` is the public share amount the
     /// Program computed; for op 7 `amount` is the seize lamports and `shares`
@@ -557,7 +557,7 @@ mod circuits {
         )
     }
 
-    // ---- walnut-private: encrypted-amount pool operations ---------------------
+    // ---- cendra-private: encrypted-amount pool operations ---------------------
 
     /// Encrypted operation input. The owner's client computes `shares` from the
     /// public index and encrypts both values; the circuit only VERIFIES the
@@ -1064,7 +1064,7 @@ mod circuits {
         new_owner.from_arcis(s)
     }
 
-    // ---- walnut-lend task 1.2: selective disclosure --------------------------
+    // ---- cendra-lend task 1.2: selective disclosure --------------------------
     /// Re-seals a field-masked copy of the Position to an auditor key. Mask
     /// bits 0 to 4 select free_sol, free_usdc, collateral, supply_shares,
     /// debt_shares; unselected fields are zero. The stored Position is not
@@ -1097,7 +1097,7 @@ mod circuits {
     // ---- Task 7.1: fixed-point helpers ----------------------------------------
     //
     // Plain `u128` arithmetic, the same algorithm as
-    // `programs/walnut/src/math/fixed.rs` and
+    // `programs/cendra/src/math/fixed.rs` and
     // `packages/reference-model/src/fixed.ts`. Arcis has no 256-bit type and no
     // `Result`, so every helper assumes its caller range-checked the operands
     // against the committed domain (`shares <= 10^16`, `WAD <= index <= 10^21`,
@@ -1235,7 +1235,7 @@ mod circuits {
     // ---- Task 7.3: Pool interest checkpoint -----------------------------------
 
     /// Scalar form of the Pool interest checkpoint (see
-    /// `programs/walnut/src/math/checkpoint.rs` for the definition and the
+    /// `programs/cendra/src/math/checkpoint.rs` for the definition and the
     /// rounding): returns `(reserves', supplier_equity, new_debt, ok)`.
     ///
     /// ```text
@@ -1330,7 +1330,7 @@ mod circuits {
     // ---- Task 7.5: reserve withdrawal ------------------------------------------
 
     /// Reserve withdrawal over the decrypted payload (plaintext twin:
-    /// `programs/walnut/src/math/checkpoint.rs::reserve_withdrawal`).
+    /// `programs/cendra/src/math/checkpoint.rs::reserve_withdrawal`).
     ///
     /// FIRST the interest checkpoint (`checkpoint_pool`), THEN all-or-zero
     /// approval: the full `requested` amount is approved only if it is
@@ -1402,7 +1402,7 @@ mod circuits {
     }
     // ---- Task 8: supply and withdraw supply ------------------------------------
     /// Supply or withdraw-supply over the decrypted Pool and Position
-    /// (plaintext twin: `programs/walnut/src/math/supply.rs::supply_flow`).
+    /// (plaintext twin: `programs/cendra/src/math/supply.rs::supply_flow`).
     ///
     /// FIRST the interest checkpoint, THEN all-or-zero:
     /// supply (`requested` = USDC units) mints `requested * 1_000` shares into
@@ -1625,7 +1625,7 @@ mod circuits {
     // ---- Task 8.1: recovery of an empty Pool's dust residue ----------------------
 
     /// Recovery of an empty Pool's dust residue (plaintext twin:
-    /// `programs/walnut/src/math/supply.rs::recover_empty_pool`).
+    /// `programs/cendra/src/math/supply.rs::recover_empty_pool`).
     ///
     /// FIRST the interest checkpoint, THEN all-or-zero: applies only when no
     /// Supply Shares and no Debt Shares exist after the checkpoint, the
@@ -1889,7 +1889,7 @@ mod tests {
         assert!(supplies >= 30 && recoveries >= 9);
     }
 
-    // ---- walnut-private (ADR-0004, task P.8): the private circuit rules -----
+    // ---- cendra-private (ADR-0004, task P.8): the private circuit rules -----
 
     const SCALE: u128 = 1_000_000_000;
 

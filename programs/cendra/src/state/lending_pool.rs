@@ -1,4 +1,4 @@
-//! `LendingPool` (walnut-lend): public totals, 1e9-scale interest indexes and
+//! `LendingPool` (cendra-lend): public totals, 1e9-scale interest indexes and
 //! the oracle configuration of the lending market.
 //!
 //! PDA `["lending_pool", market]`. Layout (offsets include the 8-byte
@@ -22,7 +22,7 @@ use crate::math::{BPS_DENOMINATOR, WAD};
 /// PDA seed prefix.
 pub const LENDING_POOL_SEED: &[u8] = b"lending_pool";
 
-/// Rates follow the public totals (walnut-lend path).
+/// Rates follow the public totals (cendra-lend path).
 pub const RATE_SOURCE_TOTALS: u8 = 0;
 /// Rates follow the revealed utilization band of the encrypted Pool
 /// (ADR-0004): borrowers at the band's upper edge, suppliers at its lower edge.
@@ -310,7 +310,7 @@ mod tests {
         );
     }
 
-    /// Feature: walnut-lend, Property 5: Indexes are monotonic and interest is conserved.
+    /// Feature: cendra-lend, Property 5: Indexes are monotonic and interest is conserved.
     /// **Validates: Requirements 4.1, 4.2, 4.3**
     #[test]
     fn prop_indexes_monotonic_and_interest_conserved() {

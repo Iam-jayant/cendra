@@ -1,4 +1,4 @@
-//! walnut-lend `lend_op` (ops 0 to 7): queue, callback and abandon rules.
+//! cendra-lend `lend_op` (ops 0 to 7): queue, callback and abandon rules.
 //!
 //! One circuit (`lend_op`) mutates the encrypted Position for add or withdraw
 //! collateral (0, 1), borrow (2), repay (3), supply (4), withdraw supply (5),
@@ -939,7 +939,7 @@ mod tests {
         }
     }
 
-    /// Feature: walnut-lend, Property 7: Pause blocks exactly the risk-increasing ops.
+    /// Feature: cendra-lend, Property 7: Pause blocks exactly the risk-increasing ops.
     /// **Validates: Requirements 2.1, 2.2**
     #[test]
     fn pause_matrix_blocks_exactly_supply_borrow_add_collateral_liquidation() {
@@ -964,7 +964,7 @@ mod tests {
         assert!(ensure_lend_op_allowed(&only_borrow, OP_REPAY, 10).is_ok());
     }
 
-    /// Feature: walnut-lend, Property 8: Caps bound public totals.
+    /// Feature: cendra-lend, Property 8: Caps bound public totals.
     /// **Validates: Requirements 2.3, 2.4, 2.5**
     #[test]
     fn caps_bound_supply_borrow_and_collateral() {
@@ -1111,7 +1111,7 @@ mod tests {
         );
     }
 
-    /// Feature: walnut-lend, Property 11: Pool totals match applied operations.
+    /// Feature: cendra-lend, Property 11: Pool totals match applied operations.
     /// **Validates: Requirements 3.5, 4.6**
     #[test]
     fn pool_totals_follow_applied_ops() {

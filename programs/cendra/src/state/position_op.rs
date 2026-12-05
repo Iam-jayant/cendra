@@ -1,4 +1,4 @@
-//! Demo `position_op` (walnut-diffn): add or withdraw collateral, borrow, and
+//! Demo `position_op` (cendra-diffn): add or withdraw collateral, borrow, and
 //! repay on the encrypted Position, as pure encrypted state updates (no token
 //! transfer). Shaped like `state::unshield`: queue, callback, abandon.
 //!

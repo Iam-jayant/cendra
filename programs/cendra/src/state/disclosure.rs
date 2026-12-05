@@ -1,4 +1,4 @@
-//! `Disclosure` (walnut-lend): a field-masked copy of a Position sealed to an
+//! `Disclosure` (cendra-lend): a field-masked copy of a Position sealed to an
 //! auditor's x25519 key.
 //!
 //! PDA `["disclosure", position, auditor]`. The owner creates (or reuses) the

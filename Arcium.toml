@@ -17,7 +17,7 @@ backends = ["Cerberus"]
 #
 # Devnet uses the shared Arcium devnet cluster (offset 456). Clients, tests, and
 # the benchmark harness derive cluster PDAs from this offset; the MXE and comp
-# def PDAs derive from the program id, not the offset. See docs/DEVNET_DEPLOY.md.
+# def PDAs derive from the program id, not the offset.
 [clusters.devnet]
 offset = 456
 

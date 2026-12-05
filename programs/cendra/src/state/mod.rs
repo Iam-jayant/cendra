@@ -1,4 +1,4 @@
-//! Shared on-chain state primitives for the Walnut coordination layer.
+//! Shared on-chain state primitives for the Cendra coordination layer.
 //!
 //! Task 2.1 added the pure-Rust generation / Lock / Operation Intent state
 //! machine. Task 3.1 promotes it to the production foundation:

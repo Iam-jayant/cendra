@@ -1,4 +1,4 @@
-//! Walnut-Lend `lend_op` support: `abandon_lend_op` and the vault transfer
+//! Cendra-Lend `lend_op` support: `abandon_lend_op` and the vault transfer
 //! helpers shared with the callback. Queue and callback account structs live
 //! in `lib.rs`; the rules live in `state::lend_op`.
 //!

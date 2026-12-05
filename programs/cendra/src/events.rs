@@ -750,7 +750,7 @@ pub struct EmptyPoolRecoveryAbandoned {
     pub slot: u64,
 }
 
-// ---- walnut-diffn: position_op -------------------------------------------------
+// ---- cendra-diffn: position_op -------------------------------------------------
 
 /// Emitted by `position_op` when the operation was queued. `op` and `amount`
 /// are public by design; balances stay encrypted.
@@ -808,7 +808,7 @@ pub struct PositionOpAbandoned {
     pub slot: u64,
 }
 
-/// Emitted by `init_lending_pool` (walnut-lend).
+/// Emitted by `init_lending_pool` (cendra-lend).
 #[event]
 pub struct LendingPoolInitialized {
     pub market: Pubkey,
@@ -950,7 +950,7 @@ pub struct DisclosureAbandoned {
     pub slot: u64,
 }
 
-// ---- walnut-private (ADR-0004): no event carries an amount or share count ----
+// ---- cendra-private (ADR-0004): no event carries an amount or share count ----
 
 /// Emitted when a private operation is queued. `kind` is the Intent kind tag
 /// and `op` the public operation code; amounts stay encrypted.

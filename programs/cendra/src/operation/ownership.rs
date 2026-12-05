@@ -44,7 +44,7 @@
 //! * [`ReclaimKind::ExpiredComputationFee`] is `reclaimExpiredComputationFee`:
 //!   the fee of a computation that expired without executing returns to the
 //!   payer. It is allowed only after `Expired` or `Abandoned`. Arcium enforces
-//!   that the computation really expired; Walnut only refuses the request when
+//!   that the computation really expired; Cendra only refuses the request when
 //!   the Intent's own outcome rules it out.
 //!
 //! Neither is allowed while the Intent is `Queued`, because a queued

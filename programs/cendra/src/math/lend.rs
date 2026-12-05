@@ -1,4 +1,4 @@
-//! Walnut-Lend public share maths and the plain-Rust mirror of the `lend_op`
+//! Cendra-Lend public share maths and the plain-Rust mirror of the `lend_op`
 //! circuit (`encrypted-ixs/src/lib.rs`, task 1.1).
 //!
 //! The lending indexes use the 9-decimal scale [`INDEX_SCALE`] (`1e9`), not the
@@ -309,7 +309,7 @@ mod tests {
         assert_eq!(n, s);
     }
 
-    /// Feature: walnut-lend, Property 1: Refusal leaves the Position unchanged.
+    /// Feature: cendra-lend, Property 1: Refusal leaves the Position unchanged.
     /// **Validates: Requirements 3.3, 5.5, 5.6, 2.2**
     #[test]
     fn prop_refusal_leaves_state_unchanged() {
@@ -327,7 +327,7 @@ mod tests {
         }
     }
 
-    /// Feature: walnut-lend, Property 2: Borrow and withdraw respect the LTV.
+    /// Feature: cendra-lend, Property 2: Borrow and withdraw respect the LTV.
     /// **Validates: Requirements 1.1, 4.6, 9.4**
     #[test]
     fn prop_ltv_holds_after_borrow_or_withdraw() {
@@ -359,7 +359,7 @@ mod tests {
         }
     }
 
-    /// Feature: walnut-lend, Property 3: Full repay clears debt exactly.
+    /// Feature: cendra-lend, Property 3: Full repay clears debt exactly.
     /// **Validates: Requirements 4.6, 10.2**
     #[test]
     fn prop_full_repay_clears_debt() {
@@ -372,7 +372,7 @@ mod tests {
         }
     }
 
-    /// Feature: walnut-lend, Property 4: Supply then withdraw never creates value.
+    /// Feature: cendra-lend, Property 4: Supply then withdraw never creates value.
     /// **Validates: Requirements 3.1, 3.2, 4.3, 10.4**
     #[test]
     fn prop_supply_withdraw_never_creates_value() {
@@ -393,7 +393,7 @@ mod tests {
         }
     }
 
-    /// Feature: walnut-lend, Property 6: Liquidation only when unhealthy and within the close factor.
+    /// Feature: cendra-lend, Property 6: Liquidation only when unhealthy and within the close factor.
     /// **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6**
     #[test]
     fn prop_liquidation_rules() {
@@ -418,7 +418,7 @@ mod tests {
         }
     }
 
-    /// Feature: walnut-lend, Property 11: Pool totals match applied operations.
+    /// Feature: cendra-lend, Property 11: Pool totals match applied operations.
     /// **Validates: Requirements 3.5, 4.6**
     #[test]
     fn prop_totals_match_applied_ops() {

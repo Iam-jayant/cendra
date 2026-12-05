@@ -1,4 +1,4 @@
-//! `init_lending_pool` (walnut-lend): creates the `LendingPool`, seeds its
+//! `init_lending_pool` (cendra-lend): creates the `LendingPool`, seeds its
 //! supply totals from the USDC vault balance and records the oracle
 //! configuration. Admin only and idempotent: a repeat call updates only the
 //! oracle account, feed id and maximum price age.

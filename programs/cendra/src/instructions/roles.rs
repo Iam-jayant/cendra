@@ -63,10 +63,10 @@ pub struct SetUpgradeAuthority<'info> {
     pub admin: Signer<'info>,
     #[account(mut, seeds = [MARKET_SEED], bump = market.bump)]
     pub market: Box<Account<'info, Market>>,
-    /// CHECK: the Walnut program account. Its address is fixed here and its
+    /// CHECK: the Cendra program account. Its address is fixed here and its
     /// loader state is parsed by `check_loader_upgrade_authority`.
     #[account(address = crate::ID)]
-    pub walnut_program: UncheckedAccount<'info>,
+    pub cendra_program: UncheckedAccount<'info>,
     /// CHECK: the program-data account. `check_loader_upgrade_authority`
     /// requires it to be the one the program account points at, owned by the
     /// loader, and naming the new upgrade authority.
@@ -152,7 +152,7 @@ pub fn set_upgrade_authority_handler(
     let accounts = &mut *ctx.accounts;
     let market_key = accounts.market.key();
     let admin = accounts.admin.key();
-    let program_info = accounts.walnut_program.to_account_info();
+    let program_info = accounts.cendra_program.to_account_info();
     let program_data_info = accounts.program_data.to_account_info();
     let old_authority = {
         let program_bytes = program_info.try_borrow_data()?;

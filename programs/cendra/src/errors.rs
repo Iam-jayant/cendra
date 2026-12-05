@@ -351,7 +351,7 @@ pub enum ErrorCode {
     PositionOpPositionNotActive,
     #[msg("The Operation Intent is not this Position's queued position operation")]
     PositionOpIntentMismatch,
-    // walnut-lend appends the lending, liquidation and disclosure codes.
+    // cendra-lend appends the lending, liquidation and disclosure codes.
     #[msg("This instruction does not run that lending operation")]
     LendOpWrongEntry,
     #[msg("Unknown lending operation")]
@@ -850,15 +850,15 @@ mod tests {
         assert_eq!(u32::from(ErrorCode::SupplyIntentMismatch), 6153);
         assert_eq!(u32::from(ErrorCode::ClaimCountOverflow), 6154);
         assert_eq!(u32::from(ErrorCode::ClaimCountUnderflow), 6155);
-        // The walnut-diffn demo appends the position operation codes.
+        // The cendra-diffn demo appends the position operation codes.
         assert_eq!(u32::from(ErrorCode::PositionOpNotOwner), 6156);
         assert_eq!(u32::from(ErrorCode::PositionOpIntentMismatch), 6158);
-        // walnut-lend appends the lending, liquidation and disclosure codes.
+        // cendra-lend appends the lending, liquidation and disclosure codes.
         assert_eq!(u32::from(ErrorCode::LendOpWrongEntry), 6159);
         assert_eq!(u32::from(ErrorCode::OracleAccountMismatch), 6167);
         assert_eq!(u32::from(ErrorCode::LendPoolConfigInvalid), 6169);
         assert_eq!(u32::from(ErrorCode::DisclosureAuditorMismatch), 6176);
-        // walnut-private (ADR-0004) appends the private-operation codes.
+        // cendra-private (ADR-0004) appends the private-operation codes.
         assert_eq!(u32::from(ErrorCode::PrivateOpInvalid), 6177);
         assert_eq!(u32::from(ErrorCode::PrivateInputKeyInvalid), 6181);
     }

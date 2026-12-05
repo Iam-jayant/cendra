@@ -1,14 +1,14 @@
 [package]
-name = "walnut"
+name = "cendra"
 version = "0.1.0"
-description = "Walnut-Solana: private lending on Solana coordinated with Arcium MPC"
+description = "Cendra-Solana: private lending on Solana coordinated with Arcium MPC"
 edition = "2021"
 publish = false
 license = "MIT"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "walnut"
+name = "cendra"
 
 [features]
 # `legacy` holds the spike circuits, the public-amount lending path, the
@@ -34,7 +34,7 @@ custom-panic = []
 # arcium-anchor 0.16.0 itself depends on anchor-lang =1.0.2.
 [dependencies]
 anchor-lang = { version = "=1.0.2", features = ["init-if-needed"] }
-# Walnut accepts classic SPL Token only (wSOL native mint and Circle USDC);
+# Cendra accepts classic SPL Token only (wSOL native mint and Circle USDC);
 # Token-2022 is out of v1 scope. The `token_2022` feature is enabled only because
 # Anchor's `token::*` account-constraint codegen references
 # `anchor_spl::token_2022` / `token_interface`; instructions still take

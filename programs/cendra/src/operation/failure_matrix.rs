@@ -299,7 +299,7 @@ fn item11_late_callback_after_terminal_is_noop() {
 //
 // Item 12 (finalized-rent claim, `claimComputationRent`) and item 13
 // (expired-fee reclaim, `reclaimExpiredComputationFee`) are Arcium
-// account-lifecycle actions, not Walnut Intent transitions: they close or
+// account-lifecycle actions, not Cendra Intent transitions: they close or
 // refund per-computation Arcium accounts and have no pure state-machine
 // invariant to assert here. They are exercised on localnet in
 // `tests/failure-matrix.ts`. The abandonment path that item 13 settles the fee

@@ -18,7 +18,7 @@
 //!    with Anchor's owner error.
 //! 4. Every created account is still zeroed ([`ensure_fresh`]). The accounts
 //!    use `init_if_needed` so a repeat call reaches this check and fails with
-//!    a Walnut error code instead of the System Program's "already in use".
+//!    a Cendra error code instead of the System Program's "already in use".
 //!    Every address is a PDA of this program, so nobody else can pre-create or
 //!    pre-fill one of them.
 //! 5. The upgrade, risk, treasury, and guardian authorities are four
@@ -67,10 +67,10 @@ pub struct InitializeMarket<'info> {
     /// initial admin.
     #[account(mut)]
     pub authority: Signer<'info>,
-    /// CHECK: the Walnut program account. Its address is fixed here and its
+    /// CHECK: the Cendra program account. Its address is fixed here and its
     /// loader state is parsed by `check_upgrade_authority`.
     #[account(address = crate::ID)]
-    pub walnut_program: UncheckedAccount<'info>,
+    pub cendra_program: UncheckedAccount<'info>,
     /// CHECK: the program-data account. `check_upgrade_authority` requires it
     /// to be the one the program account points at, owned by the loader.
     pub program_data: UncheckedAccount<'info>,
@@ -159,7 +159,7 @@ pub fn initialize_market_handler(
     let authority = accounts.authority.key();
 
     {
-        let program_info = accounts.walnut_program.to_account_info();
+        let program_info = accounts.cendra_program.to_account_info();
         let program_data_info = accounts.program_data.to_account_info();
         let program_bytes = program_info.try_borrow_data()?;
         let program_data_bytes = program_data_info.try_borrow_data()?;

@@ -242,7 +242,7 @@ pub struct CallbackContext<'a> {
     pub report: CallbackReport,
 }
 
-/// What a callback does to Walnut state.
+/// What a callback does to Cendra state.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CallbackDecision {
     /// Terminal Intent: return success and change nothing.
