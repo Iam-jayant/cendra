@@ -1,17 +1,17 @@
 // PDA helpers.
 //
-// The Walnut seed scheme mirrors the Rust program byte for byte:
+// The Cendra seed scheme mirrors the Rust program byte for byte:
 //   OperationIntent  = PDA["operation_intent" | owner (32) | sequence (u64 LE)]
-//     programs/walnut/src/operation/seeds.rs (OPERATION_INTENT_SEED)
+//     programs/cendra/src/operation/seeds.rs (OPERATION_INTENT_SEED)
 //   OperationCounter = PDA["operation_counter" | owner (32)]
-//     programs/walnut/src/operation/seeds.rs (OPERATION_COUNTER_SEED)
+//     programs/cendra/src/operation/seeds.rs (OPERATION_COUNTER_SEED)
 //   SpikePosition    = PDA["spike_position" | owner (32)]
-//     programs/walnut/src/lib.rs (POSITION_SEED; Task 2.2 feasibility account,
+//     programs/cendra/src/lib.rs (POSITION_SEED; Task 2.2 feasibility account,
 //     replaced by the production Position in Task 5)
 // The operation kind is deliberately not a seed: one sequence maps to one
 // address whatever the kind.
 //
-// The Arcium helpers wrap @arcium-hq/client 0.16.0 so callers pass Walnut
+// The Arcium helpers wrap @arcium-hq/client 0.16.0 so callers pass Cendra
 // concepts (program id, cluster offset, circuit name) instead of raw seeds.
 
 import { BN } from "./anchor-shim.ts";
@@ -181,9 +181,9 @@ export function deriveArciumQueueAccounts(params: {
   };
 }
 
-/** Seed constant of the Walnut-Lend `LendingPool` PDA. */
+/** Seed constant of the Cendra-Lend `LendingPool` PDA. */
 export const LENDING_POOL_SEED = "lending_pool";
-/** Seed constant of a Walnut-Lend `Disclosure` PDA. */
+/** Seed constant of a Cendra-Lend `Disclosure` PDA. */
 export const DISCLOSURE_SEED = "disclosure";
 
 /** Derives the `LendingPool` PDA: `["lending_pool", market]`. */

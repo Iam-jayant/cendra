@@ -1,7 +1,7 @@
 // Tests for the output-nonce derivation (Task 5.4; ADR-0003 nonce safety).
 //
 // The vectors are asserted identically by the Rust tests in
-// programs/walnut/src/state/nonce.rs, so the client and the program agree.
+// programs/cendra/src/state/nonce.rs, so the client and the program agree.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PublicKey } from "@solana/web3.js";

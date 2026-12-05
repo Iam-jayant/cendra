@@ -1,6 +1,6 @@
-// Walnut-Lend (task 4.2): auditor disclosure and Viewing Key rotation helpers.
+// Cendra-Lend (task 4.2): auditor disclosure and Viewing Key rotation helpers.
 //
-// Reconciled with target/idl/walnut.json: `disclose_position(computation_offset,
+// Reconciled with target/idl/cendra.json: `disclose_position(computation_offset,
 // auditor_pubkey, mask)` has no sequence argument (the program uses the
 // signer's `operation_counter.next_sequence`, passed here as `sequence` only
 // to derive the Intent PDA), and neither it nor `rotate_position_key` has a

@@ -13,8 +13,8 @@
 // already-provisioned definitions are reported as "exists" and left untouched.
 //
 // Usage (devnet is the default RPC + Arcium.toml [clusters.devnet] offset 456):
-//   pnpm --filter @walnut/sdk bench:init-devnet
-//   pnpm --filter @walnut/sdk bench:init-devnet -- --rpc http://127.0.0.1:8899 --cluster-offset 0
+//   pnpm --filter @cendra/sdk bench:init-devnet
+//   pnpm --filter @cendra/sdk bench:init-devnet -- --rpc http://127.0.0.1:8899 --cluster-offset 0
 //
 // Building the context fetches the MXE x25519 public key (with retries), so a
 // successful run also confirms the MXE keygen has finalized on the cluster.

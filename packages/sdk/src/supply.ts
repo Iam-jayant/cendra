@@ -3,7 +3,7 @@
 // needs the Pool's supplier equity and total supply shares, which a client
 // knows only when it can derive them (for example a sole supplier on a Pool
 // without borrowers). These are the exact definitions the `supply_flow`
-// circuit uses (programs/walnut/src/math/supply.rs), rounded down.
+// circuit uses (programs/cendra/src/math/supply.rs), rounded down.
 
 /** Shares minted per USDC base unit by the first supplier of an empty Pool. */
 export const INITIAL_SHARE_SCALE = 1_000n;

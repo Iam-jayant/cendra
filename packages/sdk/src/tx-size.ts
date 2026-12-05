@@ -18,7 +18,7 @@ import {
 
 /** Solana's packet limit for a serialized transaction. */
 export const TX_HARD_LIMIT = 1232;
-/** Walnut's design target; above it an address lookup table is expected. */
+/** Cendra's design target; above it an address lookup table is expected. */
 export const TX_TARGET = 1150;
 
 export interface TransactionSizeReport {

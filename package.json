@@ -1,5 +1,5 @@
 {
-  "name": "walnut-solana",
+  "name": "cendra-solana",
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@9.15.9",
@@ -12,7 +12,8 @@
       "@anchor-lang/core": "1.0.2",
       "@anchor-lang/borsh": "1.0.2",
       "@anchor-lang/errors": "1.0.2",
-      "@arcium-hq/client": "0.16.0"
+      "@arcium-hq/client": "0.16.0",
+      "cross-spawn": "^7.1.2"
     }
   },
   "scripts": {
@@ -21,7 +22,7 @@
     "check:advisories": "node scripts/advisories.mjs check",
     "audit:deps": "bash scripts/audit.sh",
     "build": "arcium build",
-    "build:web": "pnpm --filter @walnut/sdk build && pnpm --filter @walnut/web build",
+    "build:web": "pnpm --filter @cendra/sdk build && pnpm --filter @cendra/web build",
     "build:ts": "pnpm -r --if-present build",
     "test": "arcium test",
     "test:ts": "pnpm -r --if-present test",

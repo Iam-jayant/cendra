@@ -2,7 +2,7 @@
 //
 // These describe, per v1 operation, the full ordered account list and
 // instruction-data size of the QUEUE transaction (user/keeper -> Arcium) and
-// the CALLBACK transaction (Arcium node -> Walnut program) that the real
+// the CALLBACK transaction (Arcium node -> Cendra program) that the real
 // operation will carry. They are the faithful account *inventory* the size
 // model consumes; the pubkeys themselves are placeholders because serialized
 // size depends only on the account count, the signer/writable split, the
@@ -10,7 +10,7 @@
 // actual 32-byte value of a key.
 //
 // Standard Arcium account sets are modeled on the @arcium-hq/client 0.16.0
-// account layout proven in tests/walnut.ts and tests/failure-matrix.ts (the
+// account layout proven in tests/cendra.ts and tests/failure-matrix.ts (the
 // queue path lists payer, MXE, mempool, executing pool, computation account,
 // comp-def, cluster, fee pool, clock, system program, and the Arcium program;
 // callbacks additionally carry the instructions sysvar and the Arcium signer
@@ -28,7 +28,7 @@ export interface AccountRef {
   writable: boolean;
   /**
    * True when this key is an invoked program id (system, Arcium, SPL token,
-   * compute budget, Walnut). Program ids and signers can never be loaded from
+   * compute budget, Cendra). Program ids and signers can never be loaded from
    * an address lookup table, so the model keeps them in the static key list.
    */
   program?: boolean;
@@ -44,7 +44,7 @@ export interface ExtraIx {
 
 /** The queue or callback envelope for one operation. */
 export interface Envelope {
-  /** Accounts on the Walnut (MXE) instruction, in order. */
+  /** Accounts on the Cendra (MXE) instruction, in order. */
   accounts: AccountRef[];
   /** Serialized Anchor instruction data length in bytes (incl. discriminator). */
   dataLen: number;

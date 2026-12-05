@@ -1,10 +1,10 @@
-// Walnut-Lend (task 4.1): bigint mirror of the `lend_op` circuit rules and the
-// public share maths in programs/walnut/src/math/lend.rs, plus instruction
+// Cendra-Lend (task 4.1): bigint mirror of the `lend_op` circuit rules and the
+// public share maths in programs/cendra/src/math/lend.rs, plus instruction
 // builders for lend_op, liquidate and check_health.
 //
 // Builders take the Anchor `Program` (IDL) from the caller and use
 // `program.methods.<name>(...)`; names, arguments and accounts follow
-// target/idl/walnut.json.
+// target/idl/cendra.json.
 import type { Program } from "./anchor-shim.ts";
 import {
   PublicKey,
@@ -245,7 +245,7 @@ export function applyLendOp(
 
 // ---- Instruction builders ----------------------------------------------------
 //
-// Reconciled with target/idl/walnut.json: `lend_op`, `liquidate` and
+// Reconciled with target/idl/cendra.json: `lend_op`, `liquidate` and
 // `check_health` all seed the Operation Counter and Operation Intent with the
 // transaction signer (`payer`), never with the Position owner. `lend_op`
 // requires the signer to own the Position (Position PDA seeds `[market,

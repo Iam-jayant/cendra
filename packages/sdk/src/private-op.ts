@@ -1,4 +1,4 @@
-// Walnut private operations (ADR-0004, task P.6): encrypted-amount supply,
+// Cendra private operations (ADR-0004, task P.6): encrypted-amount supply,
 // withdraw supply, borrow, repay, collateral and liquidation.
 //
 // The client computes the share conversion from the public LendingPool
@@ -9,7 +9,7 @@
 // mirrors those checks so a client can verify its inputs before sending.
 //
 // Builders take the Anchor `Program` (IDL) from the caller; names, arguments
-// and accounts follow target/idl/walnut.json.
+// and accounts follow target/idl/cendra.json.
 import type { Program } from "./anchor-shim.ts";
 import { BN } from "./anchor-shim.ts";
 import { PublicKey, type TransactionInstruction } from "@solana/web3.js";

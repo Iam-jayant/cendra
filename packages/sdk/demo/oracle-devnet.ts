@@ -15,7 +15,7 @@
 // yet); see docs/ORACLE_CHECKPOINT.md.
 //
 // Usage:
-//   pnpm --filter @walnut/sdk demo:oracle
+//   pnpm --filter @cendra/sdk demo:oracle
 // ANCHOR_PROVIDER_URL (optional) overrides the RPC (default: the public devnet
 // RPC from config/networks/devnet.json). It is never printed; api-keys are
 // redacted from all output.

@@ -6,13 +6,13 @@
 // every problem it finds, not just the first.
 //
 // Fields: the ones config/networks/devnet.json already carries (network,
-// solanaCluster, rpc, arcium.clusterOffset, program.walnut, plus free-text
+// solanaCluster, rpc, arcium.clusterOffset, program.cendra, plus free-text
 // description and note fields) and the ones Requirement 14.2 adds (Arcium
 // program id, mints, vaults, Pyth feeds, commitment, mainnet confirmation
 // policy). The added fields are optional for localnet and devnet until the
 // market is initialized (Task 4) and required for mainnet.
 //
-// Cluster offsets: devnet 456, mainnet 2026 (docs/DEVNET_DEPLOY.md). A profile
+// Cluster offsets: devnet 456, mainnet 2026. A profile
 // with the other network's offset is rejected, because a wrong offset points
 // every cluster PDA at the wrong cluster. Localnet accepts any u32 offset
 // since the local cluster offset is chosen by the test harness.
@@ -53,7 +53,7 @@ export interface NetworkProfile {
     readonly programId?: string;
     readonly note?: string;
   };
-  readonly program: { readonly walnut: string; readonly note?: string };
+  readonly program: { readonly cendra: string; readonly note?: string };
   readonly mints?: { readonly wsol: string; readonly usdc: string };
   readonly vaults?: { readonly wsol: string; readonly usdc: string };
   /** 32-byte Pyth price feed ids as hex, with or without a 0x prefix. */
@@ -486,13 +486,13 @@ export function validateNetworkProfile(
     arciumNote = c.string(arcium, "note", "arcium.note", false);
   }
 
-  // Walnut program.
+  // Cendra program.
   const program = c.section(input, "program", "program", true);
-  let walnut: string | undefined;
+  let cendra: string | undefined;
   let programNote: string | undefined;
   if (program) {
-    c.noUnknown(program, "program", ["walnut", "note"]);
-    walnut = c.pubkey(program, "walnut", "program.walnut", true);
+    c.noUnknown(program, "program", ["cendra", "note"]);
+    cendra = c.pubkey(program, "cendra", "program.cendra", true);
     programNote = c.string(program, "note", "program.note", false);
   }
 
@@ -619,7 +619,7 @@ export function validateNetworkProfile(
     rawCluster === undefined ||
     rpcDefault === undefined ||
     clusterOffset === undefined ||
-    walnut === undefined
+    cendra === undefined
   ) {
     return { ok: false, issues: c.issues };
   }
@@ -638,7 +638,7 @@ export function validateNetworkProfile(
       ...(arciumNote !== undefined ? { note: arciumNote } : {}),
     },
     program: {
-      walnut,
+      cendra,
       ...(programNote !== undefined ? { note: programNote } : {}),
     },
     ...(mints ? { mints } : {}),

@@ -62,7 +62,7 @@ export class ViewingKeyDecryptError extends Error {
 
 /** The inputs of the signed message. */
 export interface ViewingKeyMessageParams {
-  /** The Walnut program id. */
+  /** The Cendra program id. */
   programId: PublicKey | string;
   /** A lowercase network name from the Network Profile, such as `devnet`. */
   network: string;

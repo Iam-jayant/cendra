@@ -1,6 +1,6 @@
 // Unit tests for the Pyth PriceUpdateV2 layout and the TypeScript mirror of the
 // Rust oracle validation (Task 6.5, Requirement 6). Golden vectors here match
-// programs/walnut/src/oracle/mod.rs tests value for value.
+// programs/cendra/src/oracle/mod.rs tests value for value.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -1,20 +1,20 @@
-// Helper for scripts/lend-devnet.sh (walnut-lend task 6.1). Run from the repo
+// Helper for scripts/lend-devnet.sh (cendra-lend task 6.1). Run from the repo
 // root by the shell script, with ANCHOR_PROVIDER_URL, ANCHOR_WALLET and
-// WALNUT_BENCH_CLUSTER_OFFSET set. Never prints the RPC URL or any key.
+// CENDRA_BENCH_CLUSTER_OFFSET set. Never prints the RPC URL or any key.
 //
 //   node packages/sdk/scripts/lend-deploy.ts init-pool
 //       Calls init_lending_pool once (idempotent: prints "exists" when the
 //       LendingPool PDA is already on chain).
 //   node packages/sdk/scripts/lend-deploy.ts comp-defs status
 //       Prints "<circuit> absent|pending|finalized" per circuit. With
-//       WALNUT_ALL_CIRCUITS=1 (a fresh deployment, such as mainnet) both
+//       CENDRA_ALL_CIRCUITS=1 (a fresh deployment, such as mainnet) both
 //       comp-defs commands also cover the four balance circuits.
 //   node packages/sdk/scripts/lend-deploy.ts comp-defs run
 //       Registers and uploads every circuit that is not finalized
 //       (ensureCompDef resumes interrupted uploads).
 //
-// The IDL is target/idl/walnut.json, or WALNUT_IDL when set. For the slim
-// mainnet program set WALNUT_IDL=artifacts/mainnet/walnut.json.
+// The IDL is target/idl/cendra.json, or CENDRA_IDL when set. For the slim
+// mainnet program set CENDRA_IDL=artifacts/mainnet/cendra.json.
 //
 // Names and accounts match the IDL: `init_lending_pool(
 // max_price_age_seconds, oracle, feed_id)` with accounts admin, market,
@@ -53,7 +53,7 @@ const BASE_CIRCUITS: typeof NEW_CIRCUITS = [
 ];
 
 const CIRCUITS =
-  process.env["WALNUT_ALL_CIRCUITS"] === "1"
+  process.env["CENDRA_ALL_CIRCUITS"] === "1"
     ? [...BASE_CIRCUITS, ...NEW_CIRCUITS]
     : NEW_CIRCUITS;
 
@@ -130,7 +130,7 @@ async function initLendingPool(ctx: BenchContext): Promise<void> {
   const ix = idl.instructions.find((i) => i.name === "initLendingPool");
   if (ix === undefined) {
     throw new Error(
-      "IDL has no instruction initLendingPool (see target/idl/walnut.json)",
+      "IDL has no instruction initLendingPool (see target/idl/cendra.json)",
     );
   }
 
@@ -239,7 +239,7 @@ async function compDefs(ctx: BenchContext, mode: string): Promise<void> {
     const init = compDefInitializer(ctx.program.methods, circuit, initName);
     if (init === undefined) {
       throw new Error(
-        `IDL has neither ${initName} nor initCompDef (see WALNUT_IDL)`,
+        `IDL has neither ${initName} nor initCompDef (see CENDRA_IDL)`,
       );
     }
     const result = await ensureCompDef(

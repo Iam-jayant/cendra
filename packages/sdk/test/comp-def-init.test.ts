@@ -7,7 +7,7 @@ import {
 } from "../bench/program.ts";
 
 const programSource = readFileSync(
-  new URL("../../../programs/walnut/src/lib.rs", import.meta.url),
+  new URL("../../../programs/cendra/src/lib.rs", import.meta.url),
   "utf8",
 ).replace(/\r\n/g, "\n");
 

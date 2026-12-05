@@ -1,12 +1,12 @@
-// Typed facade over the Walnut Anchor program for the benchmark harness.
+// Typed facade over the Cendra Anchor program for the benchmark harness.
 //
 // The harness must type-check in the CI "JS checks" job, which does NOT run
-// `arcium build`, so `target/types/walnut.ts` is not present there. To stay
+// `arcium build`, so `target/types/cendra.ts` is not present there. To stay
 // CI-safe the harness never imports the generated program type: it loads the
 // IDL JSON at runtime and drives a generic `Program` through the small typed
 // facade below. The facade only declares the handful of instructions and
 // accounts the benchmarks actually use, matching the on-chain signatures in
-// programs/walnut/src/lib.rs (add_together, init_position,
+// programs/cendra/src/lib.rs (add_together, init_position,
 // apply_position_delta, and their comp-def initializers).
 
 import * as anchor from "../src/anchor-shim.ts";
@@ -72,17 +72,17 @@ export interface SpikePositionAccount {
 }
 
 /**
- * Load the IDL at runtime: `WALNUT_IDL` (a path, relative to the repo root)
- * when set, such as the slim mainnet IDL, else target/idl/walnut.json.
+ * Load the IDL at runtime: `CENDRA_IDL` (a path, relative to the repo root)
+ * when set, such as the slim mainnet IDL, else target/idl/cendra.json.
  */
-export function loadWalnutIdl(repoRoot: string): anchor.Idl {
-  const override = process.env["WALNUT_IDL"];
+export function loadCendraIdl(repoRoot: string): anchor.Idl {
+  const override = process.env["CENDRA_IDL"];
   const idlPath = override
     ? path.resolve(repoRoot, override)
-    : path.join(repoRoot, "target", "idl", "walnut.json");
+    : path.join(repoRoot, "target", "idl", "cendra.json");
   if (!fs.existsSync(idlPath)) {
     throw new Error(
-      `Walnut IDL not found at ${idlPath}. Build the program first ` +
+      `Cendra IDL not found at ${idlPath}. Build the program first ` +
         `(\`arcium build\`) or deploy it to the target cluster.`,
     );
   }

@@ -1,7 +1,7 @@
 // Pyth PriceUpdateV2 layout and the TypeScript mirror of the Rust oracle
 // validation (Task 6.5, Requirement 6).
 //
-// The on-chain authority is `programs/walnut/src/oracle/mod.rs`
+// The on-chain authority is `programs/cendra/src/oracle/mod.rs`
 // (`validate_price`). This module ports the same rules with `bigint` so the SDK,
 // the demo scripts, and the localnet fixture can pre-check a price update the
 // way the program will. Parity is pinned by golden vectors that appear in both

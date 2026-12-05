@@ -1,10 +1,10 @@
-// walnut-lend task 6.2: devnet end-to-end lending demo.
+// cendra-lend task 6.2: devnet end-to-end lending demo.
 //
 // Run it AFTER the deployer ran `bash scripts/lend-devnet.sh` (one program
 // upgrade, `init_lending_pool`, and the `lend_op`, `disclose_position` and
 // `rotate_position_key` circuits registered):
 //
-//   pnpm --filter @walnut/sdk demo:lend
+//   pnpm --filter @cendra/sdk demo:lend
 //
 // Steps (each one compares decrypted or public values with the expected
 // values and fails with a message that names the step):
@@ -24,11 +24,11 @@
 //   13 disclosure                 field-masked disclosure, auditor decrypts
 //
 // Instructions are built directly with `program.methods.<name>` and the exact
-// account names of the final IDL (target/idl/walnut.json). The SDK is only
+// account names of the final IDL (target/idl/cendra.json). The SDK is only
 // used for pure maths (applyLendOp, share helpers, pool decode and index
 // projection), PDA derivation, Viewing Key and disclosure decryption.
 //
-// State lives under ~/.walnut-demo/devnet (override WALNUT_DEMO_DIR): the demo
+// State lives under ~/.walnut-demo/devnet (override CENDRA_DEMO_DIR): the demo
 // owner (owner.json, shared with demo:balance and demo:loan) and the third
 // keypair (lend-target.json). RPC and wallet come from ANCHOR_PROVIDER_URL and
 // ANCHOR_WALLET like the other demos; the RPC URL and any api-key are never
@@ -270,7 +270,7 @@ interface StepOutcome {
 
 function stateDir(): string {
   return (
-    process.env["WALNUT_DEMO_DIR"] ??
+    process.env["CENDRA_DEMO_DIR"] ??
     path.join(os.homedir(), ".walnut-demo", NETWORK)
   );
 }
@@ -1824,7 +1824,7 @@ class LendE2E {
 
   summary(): string {
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Walnut devnet lending end-to-end run ===");
+    log("\n=== Cendra devnet lending end-to-end run ===");
     log(`program  ${this.programId.toBase58()}`);
     log(`pool     ${this.lendingPool.toBase58()}`);
     log("");
@@ -1846,7 +1846,7 @@ async function main(): Promise<void> {
   anchor.setProvider(ctx.provider);
   const demo = new LendE2E(ctx);
   log(
-    `Walnut devnet lending demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra devnet lending demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   await demo.setup();

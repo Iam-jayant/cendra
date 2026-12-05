@@ -1,4 +1,4 @@
-// walnut-diffn task 2: devnet private loan demo.
+// cendra-diffn task 2: devnet private loan demo.
 //
 // add collateral -> borrow -> refused over-limit borrow -> unshield the loan ->
 // shield it back -> repay -> withdraw collateral -> unshield wSOL -> unwrap.
@@ -7,10 +7,10 @@
 // effects); any mismatch aborts.
 //
 // Resumable: progress lives in loan-state.json next to the balance demo state
-// (default ~/.walnut-demo/devnet, override WALNUT_DEMO_DIR). RPC and wallet
+// (default ~/.walnut-demo/devnet, override CENDRA_DEMO_DIR). RPC and wallet
 // come from ANCHOR_PROVIDER_URL / ANCHOR_WALLET like the balance demo.
 //
-//   pnpm --filter @walnut/sdk demo:loan
+//   pnpm --filter @cendra/sdk demo:loan
 //
 // Lender liquidity is a stand-in: the deployer (test USDC mint authority)
 // mints test USDC straight into the market USDC vault.
@@ -197,7 +197,7 @@ interface LoanState {
 
 function stateDir(): string {
   return (
-    process.env["WALNUT_DEMO_DIR"] ??
+    process.env["CENDRA_DEMO_DIR"] ??
     path.join(os.homedir(), ".walnut-demo", NETWORK)
   );
 }
@@ -973,7 +973,7 @@ class LoanDemo {
   summary(): string {
     const rows = Object.values(this.state.steps);
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Walnut devnet private loan demo ===");
+    log("\n=== Cendra devnet private loan demo ===");
     log(`market   ${this.market.toBase58()}`);
     log(`position ${this.position.toBase58()}`);
     log(`price $${Number(PRICE) / 1e6}/SOL, LTV ${Number(LTV_BPS) / 100}%`);
@@ -1028,7 +1028,7 @@ async function main(): Promise<void> {
   anchor.setProvider(ctx.provider);
   const demo = new LoanDemo(ctx);
   log(
-    `Walnut devnet loan demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra devnet loan demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   await demo.compDefs();

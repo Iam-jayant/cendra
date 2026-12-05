@@ -9,7 +9,7 @@
 //
 // Every Position-mutating circuit therefore takes a bare `Shared` input whose
 // nonce the PROGRAM derives from the Position address and the unique Operation
-// Intent sequence (programs/walnut/src/state/nonce.rs):
+// Intent sequence (programs/cendra/src/state/nonce.rs):
 //
 //   n = u128_le(sha256("walnut:position-output-nonce:v1" | position | seq_le)
 //         [0..16]) & (2^127 - 1)

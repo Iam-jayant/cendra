@@ -56,7 +56,7 @@ function key(name: string): web3.PublicKey {
   return pk;
 }
 
-const WALNUT_PROGRAM = "walnut-program";
+const CENDRA_PROGRAM = "cendra-program";
 const ALT_KEY = "address-lookup-table";
 // A valid 32-byte blockhash placeholder (all-zero base58).
 const BLOCKHASH = PublicKey.default.toBase58();
@@ -103,7 +103,7 @@ function assemble(
     writable: true,
   };
   const mainRefs = [payerRef, ...std, ...env.accounts];
-  const main = buildIx(WALNUT_PROGRAM, mainRefs, env.dataLen);
+  const main = buildIx(CENDRA_PROGRAM, mainRefs, env.dataLen);
   const extras = env.extraIxs.map(extraToIx);
   const refs: AccountRef[] = [
     payerRef,
@@ -121,7 +121,7 @@ function assemble(
     });
   }
   refs.push({
-    name: WALNUT_PROGRAM,
+    name: CENDRA_PROGRAM,
     signer: false,
     writable: false,
     program: true,

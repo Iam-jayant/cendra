@@ -138,7 +138,7 @@ export function printArtifact(a: BenchArtifact): void {
   const { meta, outcomes } = a;
   console.log("");
   console.log(
-    `Walnut benchmark: ${meta.kind} / ${meta.op} ` +
+    `Cendra benchmark: ${meta.kind} / ${meta.op} ` +
       `(cluster offset ${meta.clusterOffset})`,
   );
   console.log(`RPC: ${meta.rpcUrl}`);

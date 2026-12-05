@@ -175,7 +175,7 @@ function envelopeSize(payerName: string, std: AccountRef[], env: Envelope) {
     writable: true,
   };
   const main = new TransactionInstruction({
-    programId: keyFor("walnut-program"),
+    programId: keyFor("cendra-program"),
     keys: [payerRef, ...std, ...env.accounts].map(meta),
     data: Buffer.alloc(env.dataLen),
   });

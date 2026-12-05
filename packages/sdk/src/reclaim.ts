@@ -90,7 +90,7 @@ export async function buildClaimComputationRent(
 export async function buildReclaimExpiredComputationFee(
   params: ReclaimCommon & {
     readonly clusterOffset: number;
-    /** The MXE (Walnut) program id that queued the computation. */
+    /** The MXE (Cendra) program id that queued the computation. */
     readonly mxeProgramId: PublicKey;
   },
 ): Promise<TransactionInstruction> {

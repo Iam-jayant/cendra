@@ -1,12 +1,12 @@
 // Pyth price-update transaction flows (Task 6.4, Requirement 6.10).
 //
-// A Walnut price-sensitive operation (borrow, health, liquidation, …) needs a
+// A Cendra price-sensitive operation (borrow, health, liquidation, …) needs a
 // fresh, verified Pyth `PriceUpdateV2` account on chain before the queue
 // instruction can reference it. There are two ways to arrange that, and the
 // design fixes the choice by measured serialized size:
 //
 //   * same-transaction ("post-and-use"): the Pyth receiver post instructions
-//     and the Walnut queue instruction ride in one transaction, so the update
+//     and the Cendra queue instruction ride in one transaction, so the update
 //     and its use are atomic.
 //   * post-then-use: when the combined transaction would exceed the size
 //     target, the SDK posts the update in one transaction and immediately sends
@@ -16,11 +16,11 @@
 // This module assembles both and selects between them against the same
 // `checkTransactionSize` gate the rest of the SDK uses (packages/sdk/src/
 // tx-size.ts). It is transport-agnostic: the caller supplies the Pyth post
-// instructions (from `@pythnetwork/pyth-solana-receiver`) and the Walnut queue
+// instructions (from `@pythnetwork/pyth-solana-receiver`) and the Cendra queue
 // instruction, so the selector is unit-testable without a cluster. The on-chain
 // validation of the posted account (receiver owner, feed id, age, confidence,
 // exponent, deviation) lives in the Rust `oracle` module
-// (programs/walnut/src/oracle/mod.rs); this is only the transaction plumbing.
+// (programs/cendra/src/oracle/mod.rs); this is only the transaction plumbing.
 
 import {
   type AddressLookupTableAccount,
@@ -51,7 +51,7 @@ export interface PythUpdateFlowInput {
    */
   readonly postInstructions: readonly TransactionInstruction[];
   /**
-   * The Walnut price-sensitive queue instruction, which references the posted
+   * The Cendra price-sensitive queue instruction, which references the posted
    * PriceUpdate account(s) by address.
    */
   readonly queueInstruction: TransactionInstruction;
@@ -103,7 +103,7 @@ function toV0(
 
 /**
  * Builds the single "post-and-use" transaction: every Pyth post instruction,
- * then the Walnut queue instruction, then any close instructions.
+ * then the Cendra queue instruction, then any close instructions.
  */
 export function buildSameTransactionUpdate(
   input: PythUpdateFlowInput,
@@ -122,7 +122,7 @@ export function buildSameTransactionUpdate(
 
 /**
  * Builds the two-transaction "post-then-use" fallback: one transaction that
- * posts (and verifies) the price update, and one that queues the Walnut
+ * posts (and verifies) the price update, and one that queues the Cendra
  * operation referencing the posted account and then closes it.
  */
 export function buildPostThenUseUpdate(input: PythUpdateFlowInput): {

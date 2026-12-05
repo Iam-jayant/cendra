@@ -16,7 +16,7 @@ import {
 const DEVNET_PATH = fileURLToPath(
   new URL("../../../config/networks/devnet.json", import.meta.url),
 );
-const WALNUT = "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea";
+const CENDRA = "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea";
 // Arbitrary valid addresses derived at runtime, so no high-entropy literal sits in the repo.
 const KEY_A = new PublicKey(new Uint8Array(32).fill(1)).toBase58();
 const KEY_B = new PublicKey(new Uint8Array(32).fill(2)).toBase58();
@@ -29,7 +29,7 @@ function devnet(): Record<string, unknown> {
     solanaCluster: "devnet",
     rpc: { default: "https://api.devnet.solana.com" },
     arcium: { clusterOffset: 456 },
-    program: { walnut: WALNUT },
+    program: { cendra: CENDRA },
   };
 }
 
@@ -39,7 +39,7 @@ function mainnet(): Record<string, unknown> {
     solanaCluster: "mainnet-beta",
     rpc: { default: "https://api.mainnet-beta.solana.com" },
     arcium: { clusterOffset: 2026 },
-    program: { walnut: WALNUT },
+    program: { cendra: CENDRA },
     mints: { wsol: WSOL_MINT, usdc: MAINNET_USDC_MINT },
     vaults: { wsol: KEY_A, usdc: KEY_B },
     pyth: { solUsdFeedId: FEED_SOL, usdcUsdFeedId: FEED_USDC },
@@ -57,7 +57,7 @@ test("config/networks/devnet.json is a valid profile", async () => {
   const profile = await loadNetworkProfile(DEVNET_PATH);
   assert.equal(profile.network, "devnet");
   assert.equal(profile.arcium.clusterOffset, 456);
-  assert.equal(profile.program.walnut, WALNUT);
+  assert.equal(profile.program.cendra, CENDRA);
 });
 
 test("a complete mainnet profile is valid", () => {
@@ -96,7 +96,7 @@ test("localnet accepts any u32 offset and http", () => {
     solanaCluster: "localnet",
     rpc: { default: "http://127.0.0.1:8899" },
     arcium: { clusterOffset: 1 },
-    program: { walnut: WALNUT },
+    program: { cendra: CENDRA },
   });
   assert.equal(result.ok, true);
 });
@@ -107,7 +107,7 @@ test("reports every problem at once", () => {
     solanaCluster: "devnet",
     rpc: { default: "ftp://example.com" },
     arcium: { clusterOffset: -1 },
-    program: { walnut: "not-a-key" },
+    program: { cendra: "not-a-key" },
     mints: { wsol: KEY_A, usdc: KEY_A },
     pyth: { solUsdFeedId: "abc", usdcUsdFeedId: FEED_USDC },
     commitment: "instant",
@@ -118,7 +118,7 @@ test("reports every problem at once", () => {
     "commitment:INVALID_COMMITMENT",
     "mints:DUPLICATE_VALUE",
     "network:INVALID_NETWORK",
-    "program.walnut:INVALID_PUBKEY",
+    "program.cendra:INVALID_PUBKEY",
     "pyth.solUsdFeedId:INVALID_FEED_ID",
     "rpc.default:INVALID_URL",
     "surprise:UNKNOWN_FIELD",
@@ -131,7 +131,7 @@ test("mainnet requires mints, vaults, feeds, commitment, and confirmation", () =
     solanaCluster: "mainnet-beta",
     rpc: { default: "https://api.mainnet-beta.solana.com" },
     arcium: { clusterOffset: 2026 },
-    program: { walnut: WALNUT },
+    program: { cendra: CENDRA },
   };
   assert.deepEqual(codes(profile).sort(), [
     "commitment:MISSING_FIELD",
@@ -209,7 +209,7 @@ test("rejects secret-looking fields and base58 secret-key-sized values", () => {
   const found = codes({
     ...devnet(),
     privateKey: "x",
-    program: { walnut: WALNUT, note: "1".repeat(88) },
+    program: { cendra: CENDRA, note: "1".repeat(88) },
   });
   assert.deepEqual(found.sort(), [
     "privateKey:SECRET_FIELD",
@@ -218,8 +218,8 @@ test("rejects secret-looking fields and base58 secret-key-sized values", () => {
 });
 
 test("rejects a program id that is not an exact base58 public key", () => {
-  assert.deepEqual(codes({ ...devnet(), program: { walnut: WALNUT + "0" } }), [
-    "program.walnut:INVALID_PUBKEY",
+  assert.deepEqual(codes({ ...devnet(), program: { cendra: CENDRA + "0" } }), [
+    "program.cendra:INVALID_PUBKEY",
   ]);
 });
 
@@ -236,7 +236,7 @@ test("loadNetworkProfile throws a typed error listing the issues", async () => {
   const dir = await import("node:fs/promises");
   const os = await import("node:os");
   const path = await import("node:path");
-  const tmp = await dir.mkdtemp(path.join(os.tmpdir(), "walnut-profile-"));
+  const tmp = await dir.mkdtemp(path.join(os.tmpdir(), "cendra-profile-"));
   const file = path.join(tmp, "bad.json");
   try {
     await dir.writeFile(file, JSON.stringify({ network: "devnet" }));

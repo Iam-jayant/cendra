@@ -2,7 +2,7 @@
 //
 // Golden vectors were computed independently with
 // PublicKey.findProgramAddressSync over the raw seed bytes of the Rust scheme
-// in programs/walnut/src/operation/seeds.rs and programs/walnut/src/lib.rs,
+// in programs/cendra/src/operation/seeds.rs and programs/cendra/src/lib.rs,
 // without using the SDK helpers. Owners are 32 copies of one byte, as in the
 // Rust tests (`key(n)`).
 

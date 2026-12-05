@@ -1,6 +1,6 @@
-// Golden vectors copied from the Rust tests in programs/walnut/src/math/lend.rs
+// Golden vectors copied from the Rust tests in programs/cendra/src/math/lend.rs
 // and state/lending_pool.rs, plus deterministic LCG property checks
-// (Properties 3, 4, 5 of walnut-lend).
+// (Properties 3, 4, 5 of cendra-lend).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PublicKey } from "@solana/web3.js";

@@ -1,6 +1,6 @@
 // Typed terminal outcomes for an Operation Intent (Requirements 3.4, 14.8).
 //
-// The tags mirror programs/walnut/src/operation/intent.rs EXACTLY:
+// The tags mirror programs/cendra/src/operation/intent.rs EXACTLY:
 //   IntentStatus: Queued 0, Applied 1, Zero 2, Failed 3, Stale 4, Expired 5,
 //                 Abandoned 6
 //   OperationKind: Probe 0, PositionInit 1, Shield 2, Unshield 3, Supply 4,

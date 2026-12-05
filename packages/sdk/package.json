@@ -1,8 +1,8 @@
 {
-  "name": "@walnut/sdk",
+  "name": "@cendra/sdk",
   "version": "0.0.0",
   "private": true,
-  "description": "Typed client SDK for the Walnut-Solana program",
+  "description": "Typed client SDK for the Cendra-Solana program",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

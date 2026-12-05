@@ -1,4 +1,4 @@
-// Mirrors the Rust tests in programs/walnut/src/state/position_op.rs.
+// Mirrors the Rust tests in programs/cendra/src/state/position_op.rs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {

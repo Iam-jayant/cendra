@@ -22,7 +22,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { BenchKind, BenchOp } from "./types.ts";
-import { loadWalnutIdl, makeProgram, type BenchMethods } from "./program.ts";
+import { loadCendraIdl, makeProgram, type BenchMethods } from "./program.ts";
 
 /** Free, keyless public devnet RPC. Used only when no RPC is configured. */
 export const DEFAULT_DEVNET_RPC = "https://api.devnet.solana.com";
@@ -158,7 +158,7 @@ function clusterOffsetFromToml(
 /**
  * Resolve the Arcium cluster offset with this precedence:
  *   1. --cluster-offset flag
- *   2. WALNUT_BENCH_CLUSTER_OFFSET / ARCIUM_CLUSTER_OFFSET env
+ *   2. CENDRA_BENCH_CLUSTER_OFFSET / ARCIUM_CLUSTER_OFFSET env
  *   3. getArciumEnv() (set by `arcium test`)
  *   4. Arcium.toml [clusters.<network>] offset
  *   5. 0
@@ -172,7 +172,7 @@ function resolveClusterOffset(
   if (flag !== undefined) return Number.parseInt(flag, 10);
 
   const env =
-    process.env["WALNUT_BENCH_CLUSTER_OFFSET"] ??
+    process.env["CENDRA_BENCH_CLUSTER_OFFSET"] ??
     process.env["ARCIUM_CLUSTER_OFFSET"];
   if (env !== undefined) return Number.parseInt(env, 10);
 
@@ -201,7 +201,7 @@ function loadKeypair(walletPath: string): Keypair {
   if (!fs.existsSync(resolved)) {
     throw new Error(
       `Wallet keypair not found at ${resolved}. Set ANCHOR_WALLET or ` +
-        `--wallet to a funded devnet keypair (see bench/README.md).`,
+        `--wallet to a funded devnet keypair.`,
     );
   }
   const secret = JSON.parse(fs.readFileSync(resolved, "utf8")) as number[];
@@ -266,14 +266,14 @@ export function resolveOptions(argv: string[]): BenchOptions {
   return {
     command,
     op,
-    runs: intFlag(flags, "runs", "WALNUT_BENCH_RUNS", 50),
-    concurrency: intFlag(flags, "concurrency", "WALNUT_BENCH_CONCURRENCY", 10),
-    durationSec: intFlag(flags, "duration", "WALNUT_BENCH_DURATION", 120),
-    maxAttempts: intFlag(flags, "max-attempts", "WALNUT_BENCH_MAX_ATTEMPTS", 3),
+    runs: intFlag(flags, "runs", "CENDRA_BENCH_RUNS", 50),
+    concurrency: intFlag(flags, "concurrency", "CENDRA_BENCH_CONCURRENCY", 10),
+    durationSec: intFlag(flags, "duration", "CENDRA_BENCH_DURATION", 120),
+    maxAttempts: intFlag(flags, "max-attempts", "CENDRA_BENCH_MAX_ATTEMPTS", 3),
     finalizeTimeoutMs: intFlag(
       flags,
       "timeout",
-      "WALNUT_BENCH_TIMEOUT_MS",
+      "CENDRA_BENCH_TIMEOUT_MS",
       120000,
     ),
     reclaim: boolFlag(flags, "reclaim", "no-reclaim", false),
@@ -281,7 +281,7 @@ export function resolveOptions(argv: string[]): BenchOptions {
     outDir: stringFlag(
       flags,
       "out",
-      "WALNUT_BENCH_OUT",
+      "CENDRA_BENCH_OUT",
       path.join(root, "packages", "sdk", "bench", "results"),
     ),
     rpcUrl,
@@ -304,7 +304,7 @@ export async function createContext(
   });
   anchor.setProvider(provider);
 
-  const idl = loadWalnutIdl(root);
+  const idl = loadCendraIdl(root);
   const { program, methods } = makeProgram(idl, provider);
   const programId = program.programId;
   const mxePublicKey = await getMxePublicKeyWithRetry(provider, programId);

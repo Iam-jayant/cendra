@@ -1,5 +1,5 @@
-// Demo `position_op` (walnut-diffn): bigint mirror of the circuit rules in
-// programs/walnut/src/state/position_op.rs. `debtSharesUsdc` holds plain debt.
+// Demo `position_op` (cendra-diffn): bigint mirror of the circuit rules in
+// programs/cendra/src/state/position_op.rs. `debtSharesUsdc` holds plain debt.
 import type { PositionBalances } from "./viewing-key.ts";
 
 /** Operation tags of the `position_op` circuit. */

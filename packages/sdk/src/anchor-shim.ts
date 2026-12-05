@@ -2,9 +2,11 @@
 import * as anchorModule from "@anchor-lang/core";
 
 // When bundled or under Node/ESM, anchorModule might be { default: { BN, ... }, BN, ... }
+/* eslint-disable @typescript-eslint/no-explicit-any -- CommonJS interop shape */
 const anchor = (anchorModule as any).default?.BN
   ? (anchorModule as any).default
   : anchorModule;
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 export const BN = anchor.BN;
 export type BN = InstanceType<typeof anchor.BN>;

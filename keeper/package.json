@@ -1,8 +1,8 @@
 {
-  "name": "@walnut/keeper",
+  "name": "@cendra/keeper",
   "version": "0.0.0",
   "private": true,
-  "description": "Permissionless keeper for Walnut-Solana (rate epochs, health checks, recovery)",
+  "description": "Permissionless keeper for Cendra-Solana (rate epochs, health checks, recovery)",
   "type": "module",
   "main": "./dist/index.js",
   "scripts": {

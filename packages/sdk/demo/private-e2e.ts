@@ -1,4 +1,4 @@
-// Walnut private operations (ADR-0004): devnet end-to-end demo of the
+// Cendra private operations (ADR-0004): devnet end-to-end demo of the
 // ENCRYPTED-AMOUNT instructions `pool_op`, `position_private` and
 // `liquidate_pool`.
 //
@@ -6,7 +6,7 @@
 // with the private instructions, comp defs `pool_op`, `position_private` and
 // `liquidate_pool` finalized, Pool State active):
 //
-//   pnpm --filter @walnut/sdk demo:private
+//   pnpm --filter @cendra/sdk demo:private
 //
 // Steps (each one compares decrypted or public values with the expected
 // values and fails with a message that names the step):
@@ -30,7 +30,7 @@
 // the MXE and submits ciphertexts only. Balances are checked by decrypting the
 // Position with the Viewing Key.
 //
-// State lives under ~/.walnut-demo/devnet (override WALNUT_DEMO_DIR): the demo
+// State lives under ~/.walnut-demo/devnet (override CENDRA_DEMO_DIR): the demo
 // owner (owner.json, shared with the other demos) and the third borrower
 // (private-third.json). RPC and wallet come from ANCHOR_PROVIDER_URL and
 // ANCHOR_WALLET like the other demos; the RPC URL and any api-key are never
@@ -112,7 +112,9 @@ const ATA_PROGRAM_ID = new PublicKey(
 
 // Amounts are deliberately "odd" so a decimal or byte match in a transaction
 // cannot be a coincidence.
-const SUPPLY_USDC = process.env.SUPPLY_AMOUNT ? BigInt(process.env.SUPPLY_AMOUNT) : 5_234_567n; // lender supplies test USDC
+const SUPPLY_USDC = process.env.SUPPLY_AMOUNT
+  ? BigInt(process.env.SUPPLY_AMOUNT)
+  : 5_234_567n; // lender supplies test USDC
 const COLLATERAL_LAMPORTS = 187_654_321n; // borrower collateral
 const BORROW_MAX = 3_000_007n; // borrower borrows up to ~3 USDC
 const BORROW_PERCENT = 50n; // of the LTV capacity at the current price
@@ -290,7 +292,7 @@ type AmountSpec =
 
 function stateDir(): string {
   return (
-    process.env["WALNUT_DEMO_DIR"] ??
+    process.env["CENDRA_DEMO_DIR"] ??
     path.join(os.homedir(), ".walnut-demo", NETWORK)
   );
 }
@@ -1883,7 +1885,7 @@ class PrivateE2E {
 
   summary(): string {
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Walnut devnet private-operations end-to-end run ===");
+    log("\n=== Cendra devnet private-operations end-to-end run ===");
     log(`program  ${this.programId.toBase58()}`);
     log(`pool     ${this.lendingPool.toBase58()}`);
     log("");
@@ -1905,7 +1907,7 @@ async function main(): Promise<void> {
   anchor.setProvider(ctx.provider);
   const demo = new PrivateE2E(ctx);
   log(
-    `Walnut devnet private-operations demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra devnet private-operations demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   await demo.setup();

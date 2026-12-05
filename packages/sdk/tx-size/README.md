@@ -36,7 +36,7 @@ than crash on it.
 instruction-data size for both phases:
 
 - **Standard Arcium accounts** are modeled on the `@arcium-hq/client` 0.16.0
-  layout proven in `tests/walnut.ts`/`tests/failure-matrix.ts`: the queue path
+  layout proven in `tests/cendra.ts`/`tests/failure-matrix.ts`: the queue path
   carries payer, MXE, mempool, executing pool, computation account, comp-def,
   cluster, fee pool, clock, system program, and the Arcium program; callbacks
   carry the computation/cluster/fee-pool/executing-pool accounts, the

@@ -1,5 +1,5 @@
-// Walnut-Lend (task 4.1): `LendingPool` decoding and the public index maths.
-// Mirror of programs/walnut/src/state/lending_pool.rs and math/rate.rs.
+// Cendra-Lend (task 4.1): `LendingPool` decoding and the public index maths.
+// Mirror of programs/cendra/src/state/lending_pool.rs and math/rate.rs.
 //
 // Layout (offsets include the 8-byte Anchor discriminator, 253 bytes total):
 //   market 8..40, bump 40, oracle 41..73, feed_id 73..105,
