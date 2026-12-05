@@ -6,7 +6,7 @@
 // balances per asset, both vault totals, the Pending Shields, the Operation
 // Intents, the Position Lock and generation, the Viewing Key and epoch, the
 // pause state, and the slot. It is the TypeScript twin of the reference model
-// in programs/walnut/src/state/balance_checkpoint.rs, and both are checked
+// in programs/cendra/src/state/balance_checkpoint.rs, and both are checked
 // against the shared scenarios in vectors/balance.vectors.
 //
 // It models rules, not accounts: a callback is delivered by name (honest,

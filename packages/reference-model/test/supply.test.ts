@@ -1,5 +1,5 @@
 // Supply, withdraw supply, and recovery on the TypeScript mirror (Task 8). The
-// Rust counterparts are programs/walnut/src/math/supply/tests.rs and the
+// Rust counterparts are programs/cendra/src/math/supply/tests.rs and the
 // circuit replay in encrypted-ixs/src/lib.rs; all three replay
 // vectors/supply.vectors.
 import { test } from "node:test";

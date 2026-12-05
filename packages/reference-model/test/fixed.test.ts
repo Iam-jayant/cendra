@@ -1,6 +1,6 @@
 // Replays the shared golden vectors (vectors/fixed.vectors, rate.vectors,
 // checkpoint.vectors) on the TypeScript mirrors. The Rust program
-// (programs/walnut/src/math) and the Arcis helpers (encrypted-ixs) replay the
+// (programs/cendra/src/math) and the Arcis helpers (encrypted-ixs) replay the
 // same files, so all three implementations agree (Tasks 7.1 to 7.3).
 import { test } from "node:test";
 import assert from "node:assert/strict";

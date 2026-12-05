@@ -1,7 +1,7 @@
 # Golden vectors for the balance layer (Task 5.6).
 #
 # One file, two readers: the Rust model-based checkpoint
-# (programs/walnut/src/state/balance_checkpoint.rs) drives the REAL production
+# (programs/cendra/src/state/balance_checkpoint.rs) drives the REAL production
 # rules with every scenario, and the TypeScript reference model
 # (packages/reference-model) replays the same scenarios. Both must reach the
 # same balances, vault totals, and statuses.

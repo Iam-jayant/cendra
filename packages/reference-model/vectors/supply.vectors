@@ -1,6 +1,6 @@
 # Golden vectors for supply, withdraw supply, and empty-Pool recovery (Task 8).
 # Generated from the TypeScript reference model (src/supply.ts) and replayed on the
-# Rust math (programs/walnut/src/math/supply), the Arcis circuit helpers
+# Rust math (programs/cendra/src/math/supply), the Arcis circuit helpers
 # (encrypted-ixs), and the TypeScript model itself.
 #   supply cash supply_shares debt_shares reserves free_usdc position_shares accounted accounting rf_bps is_withdraw request cap claims_clear
 #     => pool_cash pool_supply_shares pool_reserves free_usdc position_shares | zero

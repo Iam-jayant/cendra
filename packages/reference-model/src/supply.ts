@@ -1,5 +1,5 @@
 // Supply and withdraw supply (Task 8): the bigint mirror of
-// programs/walnut/src/math/supply.rs and the Arcis `supply_flow_values`.
+// programs/cendra/src/math/supply.rs and the Arcis `supply_flow_values`.
 // All-or-zero: a refusal returns the INPUT pool and position unchanged.
 import { checkpoint, type PoolPlain } from "./checkpoint.ts";
 

@@ -1,5 +1,5 @@
 // Pool interest checkpoint (Task 7.3): the bigint mirror of
-// programs/walnut/src/math/checkpoint.rs and the Arcis `checkpoint_pool`.
+// programs/cendra/src/math/checkpoint.rs and the Arcis `checkpoint_pool`.
 // Replays vectors/checkpoint.vectors.
 import {
   BPS_DENOMINATOR,

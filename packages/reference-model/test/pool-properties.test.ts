@@ -1,5 +1,5 @@
 // Pool accounting properties on the TypeScript mirror (Task 7.6). The Rust
-// counterparts are in programs/walnut/src/math/properties.rs; the same
+// counterparts are in programs/cendra/src/math/properties.rs; the same
 // definitions are replayed there against the production functions.
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -1,5 +1,5 @@
 // Fixed-point primitives (Task 7.1): the bigint mirror of
-// programs/walnut/src/math/fixed.rs and the Arcis helpers in
+// programs/cendra/src/math/fixed.rs and the Arcis helpers in
 // encrypted-ixs/src/lib.rs. All three replay vectors/fixed.vectors.
 //
 // Every function throws FixedPointError instead of saturating or wrapping.

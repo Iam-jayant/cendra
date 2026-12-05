@@ -1,6 +1,6 @@
 // Replays the shared golden vectors (vectors/balance.vectors) on the
 // TypeScript reference model. The Rust checkpoint
-// (programs/walnut/src/state/balance_checkpoint.rs) replays the same file on
+// (programs/cendra/src/state/balance_checkpoint.rs) replays the same file on
 // the real production rules, so both models and the program agree.
 import { test } from "node:test";
 import assert from "node:assert/strict";

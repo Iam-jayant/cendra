@@ -1,5 +1,5 @@
 // Rate model, Borrow Index projection, and utilization bands (Task 7.2): the
-// bigint mirror of programs/walnut/src/math/rate.rs. Replays vectors/rate.vectors.
+// bigint mirror of programs/cendra/src/math/rate.rs. Replays vectors/rate.vectors.
 import {
   BPS_DENOMINATOR,
   FixedPointError,
