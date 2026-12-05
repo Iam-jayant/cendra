@@ -19,7 +19,7 @@
  * It is CI-only (needs the local Arcium cluster) and sorts after
  * `position-init.ts`, `position-shield.ts`, and `position-unshield.ts`.
  * Abandonment after Lock expiry (1,800 slots) is covered by the Rust tests in
- * `programs/walnut/src/state/rotation/tests.rs`.
+ * `programs/cendra/src/state/rotation/tests.rs`.
  */
 import * as anchor from "@anchor-lang/core";
 import { BN, Program } from "@anchor-lang/core";
@@ -30,7 +30,7 @@ import {
   Transaction,
   TransactionInstruction,
 } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { createHash, hkdfSync, randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -69,9 +69,9 @@ const OUTPUT_NONCE_DOMAIN = "walnut:position-output-nonce:v1";
 const VIEWING_KEY_DOMAIN = "walnut-solana viewing key v1";
 const VIEWING_KEY_INFO = "walnut-solana viewing key v1 x25519 secret";
 
-describe("Walnut Task 5.5: Viewing Key rotation", () => {
+describe("Cendra Task 5.5: Viewing Key rotation", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const wallet = readKpJson(`${os.homedir()}/.config/solana/id.json`);

@@ -17,7 +17,7 @@
  *
  * Retry and close of an `InitFailed` Position need a failed attempt, which on
  * localnet means waiting past Lock expiry (1,800 slots) for abandonment. They
- * are covered by the Rust tests in `programs/walnut/src/state/position.rs`.
+ * are covered by the Rust tests in `programs/cendra/src/state/position.rs`.
  *
  * Idempotent: every run uses fresh owner keypairs funded by the provider
  * wallet. The file name sorts after `market-*.ts`, so the Market exists.
@@ -30,7 +30,7 @@ import {
   SystemProgram,
   Transaction,
 } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -61,9 +61,9 @@ const FIELD_COUNT = 5;
 
 type ParsedEvent = { name: string; data: Record<string, unknown> };
 
-describe("Walnut Task 5.1: Position initialization", () => {
+describe("Cendra Task 5.1: Position initialization", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const wallet = readKpJson(`${os.homedir()}/.config/solana/id.json`);
@@ -231,7 +231,7 @@ describe("Walnut Task 5.1: Position initialization", () => {
     expect("applied" in intent.status).to.equal(true);
     expect("positionInit" in intent.kind).to.equal(true);
 
-    // Local decryption with the Viewing Key only; no Walnut server involved.
+    // Local decryption with the Viewing Key only; no Cendra server involved.
     const mxePublicKey = await getMXEPublicKeyWithRetry();
     const cipher = new RescueCipher(
       x25519.getSharedSecret(viewingSecret, mxePublicKey),

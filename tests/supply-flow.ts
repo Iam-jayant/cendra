@@ -29,7 +29,7 @@ import {
   Transaction,
   TransactionInstruction,
 } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -65,9 +65,9 @@ const SUPPLY_CIRCUIT = "supply_flow";
 const BAND_CIRCUIT = "update_utilization_band";
 const SHIELDED = 1_000_000n;
 const SUPPLIED = 400_000n;
-describe("Walnut Task 8: USDC supply and withdrawal", () => {
+describe("Cendra Task 8: USDC supply and withdrawal", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const wallet = readKpJson(`${os.homedir()}/.config/solana/id.json`);

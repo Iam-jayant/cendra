@@ -8,7 +8,7 @@
 import * as anchor from "@anchor-lang/core";
 import { Program } from "@anchor-lang/core";
 import { PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -35,9 +35,9 @@ import * as os from "os";
 import { expect } from "chai";
 import { awaitEvent, type SumEventPayload } from "./support/events";
 
-describe("Walnut scaffold: add_together", () => {
+describe("Cendra scaffold: add_together", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider();
 
   const arciumEnv = getArciumEnv();
@@ -108,7 +108,7 @@ describe("Walnut scaffold: add_together", () => {
   });
 
   async function initAddTogetherCompDef(
-    program: Program<Walnut>,
+    program: Program<Cendra>,
     owner: anchor.web3.Keypair,
   ): Promise<string> {
     const baseSeedCompDefAcc = getArciumAccountBaseSeed(

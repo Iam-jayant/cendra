@@ -14,7 +14,7 @@
  *
  * The delay is at least 24 hours (`MIN_TIMELOCK_DELAY_SECONDS`) and there is
  * no localnet-only shortcut, so a successful execution is covered by the Rust
- * unit and property tests in `programs/walnut/src/market/config.rs`.
+ * unit and property tests in `programs/cendra/src/market/config.rs`.
  *
  * Idempotent: proposal ids come from `asset_state.timelock.next_proposal_id`,
  * the risk and guardian keys come from fixed seeds and are installed by the
@@ -27,7 +27,7 @@
 import * as anchor from "@anchor-lang/core";
 import { BN, Program } from "@anchor-lang/core";
 import { Keypair, PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { createHash } from "crypto";
 import * as fs from "fs";
 import * as os from "os";
@@ -39,15 +39,15 @@ const EXECUTION_GRACE_SECONDS = 1_209_600;
 
 type ParsedEvent = { name: string; data: Record<string, unknown> };
 
-describe("Walnut Task 4.4: timelocked configuration", () => {
+describe("Cendra Task 4.4: timelocked configuration", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const owner = readKpJson(`${os.homedir()}/.config/solana/id.json`);
   const stranger = Keypair.generate();
-  const risk = seededKeypair("walnut-task-4.4-risk");
-  const guardian = seededKeypair("walnut-task-4.4-guardian");
+  const risk = seededKeypair("cendra-task-4.4-risk");
+  const guardian = seededKeypair("cendra-task-4.4-guardian");
 
   const pda = (...seeds: Buffer[]) =>
     PublicKey.findProgramAddressSync(seeds, program.programId)[0];

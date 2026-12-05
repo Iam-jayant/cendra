@@ -23,10 +23,10 @@
  *                                                live fee return is Task 2.6
  *
  * The Rust-layer items are asserted in
- * `programs/walnut/src/operation/failure_matrix.rs` and run under
+ * `programs/cendra/src/operation/failure_matrix.rs` and run under
  * `pnpm run test:rust` / `pnpm run test:rust:property`.
  *
- * Localnet conventions mirror tests/walnut.ts and tests/position-state.ts:
+ * Localnet conventions mirror tests/cendra.ts and tests/position-state.ts:
  * x25519 key exchange with the MXE, RescueCipher, queue +
  * awaitComputationFinalization, the typed `awaitEvent` helper, and local
  * decryption. The reclaim helpers are the Arcium 0.16.0 APIs:
@@ -36,7 +36,7 @@
 import * as anchor from "@anchor-lang/core";
 import { Program } from "@anchor-lang/core";
 import { PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -65,9 +65,9 @@ import * as os from "os";
 import { expect } from "chai";
 import { watchEvent, type SumEventPayload } from "./support/events";
 
-describe("Walnut Task 2.4: failure matrix (localnet layer)", () => {
+describe("Cendra Task 2.4: failure matrix (localnet layer)", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
 
   const arciumEnv = getArciumEnv();

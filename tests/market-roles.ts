@@ -21,7 +21,7 @@
 import * as anchor from "@anchor-lang/core";
 import { Program } from "@anchor-lang/core";
 import { Keypair, PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { createHash } from "crypto";
 import * as fs from "fs";
 import * as os from "os";
@@ -37,16 +37,16 @@ const SQUADS_PROGRAM_ID = new PublicKey(
 
 type ParsedEvent = { name: string; data: Record<string, unknown> };
 
-describe("Walnut Task 4.2: roles", () => {
+describe("Cendra Task 4.2: roles", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const owner = readKpJson(`${os.homedir()}/.config/solana/id.json`);
   const stranger = Keypair.generate();
   // Fixed seeds so an interrupted run can hand the admin back.
-  const adminA = seededKeypair("walnut-task-4.2-admin-a");
-  const adminB = seededKeypair("walnut-task-4.2-admin-b");
+  const adminA = seededKeypair("cendra-task-4.2-admin-a");
+  const adminB = seededKeypair("cendra-task-4.2-admin-b");
 
   const pda = (...seeds: Buffer[]) =>
     PublicKey.findProgramAddressSync(seeds, program.programId)[0];
@@ -102,7 +102,7 @@ describe("Walnut Task 4.2: roles", () => {
       .accountsPartial({
         admin: signer.publicKey,
         market,
-        walnutProgram: program.programId,
+        cendraProgram: program.programId,
         programData,
       })
       .signers([signer])

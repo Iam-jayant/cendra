@@ -28,7 +28,7 @@ import {
 } from "@arcium-hq/client";
 import { expect } from "chai";
 import * as fs from "fs";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 
 /** `[circuit, CompDefCircuit variant]`. */
 const CIRCUITS = [
@@ -45,9 +45,9 @@ const CIRCUITS = [
   ["pool_band", "poolBand"],
 ] as const;
 
-describe("Walnut: consolidated computation definition registration", () => {
+describe("Cendra: consolidated computation definition registration", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   // uploadCircuit creates each raw circuit account and resizes it right away,
@@ -122,7 +122,14 @@ describe("Walnut: consolidated computation definition registration", () => {
       }
 
       const bytes = fs.readFileSync(`build/${circuit}.arcis`);
-      await uploadCircuit(confirmed, circuit, program.programId, bytes, false, 40);
+      await uploadCircuit(
+        confirmed,
+        circuit,
+        program.programId,
+        bytes,
+        false,
+        40,
+      );
 
       const account = await arcium.computationDefinitionAccount.fetch(
         address,

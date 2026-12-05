@@ -21,7 +21,7 @@
 import * as anchor from "@anchor-lang/core";
 import { BN, Program } from "@anchor-lang/core";
 import { Keypair, PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { createHash } from "crypto";
 import * as fs from "fs";
 import * as os from "os";
@@ -50,15 +50,15 @@ const GUARDIAN_MAX_PAUSE_SLOTS = 216_000;
 
 type ParsedEvent = { name: string; data: Record<string, unknown> };
 
-describe("Walnut Task 4.3: pause controls", () => {
+describe("Cendra Task 4.3: pause controls", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const owner = readKpJson(`${os.homedir()}/.config/solana/id.json`);
   const stranger = Keypair.generate();
-  const risk = seededKeypair("walnut-task-4.3-risk");
-  const guardian = seededKeypair("walnut-task-4.3-guardian");
+  const risk = seededKeypair("cendra-task-4.3-risk");
+  const guardian = seededKeypair("cendra-task-4.3-guardian");
 
   const pda = (...seeds: Buffer[]) =>
     PublicKey.findProgramAddressSync(seeds, program.programId)[0];

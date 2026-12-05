@@ -33,7 +33,7 @@ import {
   Transaction,
   TransactionInstruction,
 } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -69,12 +69,12 @@ const BPF_LOADER_UPGRADEABLE_ID = new PublicKey(
 );
 const MINT_SIZE = 82;
 
-// Seeds mirror programs/walnut/src/market/mod.rs.
+// Seeds mirror programs/cendra/src/market/mod.rs.
 const seed = (s: string) => Buffer.from(s);
 
-describe("Walnut Task 4.1: market initialization", () => {
+describe("Cendra Task 4.1: market initialization", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const arciumEnv = getArciumEnv();
@@ -128,7 +128,7 @@ describe("Walnut Task 4.1: market initialization", () => {
       })
       .accountsPartial({
         authority: signer.publicKey,
-        walnutProgram: program.programId,
+        cendraProgram: program.programId,
         programData,
         wsolMint,
         usdcMint: usdc,
@@ -430,7 +430,7 @@ async function createMint(
 
 /**
  * Asserts that `promise` rejects and that the error names one of `codes`.
- * Several codes are accepted only where the runtime, not Walnut, decides which
+ * Several codes are accepted only where the runtime, not Cendra, decides which
  * Anchor check fires first.
  */
 async function expectRejected(

@@ -6,7 +6,7 @@
  * writes accounts that carry the genuine `PriceUpdateV2` layout and are owned
  * by the real receiver program id. The program's `oracle` module checks
  * exactly that: receiver owner, feed id, age, confidence, exponent (see
- * `programs/walnut/src/oracle/mod.rs`). No program change or test-only
+ * `programs/cendra/src/oracle/mod.rs`). No program change or test-only
  * feature is needed; the receiver id stays the on-chain constant.
  *
  * This test (CI only):
@@ -109,7 +109,7 @@ export function decodePriceUpdate(data: Buffer): {
 
 /** A deterministic fixture address derived from a label. */
 function fixtureAddress(label: string): PublicKey {
-  const seed = createHash("sha256").update(`walnut-oracle-fixture:${label}`);
+  const seed = createHash("sha256").update(`cendra-oracle-fixture:${label}`);
   return Keypair.fromSeed(seed.digest()).publicKey;
 }
 

@@ -18,7 +18,7 @@
  * authority, which holds when `market-init.ts` created the mint; otherwise it
  * is skipped with a log line. Refund after a failed attempt needs a failed
  * credit or Lock expiry (1,800 slots); it is covered by the Rust tests in
- * `programs/walnut/src/state/shield.rs`.
+ * `programs/cendra/src/state/shield.rs`.
  */
 import * as anchor from "@anchor-lang/core";
 import { BN, Program } from "@anchor-lang/core";
@@ -29,7 +29,7 @@ import {
   Transaction,
   TransactionInstruction,
 } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { createHash, randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -67,9 +67,9 @@ const OUTPUT_NONCE_DOMAIN = "walnut:position-output-nonce:v1";
 
 type ParsedEvent = { name: string; data: Record<string, unknown> };
 
-describe("Walnut Task 5.3: shield SOL and USDC", () => {
+describe("Cendra Task 5.3: shield SOL and USDC", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const connection = provider.connection;
   const wallet = readKpJson(`${os.homedir()}/.config/solana/id.json`);

@@ -263,7 +263,7 @@ describe("policy evaluation", () => {
 });
 
 describe("CLI", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "walnut-advisories-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cendra-advisories-"));
   const write = (name, content) => {
     const file = path.join(tmp, name);
     fs.writeFileSync(

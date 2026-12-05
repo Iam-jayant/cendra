@@ -111,7 +111,7 @@ describe("Rust items", () => {
 
 describe("repository scan", () => {
   it("scans production roots and skips test files and directories", () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "walnut-fixtures-"));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "cendra-fixtures-"));
     const put = (rel, text) => {
       const file = path.join(root, rel);
       fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -123,15 +123,15 @@ describe("repository scan", () => {
       'import { p } from "./fixtures/p.js";\n',
     );
     put("packages/sdk/src/__tests__/a.ts", 'import sinon from "sinon";\n');
-    put("programs/walnut/src/lib.rs", "use crate::fixtures::Price;\n");
-    put("programs/walnut/tests/it.rs", "use crate::fixtures::Price;\n");
-    put("tests/walnut.ts", 'import { p } from "./fixtures/p";\n');
+    put("programs/cendra/src/lib.rs", "use crate::fixtures::Price;\n");
+    put("programs/cendra/tests/it.rs", "use crate::fixtures::Price;\n");
+    put("tests/cendra.ts", 'import { p } from "./fixtures/p";\n');
 
     const { files, violations } = scanRepository(root);
     assert.equal(files, 2);
     assert.deepEqual(violations.map((v) => `${v.file}:${v.line}`).sort(), [
       "packages/sdk/src/index.ts:1",
-      "programs/walnut/src/lib.rs:1",
+      "programs/cendra/src/lib.rs:1",
     ]);
   });
 

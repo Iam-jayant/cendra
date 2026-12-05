@@ -24,7 +24,7 @@
  * output nonce is the input nonce + 1, so fresh random nonces keep every pair
  * unique.
  *
- * This mirrors tests/walnut.ts and tests/position-state.ts conventions: x25519
+ * This mirrors tests/cendra.ts and tests/position-state.ts conventions: x25519
  * key exchange with the MXE, RescueCipher encrypt/decrypt, the typed
  * `awaitEvent` helper, queue + awaitComputationFinalization, and local
  * decryption. No financial logic is exercised.
@@ -32,7 +32,7 @@
 import * as anchor from "@anchor-lang/core";
 import { Program } from "@anchor-lang/core";
 import { PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -66,9 +66,9 @@ interface Owner {
   cipher: RescueCipher;
 }
 
-describe("Walnut Task 2.3: nonce and ownership safety", () => {
+describe("Cendra Task 2.3: nonce and ownership safety", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider() as anchor.AnchorProvider;
 
   const arciumEnv = getArciumEnv();

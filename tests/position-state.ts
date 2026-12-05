@@ -16,14 +16,14 @@
  * It also records every (viewing key, nonce) pair used and asserts no nonce
  * repeats - evidence toward the nonce-safety gate (Requirement 2.4 / Task 2.3).
  *
- * This mirrors tests/walnut.ts conventions: x25519 key exchange with the MXE,
+ * This mirrors tests/cendra.ts conventions: x25519 key exchange with the MXE,
  * RescueCipher encrypt/decrypt, queue + awaitComputationFinalization, and local
  * decryption. No financial logic is exercised; deltas are plain additions.
  */
 import * as anchor from "@anchor-lang/core";
 import { Program } from "@anchor-lang/core";
 import { PublicKey } from "@solana/web3.js";
-import { Walnut } from "../target/types/walnut";
+import { Cendra } from "../target/types/cendra";
 import { randomBytes } from "crypto";
 import {
   awaitComputationFinalization,
@@ -62,9 +62,9 @@ const FIELD_NAMES = [
   "debt_shares_usdc",
 ];
 
-describe("Walnut Task 2.2: persistent encrypted Position state", () => {
+describe("Cendra Task 2.2: persistent encrypted Position state", () => {
   anchor.setProvider(anchor.AnchorProvider.env());
-  const program = anchor.workspace.Walnut as Program<Walnut>;
+  const program = anchor.workspace.Cendra as Program<Cendra>;
   const provider = anchor.getProvider();
 
   const arciumEnv = getArciumEnv();
@@ -309,7 +309,7 @@ describe("Walnut Task 2.2: persistent encrypted Position state", () => {
 
 /** Fetches the stored Position account and decrypts its payload locally. */
 async function fetchAndDecrypt(
-  program: Program<Walnut>,
+  program: Program<Cendra>,
   positionPda: PublicKey,
   cipher: RescueCipher,
   recordNonce: (nonce: Uint8Array) => void,
