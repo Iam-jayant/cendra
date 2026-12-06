@@ -1,6 +1,6 @@
 # WSL2 development setup
 
-This guide installs the Walnut-Solana toolchain on Windows through WSL2 (Windows Subsystem for Linux) with Ubuntu. It assumes no previous Solana or Rust experience. Linux and macOS users can skip the WSL sections and start at [Install the system packages](#3-install-the-system-packages).
+This guide installs the Cendra-Solana toolchain on Windows through WSL2 (Windows Subsystem for Linux) with Ubuntu. It assumes no previous Solana or Rust experience. Linux and macOS users can skip the WSL sections and start at [Install the system packages](#3-install-the-system-packages).
 
 Arcium does not support native Windows. Every Rust, Solana, Anchor, and Arcium command in this repository runs inside the Ubuntu terminal, not in PowerShell or `cmd`.
 
@@ -12,8 +12,8 @@ The file [`toolchain.versions`](../toolchain.versions) at the repository root is
 
 | Tool                                                         | Version | Where else it is pinned                                                  |
 | ------------------------------------------------------------ | ------- | ------------------------------------------------------------------------ |
-| Arcium CLI, Arx node image, Rust crates, `@arcium-hq/client` | 0.16.0  | `programs/walnut/Cargo.toml`, `encrypted-ixs/Cargo.toml`, `package.json` |
-| Anchor CLI, `anchor-lang`, `@anchor-lang/core`               | 1.0.2   | `Anchor.toml [toolchain]`, `programs/walnut/Cargo.toml`, `package.json`  |
+| Arcium CLI, Arx node image, Rust crates, `@arcium-hq/client` | 0.16.0  | `programs/cendra/Cargo.toml`, `encrypted-ixs/Cargo.toml`, `package.json` |
+| Anchor CLI, `anchor-lang`, `@anchor-lang/core`               | 1.0.2   | `Anchor.toml [toolchain]`, `programs/cendra/Cargo.toml`, `package.json`  |
 | Solana (Agave) CLI                                           | 3.1.10  | `Anchor.toml [toolchain]`                                                |
 | Rust                                                         | 1.99.1  | `rust-toolchain.toml`                                                    |
 | Node.js                                                      | 26.13.1 | `.nvmrc`, `.node-version`, `package.json` engines                        |
@@ -48,15 +48,15 @@ WSL2 has its own Linux disk. Windows drives appear inside it under `/mnt/c`, `/m
 
 | Location                       | Example                       | Build speed                                                                                                                                                       | Windows editor access                                            |
 | ------------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Linux filesystem (recommended) | `~/code/walnut-solana`        | Fast. Native ext4.                                                                                                                                                | Through `\\wsl$\Ubuntu\home\<you>\code` or VS Code "WSL" remote. |
-| Windows drive                  | `/mnt/d/solana/walnut-solana` | Slow. Every file access crosses the 9P bridge between Linux and Windows. Cargo and pnpm builds can take several times longer, and file watchers may miss changes. | Direct.                                                          |
+| Linux filesystem (recommended) | `~/code/cendra-solana`        | Fast. Native ext4.                                                                                                                                                | Through `\\wsl$\Ubuntu\home\<you>\code` or VS Code "WSL" remote. |
+| Windows drive                  | `/mnt/d/solana/cendra-solana` | Slow. Every file access crosses the 9P bridge between Linux and Windows. Cargo and pnpm builds can take several times longer, and file watchers may miss changes. | Direct.                                                          |
 
 Clone into the Linux filesystem for daily work:
 
 ```bash
 mkdir -p ~/code && cd ~/code
-git clone <repository-url> walnut-solana
-cd walnut-solana
+git clone <repository-url> cendra-solana
+cd cendra
 ```
 
 Working from `/mnt/d/...` is supported, and `check-toolchain.sh` prints a reminder when it detects it. Do not run `pnpm install` from both Windows and WSL against the same `node_modules`; native packages built for one system do not work on the other.

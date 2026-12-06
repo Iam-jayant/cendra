@@ -1,10 +1,10 @@
-# Walnut-Solana specification
+# Cendra-Solana specification
 
-Status: baseline (Task 1.4). The authoritative requirements and design live in `docs/specs/walnut-solana/requirements.md` and `design.md`. This document summarizes them for readers of the repository. If the two disagree, the spec files win and this document must be corrected.
+Status: baseline (Task 1.4). The authoritative requirements and design live in `docs/specs/cendra-solana/requirements.md` and `design.md`. This document summarizes them for readers of the repository. If the two disagree, the spec files win and this document must be corrected.
 
-## What Walnut is
+## What Cendra is
 
-Walnut-Solana is a confidential, over-collateralized lending market on Solana. Encrypted state transitions run on **Arcium multi-party computation (MPC)**. Walnut does **not** use fully homomorphic encryption (FHE) and must not be described as an FHE protocol.
+Cendra-Solana is a confidential, over-collateralized lending market on Solana. Encrypted state transitions run on **Arcium multi-party computation (MPC)**. Cendra does **not** use fully homomorphic encryption (FHE) and must not be described as an FHE protocol.
 
 Individual balances, collateral, supply shares, debt shares, and liquidation amounts are encrypted. Wallet addresses, Position addresses, action timing, shield and unshield amounts, protocol token-account balances, and a small set of lifecycle fields are public. The exact split is in [PRIVACY_MODEL.md](PRIVACY_MODEL.md).
 
@@ -20,7 +20,7 @@ The v1 market has one risk direction:
 | Settlement           | Internal encrypted accounting; public SPL transfers only at shield/unshield |
 | Liquidation          | Formulaic encrypted partial liquidation, with Absorb as a last resort       |
 | Disclosure           | Owner-authorized re-encryption of chosen fields to an auditor key           |
-| Position reads       | Local decryption in the user's client; no Walnut server is contacted        |
+| Position reads       | Local decryption in the user's client; no Cendra server is contacted        |
 | Encryption mechanism | Arcium MPC with `Enc<Shared>` / `Enc<Mxe>` ciphertexts                      |
 
 User actions in v1:
@@ -40,7 +40,7 @@ Deferred features are listed in [ADR-0002](adr/0002-deferred-features.md). None 
 
 1. Mainnet operates with on-chain supply, borrow, Position-count, and debt-Position-count caps enforced per Market.
 2. Public copy may not say "production-grade", "audited", "first on Solana", "fully private", "anonymous", "FHE", or "compliance-ready" unless a dated evidence record supports the exact claim.
-3. Walnut describes itself as using Arcium MPC and encrypted Position amounts.
+3. Cendra describes itself as using Arcium MPC and encrypted Position amounts.
 4. No specification, test count, or audit is presented as a guarantee that losses are impossible.
 
 ## Pending decision: Arcium state model
@@ -94,7 +94,7 @@ Full formulas are in `design.md` (Interest and pool accounting, Health model, Li
 
 ## Cost and infrastructure
 
-Walnut has no mandatory paid service. It works with a public or self-hosted Solana RPC, public Pyth Hermes, a self-hosted Docker keeper, local Arcium tooling, and static or free-tier web hosting. Paid RPC or hosting can be plugged in through adapters, but protocol correctness never depends on them.
+Cendra has no mandatory paid service. It works with a public or self-hosted Solana RPC, public Pyth Hermes, a self-hosted Docker keeper, local Arcium tooling, and static or free-tier web hosting. Paid RPC or hosting can be plugged in through adapters, but protocol correctness never depends on them.
 
 Open-source software does not make mainnet free. These costs remain and are described in [OPERATIONS.md](OPERATIONS.md#costs):
 

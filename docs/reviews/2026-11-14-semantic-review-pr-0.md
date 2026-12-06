@@ -115,9 +115,9 @@ Move user intents into independently lockable accounts and batch encrypted delta
 
 ## Verification-failure cleanup contradicts the documented Arcium callback path
 
-**High, confirmed.** Requirement 2.5 requires Locks to clear when output verification fails (`requirements.md:173-175`), and the design proposes clearing Locks and returning `Ok`, while admitting that a spike still has to determine whether Arcium accepts this (`design.md:146-151`). Arcium’s callback guidance instead handles `verify_output` failure by returning an error, which rolls back Walnut state changes, and Arcium documents separate static failure callbacks for failed computations. Sources: [callback error handling](https://docs.arcium.com/developers/program/callback-type-generation#error-handling) and [post-execution callbacks](https://docs.arcium.com/computations/lifecycle-of-an-arcium-computation#post-execution-callbacks).
+**High, confirmed.** Requirement 2.5 requires Locks to clear when output verification fails (`requirements.md:173-175`), and the design proposes clearing Locks and returning `Ok`, while admitting that a spike still has to determine whether Arcium accepts this (`design.md:146-151`). Arcium’s callback guidance instead handles `verify_output` failure by returning an error, which rolls back Cendra state changes, and Arcium documents separate static failure callbacks for failed computations. Sources: [callback error handling](https://docs.arcium.com/developers/program/callback-type-generation#error-handling) and [post-execution callbacks](https://docs.arcium.com/computations/lifecycle-of-an-arcium-computation#post-execution-callbacks).
 
-If Walnut returns the verification error, its attempted Lock cleanup does not persist. If it returns success after failed verification, it departs from the documented authenticated-output lifecycle and may consume the callback without a verified result. The current fallback is waiting for expiry, which contradicts the acceptance criterion and extends account denial of service.
+If Cendra returns the verification error, its attempted Lock cleanup does not persist. If it returns success after failed verification, it departs from the documented authenticated-output lifecycle and may consume the callback without a verified result. The current fallback is waiting for expiry, which contradicts the acceptance criterion and extends account denial of service.
 
 Define and test a static failure callback that can clear only Locks bound to the failed computation account and offset. Keep success callbacks fail-closed on `verify_output`, and specify idempotent cleanup for callback transaction failure, `OutputTooLarge`, compute exhaustion, queued expiry, and execution failure separately.
 
@@ -158,9 +158,9 @@ Configure and govern Recovery Peers at deployment, separate the MXE migration au
 <details>
 <summary>File map</summary>
 
-- `docs/specs/walnut-solana/requirements.md` — product requirements, protocol invariants, operational criteria, and mainnet checklist reviewed in full.
-- `docs/specs/walnut-solana/design.md` — state model, async callback lifecycle, accounting equations, liquidation algorithms, and keeper design reviewed in full.
+- `docs/specs/cendra-solana/requirements.md` — product requirements, protocol invariants, operational criteria, and mainnet checklist reviewed in full.
+- `docs/specs/cendra-solana/design.md` — state model, async callback lifecycle, accounting equations, liquidation algorithms, and keeper design reviewed in full.
 
-No Git metadata exists in `d:\solana\walnut-solana`, so there is no base-branch diff to link. This report reviews the current complete contents of both files.
+No Git metadata exists in `d:\solana\cendra-solana`, so there is no base-branch diff to link. This report reviews the current complete contents of both files.
 
 </details>

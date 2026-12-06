@@ -1,10 +1,10 @@
-# Walnut-Solana architecture
+# Cendra-Solana architecture
 
-Status: baseline (Task 1.4). Source of truth: `docs/specs/walnut-solana/design.md`. Account layouts below are the design's proposed layouts. The encrypted-state format (`EncGroup`) and the Position layout are pending ADR-0003 (the Task 2 Arcium feasibility gate).
+Status: baseline (Task 1.4). Source of truth: `docs/specs/cendra-solana/design.md`. Account layouts below are the design's proposed layouts. The encrypted-state format (`EncGroup`) and the Position layout are pending ADR-0003 (the Task 2 Arcium feasibility gate).
 
 ## Encryption mechanism
 
-Walnut uses **Arcium MPC**, not FHE. Encrypted inputs and state are Arcium ciphertexts. Computations are written as Arcis circuits in `encrypted-ixs/`, queued by the Walnut program, executed by an Arcium MPC cluster, and returned to the Walnut program through an authenticated callback.
+Cendra uses **Arcium MPC**, not FHE. Encrypted inputs and state are Arcium ciphertexts. Computations are written as Arcis circuits in `encrypted-ixs/`, queued by the Cendra program, executed by an Arcium MPC cluster, and returned to the Cendra program through an authenticated callback.
 
 Two ciphertext ownership modes are used:
 
@@ -25,7 +25,7 @@ flowchart TB
   REF[Plaintext Reference Model]
 
   subgraph Solana
-    PRG[Walnut Anchor + Arcium Program]
+    PRG[Cendra Anchor + Arcium Program]
     MKT[(Market)]
     AST[(Asset State)]
     POOL[(Encrypted USDC Pool)]
@@ -64,7 +64,7 @@ flowchart TB
 
 | Component              | Path                       | Role                                                                                                    |
 | ---------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Walnut program         | `programs/walnut`          | Anchor program. Validates accounts, manages Intents, Locks, generations, custody, and Arcium callbacks. |
+| Cendra program         | `programs/cendra`          | Anchor program. Validates accounts, manages Intents, Locks, generations, custody, and Arcium callbacks. |
 | Encrypted instructions | `encrypted-ixs`            | Arcis circuits for every encrypted state transition.                                                    |
 | SDK                    | `packages/sdk`             | Builds every instruction, encrypts inputs, derives Viewing Keys, tracks outcomes. Browser and Node.     |
 | Reference model        | `packages/reference-model` | Plaintext model of all accounting, used for previews and differential tests. Never used for settlement. |
@@ -77,10 +77,10 @@ Rust, Solana, Anchor, and Arcium commands run in Linux or WSL2. Pinned versions 
 
 ## Trust model
 
-- Solana orders and finalizes Walnut instructions.
+- Solana orders and finalizes Cendra instructions.
 - Arcium executes circuits using dishonest-majority, detect-and-abort MPC. Privacy requires at least one honest cluster member under Arcium's documented model. A malicious or unavailable member can stop progress but cannot silently forge a valid result.
-- Integrity depends on correct circuit code, Arcium's authenticated output, and Walnut's callback verification.
-- Pyth supplies signed prices. Walnut is responsible for freshness, confidence, bounds, and anomaly handling.
+- Integrity depends on correct circuit code, Arcium's authenticated output, and Cendra's callback verification.
+- Pyth supplies signed prices. Cendra is responsible for freshness, confidence, bounds, and anomaly handling.
 - Upgrade and risk multisigs are trusted until upgrades are frozen.
 - The frontend is inside the key-security boundary because it derives and handles the Viewing Key.
 
@@ -109,7 +109,7 @@ Public versus encrypted fields for every account are tabulated in [PRIVACY_MODEL
 
 ### Market initialization and layouts (Task 4.1)
 
-Code: `programs/walnut/src/market/` (`state.rs` layouts, `validation.rs` pure checks, `mod.rs` seeds), `programs/walnut/src/instructions/initialize_market.rs` (accounts and handler), `PoolState` in `programs/walnut/src/state/accounts.rs`, and the `init_pool_state` circuit in `encrypted-ixs/src/lib.rs`. Offsets are asserted by unit tests next to each struct.
+Code: `programs/cendra/src/market/` (`state.rs` layouts, `validation.rs` pure checks, `mod.rs` seeds), `programs/cendra/src/instructions/initialize_market.rs` (accounts and handler), `PoolState` in `programs/cendra/src/state/accounts.rs`, and the `init_pool_state` circuit in `encrypted-ixs/src/lib.rs`. Offsets are asserted by unit tests next to each struct.
 
 | Account           | Seeds                           | Size (bytes) | Notes                                                                                     |
 | ----------------- | ------------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
@@ -120,7 +120,7 @@ Code: `programs/walnut/src/market/` (`state.rs` layouts, `validation.rs` pure ch
 | wSOL / USDC vault | `["vault", market, mint]`       | 165          | Classic SPL Token accounts, authority = vault authority.                                  |
 | Recovery Position | `["recovery_position", market]` | 437          | Production `Position` with `owner` = Market PDA. Payload stays zero until recovery tasks. |
 
-`initialize_market` checks, in order and before any write: the signer is the program upgrade authority (an immutable program cannot initialize, matching Arcium's MXE rule), risk/treasury/guardian keys are non-zero, both mints are classic SPL Token mints, wSOL is the native mint, USDC is a different 6-decimal mint, and every account is still zeroed. Token-2022 is out of scope: `Program<Token>` and `Account<Mint>` reject it. All accounts use `init_if_needed` so a second call reaches the freshness check and fails with `MarketAlreadyInitialized` (6028); every address is a Walnut PDA, so nobody can pre-create one. Error codes 6026 to 6040 are appended in `errors.rs`.
+`initialize_market` checks, in order and before any write: the signer is the program upgrade authority (an immutable program cannot initialize, matching Arcium's MXE rule), risk/treasury/guardian keys are non-zero, both mints are classic SPL Token mints, wSOL is the native mint, USDC is a different 6-decimal mint, and every account is still zeroed. Token-2022 is out of scope: `Program<Token>` and `Account<Mint>` reject it. All accounts use `init_if_needed` so a second call reaches the freshness check and fails with `MarketAlreadyInitialized` (6028); every address is a Cendra PDA, so nobody can pre-create one. Error codes 6026 to 6040 are appended in `errors.rs`.
 
 Risk and rate parameters start at `RiskParams::LAUNCH_DEFAULT` and `RateParams::LAUNCH_DEFAULT`, caps and count caps come from the instruction arguments, pauses start clear, and the timelock delay starts at 48 hours.
 
@@ -136,7 +136,7 @@ Extension points for Tasks 4.2 to 4.5:
 
 ### Roles (Task 4.2)
 
-Code: `programs/walnut/src/market/roles.rs` (pure rules and tests) and `programs/walnut/src/instructions/roles.rs` (accounts, handlers, events). Task 4.2 adds no Market fields; it uses the role keys written by `initialize_market`.
+Code: `programs/cendra/src/market/roles.rs` (pure rules and tests) and `programs/cendra/src/instructions/roles.rs` (accounts, handlers, events). Task 4.2 adds no Market fields; it uses the role keys written by `initialize_market`.
 
 Every privileged instruction calls `market::authorize(market, role, signer)`. A signer holds a role only when it equals that role's stored key; a zero key never matches, and no role stands in for another. The admin is the governance root that changes roles, but it does not pass `authorize` for the risk, treasury, guardian, or upgrade roles.
 
@@ -162,7 +162,7 @@ Timelock: the design does not place role changes behind the Task 4.4 timelock, s
 
 ### Pause controls (Task 4.3)
 
-Code: `programs/walnut/src/market/pause.rs` (pure rules and tests) and `programs/walnut/src/instructions/pause.rs` (accounts, handlers, event). The 12-byte `AssetState.pauses` from Task 4.1 is enough, so no layout changed: `flags` holds durable governance pauses, and `guardian_flags` holds guardian pauses that block only while the slot is below `guardian_expiry_slot`.
+Code: `programs/cendra/src/market/pause.rs` (pure rules and tests) and `programs/cendra/src/instructions/pause.rs` (accounts, handlers, event). The 12-byte `AssetState.pauses` from Task 4.1 is enough, so no layout changed: `flags` holds durable governance pauses, and `guardian_flags` holds guardian pauses that block only while the slot is below `guardian_expiry_slot`.
 
 The ten `pause_flags` bits follow Requirement 4.7 and fall into four classes:
 
@@ -190,7 +190,7 @@ Every change emits `PauseUpdated` with the change kind, actor, requested mask, o
 
 ### Timelocked configuration (Task 4.4)
 
-Code: `programs/walnut/src/market/config.rs` (account, bounds, pure transitions, tests) and `programs/walnut/src/instructions/config.rs` (accounts, handlers, events). Market and Asset State layouts are unchanged: proposals live in their own PDAs, and the existing `AssetState.timelock` (`delay_seconds`, `next_proposal_id`) and `AssetState.generation` fields are used as reserved in Task 4.1.
+Code: `programs/cendra/src/market/config.rs` (account, bounds, pure transitions, tests) and `programs/cendra/src/instructions/config.rs` (accounts, handlers, events). Market and Asset State layouts are unchanged: proposals live in their own PDAs, and the existing `AssetState.timelock` (`delay_seconds`, `next_proposal_id`) and `AssetState.generation` fields are used as reserved in Task 4.1.
 
 `ConfigProposal` = `PDA["config_proposal", market, id (u64 LE)]`, 372 bytes: layout version, bump, `status` (`Pending`, `Executed`, `Cancelled`), `group` (`Risk`, `Rates`, `Caps`, `TimelockDelay`, and the Task 4.5 `CountCaps`), market, id, proposer, `proposed_at`, `earliest_execute_at`, `expires_at`, `proposal_generation`, `old_values` and `new_values` (fixed 72-byte `ConfigValues` snapshots of all four groups), `resolved_at`, `resolved_by`, `executed_generation`, `old_count_caps` and `new_count_caps` (Task 4.5), and 32 reserved bytes. Snapshots are used instead of a Borsh enum because an enum's encoded length depends on the variant and would move later offsets. Offsets are asserted in `config.rs`.
 
@@ -237,7 +237,7 @@ Rate changes: once Borrow Index accrual exists (Task 7), executing a `Rates` cha
 
 ### Caps and lifecycle counts (Task 4.5)
 
-Code: `programs/walnut/src/market/caps.rs` (pure rules and tests), `programs/walnut/src/instructions/caps.rs` (`decrease_caps`), the `CountCaps` group in `market/config.rs`, and the localnet test `tests/market-limits.ts`.
+Code: `programs/cendra/src/market/caps.rs` (pure rules and tests), `programs/cendra/src/instructions/caps.rs` (`decrease_caps`), the `CountCaps` group in `market/config.rs`, and the localnet test `tests/market-limits.ts`.
 
 Layout changes, all inside fixed sizes: `Market.debt_position_reservations` (u64 at 540) is taken from the reserved tail (now 120 bytes at 548; Market stays 668 bytes). `Position.has_debt` (bool at 98) is appended after `bump` (Position grows from 98 to 99 bytes; no Position other than the Recovery Position exists yet). `ConfigProposal` gains the count-cap fields described above.
 
@@ -274,7 +274,7 @@ Events: `CapsDecreased` (emitted now), `PositionCountChanged` and `DebtPositionC
 
 ### Governance test checkpoint (Task 4.6)
 
-Code: `programs/walnut/src/market/governance_tests.rs` (test-only). It drives the real pure transitions of Tasks 4.1 to 4.5 with an independent reference model written from Requirement 4. Signers: admin, pending admin, upgrade, risk, treasury, guardian, an attacker key, a spare key, and an off-curve multisig PDA; role-key candidates add the zero key and the Market PDA. The action alphabet is `propose_admin`, `accept_admin`, `cancel_admin_transfer`, `set_role` (risk, treasury, guardian), `set_upgrade_authority`, `guardian_pause`, `set_pause`, `renew_guardian_pause`, `clear_guardian_pause`, `propose`, `execute`, `cancel`, `decrease_caps`, `on_position_initialized`, `reserve_debt_slot`, `settle_debt_intent` (applied, contradictory, and non-applied outcomes), and time and slot advances, including jumps to `ready - 1`, `ready`, `expires_at - 1`, `expires_at`, the guardian expiry, and the cooldown end.
+Code: `programs/cendra/src/market/governance_tests.rs` (test-only). It drives the real pure transitions of Tasks 4.1 to 4.5 with an independent reference model written from Requirement 4. Signers: admin, pending admin, upgrade, risk, treasury, guardian, an attacker key, a spare key, and an off-curve multisig PDA; role-key candidates add the zero key and the Market PDA. The action alphabet is `propose_admin`, `accept_admin`, `cancel_admin_transfer`, `set_role` (risk, treasury, guardian), `set_upgrade_authority`, `guardian_pause`, `set_pause`, `renew_guardian_pause`, `clear_guardian_pause`, `propose`, `execute`, `cancel`, `decrease_caps`, `on_position_initialized`, `reserve_debt_slot`, `settle_debt_intent` (applied, contradictory, and non-applied outcomes), and time and slot advances, including jumps to `ready - 1`, `ready`, `expires_at - 1`, `expires_at`, the guardian expiry, and the cooldown end.
 
 | Invariant (checked after every step)                                                                                                                                                                                                                                     | Tests                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -312,7 +312,7 @@ One structure per Position avoids independently encrypted groups reusing a share
 
 ### Position initialization (Task 5.1)
 
-Code: `programs/walnut/src/state/position.rs` (pure rules, unit and property tests), the `Position` layout in `programs/walnut/src/state/accounts.rs`, `programs/walnut/src/instructions/position.rs` (`abandon_position_init`, `close_position`), the queue and callback instructions in `programs/walnut/src/lib.rs`, the `init_position_state` circuit in `encrypted-ixs/src/lib.rs`, and the localnet test `tests/position-init.ts`. The Task 2 `SpikePosition` and its instructions are unchanged.
+Code: `programs/cendra/src/state/position.rs` (pure rules, unit and property tests), the `Position` layout in `programs/cendra/src/state/accounts.rs`, `programs/cendra/src/instructions/position.rs` (`abandon_position_init`, `close_position`), the queue and callback instructions in `programs/cendra/src/lib.rs`, the `init_position_state` circuit in `encrypted-ixs/src/lib.rs`, and the localnet test `tests/position-init.ts`. The Task 2 `SpikePosition` and its instructions are unchanged.
 
 Address: `Position = PDA["position", market, owner]`, one per owner per Market. Size 437 bytes. The Task 3.1 and 4.5 offsets are kept (`owner` 8, `generation` 40, `lock` 48, `bump` 97, `has_debt` 98) and the remaining design fields are appended: `status` 99, `market` 100, `viewing_pubkey` 132, `viewing_key_epoch` 164, `frozen` 172, `freeze_epoch` 173, `frozen_since_slot` 181, `next_disclosure_seq` 189, `encrypted_state` 197 (nonce 16 + five 32-byte ciphertexts, the ADR-0003 176-byte payload), then the Task 5.2 `next_shield_seq` at 373 (taken from the reserved bytes) and 56 reserved bytes at 381. The design's field order differs; offsets were kept instead of moved. The design's `next_operation_seq` is the existing per-owner `OperationCounter` PDA. The Recovery Position uses the same layout with `owner = market = Market PDA`, status `Uninitialized`, and an all-zero payload until the recovery tasks define its ciphertext.
 
@@ -333,7 +333,7 @@ Retry and close need the Lock free, so neither runs while an attempt is queued (
 
 ### Pending Shield (Task 5.2)
 
-Code: `programs/walnut/src/state/pending_shield.rs` (account, address, pure state machine, unit and property tests). It moves no tokens and writes no ciphertext; the Task 5.3 shield, retry, refund, and callback instructions do the SPL transfers and the encrypted credit and call these functions.
+Code: `programs/cendra/src/state/pending_shield.rs` (account, address, pure state machine, unit and property tests). It moves no tokens and writes no ciphertext; the Task 5.3 shield, retry, refund, and callback instructions do the SPL transfers and the encrypted credit and call these functions.
 
 Address: `PendingShield = PDA["pending_shield", position, sequence u64 LE]`. The sequence is `Position.next_shield_seq`; `open_pending_shield` requires exactly that value and advances it with checked arithmetic, so a replayed or skipped sequence fails (`PendingShieldSequenceMismatch`). Anchor `init` refuses an existing account and the pure layer refuses a non-`Uninitialized` target, so a Pending Shield is never overwritten. Pending Shields are not closed in v1, so an address is never freed for reuse.
 
@@ -352,7 +352,7 @@ The active Intent account is the authority for "queued": retry and refund must p
 
 ### Shield (Task 5.3)
 
-Code: `programs/walnut/src/state/shield.rs` (pure rules, unit and property tests), `shield`, `retry_shield`, and the `shield_credit` callback in `programs/walnut/src/lib.rs`, `refund_shield` and `abandon_shield` in `programs/walnut/src/instructions/shield.rs`, the `shield_credit` circuit in `encrypted-ixs/src/lib.rs`, and the localnet test `tests/position-shield.ts`.
+Code: `programs/cendra/src/state/shield.rs` (pure rules, unit and property tests), `shield`, `retry_shield`, and the `shield_credit` callback in `programs/cendra/src/lib.rs`, `refund_shield` and `abandon_shield` in `programs/cendra/src/instructions/shield.rs`, the `shield_credit` circuit in `encrypted-ixs/src/lib.rs`, and the localnet test `tests/position-shield.ts`.
 
 | Instruction                                                            | Signer | Pausable | Effect                                                                                                                        |
 | ---------------------------------------------------------------------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -376,7 +376,7 @@ Events: `ShieldQueued`, `ShieldRetried`, `ShieldCredited`, `ShieldCreditFailed`,
 
 Arcium seals an `Enc<Shared, _>` output under nonce = the owning input's nonce + 1, and Rescue is stream-style: two ciphertexts under one (key, nonce) leak the difference of their plaintexts. Task 5.3 sealed `shield_credit` under the stored state's nonce + 1. An attempt that does not apply (`Zero`, `Stale`, `Expired`, abandoned, or a callback that reverts) leaves the stored nonce in place, so the next attempt sealed a different plaintext under the same (key, nonce), and the rejected output is public in its callback transaction. For shield the difference was a public amount, but for `unshield` and every later private operation it would be private data. ADR-0003 requires that no effective (key, nonce) pair ever repeats.
 
-Mechanism (`programs/walnut/src/state/nonce.rs`, mirrored by `packages/sdk/src/output-nonce.ts`): every Position-mutating circuit (`shield_credit`, `unshield`, and the later ones) takes a bare `owner: Shared` input and seals its output with `owner.from_arcis(..)`, as `init_position_state` does. The program, not the client, derives the nonce of that input:
+Mechanism (`programs/cendra/src/state/nonce.rs`, mirrored by `packages/sdk/src/output-nonce.ts`): every Position-mutating circuit (`shield_credit`, `unshield`, and the later ones) takes a bare `owner: Shared` input and seals its output with `owner.from_arcis(..)`, as `init_position_state` does. The program, not the client, derives the nonce of that input:
 
 ```text
 n = u128_le(sha256("walnut:position-output-nonce:v1" | position | intent_sequence_le)[0..16]) & (2^127 - 1)
@@ -388,7 +388,7 @@ Residual risk: the guarantee covers every output the program asks the circuit to
 
 ### Unshield (Task 5.4)
 
-Code: `programs/walnut/src/state/unshield.rs` (pure rules) with tests in `state/unshield/tests.rs`, `unshield` and the `unshield` callback in `programs/walnut/src/lib.rs`, `abandon_unshield` in `programs/walnut/src/instructions/unshield.rs`, the `unshield` circuit in `encrypted-ixs/src/lib.rs`, the SDK `buildUnwrapWsolTransaction` in `packages/sdk/src/unwrap.ts`, and the localnet test `tests/position-unshield.ts`.
+Code: `programs/cendra/src/state/unshield.rs` (pure rules) with tests in `state/unshield/tests.rs`, `unshield` and the `unshield` callback in `programs/cendra/src/lib.rs`, `abandon_unshield` in `programs/cendra/src/instructions/unshield.rs`, the `unshield` circuit in `encrypted-ixs/src/lib.rs`, the SDK `buildUnwrapWsolTransaction` in `packages/sdk/src/unwrap.ts`, and the localnet test `tests/position-unshield.ts`.
 
 | Instruction                                             | Signer | Pausable   | Effect                                                                                                                                                                                                                                                                          |
 | ------------------------------------------------------- | ------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -416,7 +416,7 @@ walnut-solana viewing key v1 | program=<ID> | network=<NET> | position=<PDA> | e
 
 Public keys are canonical base58, the epoch is a decimal `u64`, and `<NET>` is a lowercase `[a-z0-9-]` name from the Network Profile (so no field can contain the `|` separator). The 64-byte Ed25519 signature is deterministic, so the same wallet, program, network, Position, and epoch always give the same key; changing any of them gives a different key. The x25519 secret is `HKDF-SHA-256(ikm = signature, salt = "walnut-solana viewing key v1", info = "walnut-solana viewing key v1 x25519 secret", 32 bytes)`, computed with WebCrypto. Epoch zero is used by `initialize_position`.
 
-**Client-side custody.** The signature and the secret never appear in a transaction, URL, storage, or log. `ViewingKeySession` holds the secret in one `Uint8Array` and zeroes it on `clear()`. `unlock()` zeroes the caller's signature buffer by default. `toJSON` throws and `util.inspect`/`String` print a redacted form. `lock()`, a wallet `disconnect` or `accountChanged` event, `pagehide`, and a hidden `visibilitychange` clear the session and detach their listeners, and any later use throws. `decryptPosition` runs locally with no Walnut server call and range-checks the five values, so a wrong key throws instead of returning garbage. The one residue is the shared secret inside the transient `RescueCipher` of a decrypt call, which JavaScript cannot wipe; it is dropped when the call returns.
+**Client-side custody.** The signature and the secret never appear in a transaction, URL, storage, or log. `ViewingKeySession` holds the secret in one `Uint8Array` and zeroes it on `clear()`. `unlock()` zeroes the caller's signature buffer by default. `toJSON` throws and `util.inspect`/`String` print a redacted form. `lock()`, a wallet `disconnect` or `accountChanged` event, `pagehide`, and a hidden `visibilitychange` clear the session and detach their listeners, and any later use throws. `decryptPosition` runs locally with no Cendra server call and range-checks the five values, so a wrong key throws instead of returning garbage. The one residue is the shared secret inside the transient `RescueCipher` of a decrypt call, which JavaScript cannot wipe; it is dropped when the call returns.
 
 **Rotation flow.**
 
@@ -431,7 +431,7 @@ Public keys are canonical base58, the epoch is a decimal `u64`, and `<NET>` is a
 
 ### Balance-layer checkpoint (Task 5.6)
 
-`programs/walnut/src/state/balance_checkpoint.rs` (test-only) follows the Task 3.5 pattern for Position, shield, unshield, and rotation. Every balance is encrypted, so the module gives the payload a test oracle: a reversible test cipher plays the MPC circuit (it opens the stored payload, computes the new balances, and re-seals them under the derived output nonce), and every check reads the stored payload back as integers. The real side drives the production functions the instructions call (`initialize_position`, `queue_shield`, `settle_shield_credit`, `retry_shield`, `refund_shield`, `queue_unshield`, `settle_unshield`, `queue_rotation`, `settle_rotation`, the abandon functions, the pause functions) and performs the vault transfers at the points the handlers do. An independent reference model, written from the requirements and calling no production function, holds plaintext free balances, both vault totals, the Pending Shields, the Intents, the Lock, the generation, the pause state, and the slot. After every action the harness checks the named invariants on the real side, then requires production and reference to agree on the outcome and on a full snapshot.
+`programs/cendra/src/state/balance_checkpoint.rs` (test-only) follows the Task 3.5 pattern for Position, shield, unshield, and rotation. Every balance is encrypted, so the module gives the payload a test oracle: a reversible test cipher plays the MPC circuit (it opens the stored payload, computes the new balances, and re-seals them under the derived output nonce), and every check reads the stored payload back as integers. The real side drives the production functions the instructions call (`initialize_position`, `queue_shield`, `settle_shield_credit`, `retry_shield`, `refund_shield`, `queue_unshield`, `settle_unshield`, `queue_rotation`, `settle_rotation`, the abandon functions, the pause functions) and performs the vault transfers at the points the handlers do. An independent reference model, written from the requirements and calling no production function, holds plaintext free balances, both vault totals, the Pending Shields, the Intents, the Lock, the generation, the pause state, and the slot. After every action the harness checks the named invariants on the real side, then requires production and reference to agree on the outcome and on a full snapshot.
 
 The action alphabet covers initialization and retry, shield (amounts 0, 1, and the `u64` edge) and shield into an occupied account, shield retry and refund, unshield (within the balance, exactly the balance, balance + 1, `u64::MAX`), rotation and a stale rotation request, callbacks (honest, unauthenticated, wrong key, wrong nonce, wrong offset) aimed at the current, first, or previous Intent, abandonment, durable and guardian pause and unpause, clock advance, and an external generation bump. Unauthenticated delivery is also how an Arcium computation failure arrives. Duplicate, late (after abandonment), and old-attempt callbacks are honest callbacks for a terminal Intent; `Stale` and `Expired` come from an external bump or a clock advance before an honest callback.
 
@@ -453,7 +453,7 @@ Tests, all in that module:
 - `prop_balance_random_sequences_full_alphabet`: 20,000 deterministic random sequences of up to 40 actions over the full alphabet (about 410,000 actions; a state-aware generator keeps most actions valid).
 - `balance_script_agrees_and_ends_with_the_expected_balances`, `balance_oversized_unshield_returns_zero_and_exact_leaves_zero`, `balance_credit_overflow_stays_deposited_and_is_refundable`, `balance_failed_and_late_callbacks_change_nothing`, `balance_rotation_applies_atomically_and_keeps_balances`, `balance_pause_blocks_only_new_shield_and_unshield`, `balance_shield_into_an_occupied_account_is_rejected`, and `balance_init_failure_is_retryable`: scripted scenarios with asserted outcomes.
 - `balance_pause_matrix_blocks_only_new_shield_and_unshield`: every durable and guardian pause state, both expiry sides, every rescue action.
-- `balance_golden_vectors_hold_for_production_and_the_reference_model`: replays `packages/reference-model/vectors/balance.vectors`. `packages/reference-model/test/vectors.test.ts` replays the same file on the TypeScript model (`@walnut/reference-model`, `BalanceModel`), so the program rules, the Rust reference, and the TypeScript reference agree.
+- `balance_golden_vectors_hold_for_production_and_the_reference_model`: replays `packages/reference-model/vectors/balance.vectors`. `packages/reference-model/test/vectors.test.ts` replays the same file on the TypeScript model (`@cendra/reference-model`, `BalanceModel`), so the program rules, the Rust reference, and the TypeScript reference agree.
 - `balance_injected_faults_are_caught_by_the_named_invariant`: ten injected defects (a refund that skips the vault, a zero callback that writes, a refund that flips a shield to credited, an oversized unshield that drains, a refund blocked by a pause, a rotation that keeps the epoch or swaps the key only, a reused nonce, a late callback that moves tokens), each reported by its named check. `balance_a_reference_model_defect_is_an_agreement_failure` shows a wrong reference is caught too.
 
 Local decryption (Requirements 5.9, 5.10): `packages/sdk/test/position-decrypt.test.ts` seals a Position payload with a locally generated fake MXE key and the real `RescueCipher`, and shows that the right Viewing Key reads the exact balances while a key from another wallet, Position, network, program, or epoch, the pre-rotation key after a rotation, a wrong nonce, or a wrong MXE key throws `ViewingKeyDecryptError`.
@@ -480,22 +480,22 @@ struct Lock {
 }
 ```
 
-A generation increments whenever accepted state changes or an operation is abandoned. Walnut cannot prove that an old computation has stopped running after its Lock expires. The enforced invariant is: **only one generation is current, and only a callback bound to that generation may commit.**
+A generation increments whenever accepted state changes or an operation is abandoned. Cendra cannot prove that an old computation has stopped running after its Lock expires. The enforced invariant is: **only one generation is current, and only a callback bound to that generation may commit.**
 
-On-chain, `Position` and `PoolState` each embed a fixed-layout `Coordination` field group: `generation: u64` (8 bytes, little-endian) followed by the `Lock` (49 bytes: `active` 1, `computation_offset` 8, `operation_intent` 32, `expiry_slot` 8), 57 bytes in total. Borsh lays the group out byte-for-byte like two adjacent fields, so it matches the struct above. Later tasks append their own fields after it and never reorder it. The byte layout is asserted by unit tests in `programs/walnut/src/state/`.
+On-chain, `Position` and `PoolState` each embed a fixed-layout `Coordination` field group: `generation: u64` (8 bytes, little-endian) followed by the `Lock` (49 bytes: `active` 1, `computation_offset` 8, `operation_intent` 32, `expiry_slot` 8), 57 bytes in total. Borsh lays the group out byte-for-byte like two adjacent fields, so it matches the struct above. Later tasks append their own fields after it and never reorder it. The byte layout is asserted by unit tests in `programs/cendra/src/state/`.
 
-One implementation of the transition rules lives in `programs/walnut/src/state/coordination.rs`. The Operation Intent lifecycle handlers and the Anchor instructions both call it.
+One implementation of the transition rules lives in `programs/cendra/src/state/coordination.rs`. The Operation Intent lifecycle handlers and the Anchor instructions both call it.
 
 - **Acquire** is atomic across every affected account. If any account is already locked, or the same account is passed twice, no Lock is taken and the instruction fails.
 - **Release** clears only the Locks whose Operation Intent and computation offset both match the caller. A non-matching release changes nothing and returns zero. A callback that applies state bumps each matching generation by one and then releases. Callbacks that apply nothing (`Zero`, `Stale`, `Expired`, `Failed`) release without bumping.
 - **Abandon** requires every matching Lock to be past `expiry_slot`. It bumps every still-matching generation before it clears the Locks, and it changes nothing if any bump would overflow.
 - **Late callbacks.** After abandonment the Locks are cleared and the generations have moved on, so a callback that captured the old generation fails the writer check. The Intent is also terminal, so the callback is a no-op.
 
-The adapter copies the `Coordination` fields out, runs the shared rules, and writes them back only on success, so a failed operation leaves every account unchanged. Property tests in `programs/walnut/src/operation/ordering.rs` run every ordering of queue, callback, failure, abandonment, duplicate, late, and wrong-owner events through both paths.
+The adapter copies the `Coordination` fields out, runs the shared rules, and writes them back only on success, so a failed operation leaves every account unchanged. Property tests in `programs/cendra/src/operation/ordering.rs` run every ordering of queue, callback, failure, abandonment, duplicate, late, and wrong-owner events through both paths.
 
 ### Operation Intent PDA
 
-Each queued computation owns one Operation Intent account (418 bytes: 8 discriminator, 410 data). The pure-Rust status machine from Task 2.1 is the same struct, so one implementation serves tests and the program. Field offsets are documented and asserted in `programs/walnut/src/operation/intent.rs`.
+Each queued computation owns one Operation Intent account (418 bytes: 8 discriminator, 410 data). The pure-Rust status machine from Task 2.1 is the same struct, so one implementation serves tests and the program. Field offsets are documented and asserted in `programs/cendra/src/operation/intent.rs`.
 
 - **Address.** `PDA["operation_intent", owner, sequence u64 LE]`. The sequence comes from the owner's `OperationCounter` PDA (`["operation_counter", owner]`, 49 bytes). The queue instruction must pass exactly `next_sequence`, and the counter advances by one with checked arithmetic. A replayed or skipped sequence is rejected, and the operation kind is not a seed, so one sequence can never serve two operations (`operation/seeds.rs`).
 - **Commitments.** `accounts_commitment` and `inputs_commitment` are SHA-256 over a length-prefixed, little-endian serialization that starts with a domain tag and version byte. Account order and role, owner, mint, authority, writability, and generation are all hashed. The byte format is in the module docs of `operation/commitment.rs` and pinned by golden vectors.
@@ -505,7 +505,7 @@ Each queued computation owns one Operation Intent account (418 bytes: 8 discrimi
 
 ### Callback verification and decisions
 
-`programs/walnut/src/operation/callback.rs` holds the pure-Rust helpers that production callbacks call. The instruction runs Arcium `verify_output` itself and passes the result in as `output_authenticated`. `classify_callback` reads the Intent and the callback context and returns one decision. It checks in this order:
+`programs/cendra/src/operation/callback.rs` holds the pure-Rust helpers that production callbacks call. The instruction runs Arcium `verify_output` itself and passes the result in as `output_authenticated`. `classify_callback` reads the Intent and the callback context and returns one decision. It checks in this order:
 
 1. Output authenticated, else `LeaveQueued`.
 2. Intent key and operation kind match the callback, else error.
@@ -529,7 +529,7 @@ Errors (steps 2, 4, 5) revert the callback transaction and leave the Intent `Que
 
 ### Framework checkpoint: invariants and how they are tested
 
-`programs/walnut/src/operation/checkpoint.rs` (Task 3.5, test-only) drives the real queue, callback, failure, expiry, abandonment and retry code over a small model world, next to an independent reference state machine. The framework holds no financial state, so the model adds a plain-integer ledger (one balance per protected account plus a vault). The ledger changes only in `commit_value_effect`, which the driver calls exactly when the framework returns `Applied`. After every action the harness checks that the real system and the reference model agree on the outcome, every Intent status, every generation and Lock owner, the sequence counter, the clock and the whole ledger, then checks these invariants:
+`programs/cendra/src/operation/checkpoint.rs` (Task 3.5, test-only) drives the real queue, callback, failure, expiry, abandonment and retry code over a small model world, next to an independent reference state machine. The framework holds no financial state, so the model adds a plain-integer ledger (one balance per protected account plus a vault). The ledger changes only in `commit_value_effect`, which the driver calls exactly when the framework returns `Applied`. After every action the harness checks that the real system and the reference model agree on the outcome, every Intent status, every generation and Lock owner, the sequence counter, the clock and the whole ledger, then checks these invariants:
 
 - **Financial neutrality.** The ledger changes only on a transition to `Applied`, by exactly the modelled amount. `Zero`, `Stale`, `Expired`, `Failed`, `Abandoned`, `LeaveQueued`, ignored, rejected and failed-queue steps leave it identical. Total value is conserved. `Applied` happens at most once per Intent.
 - **Lock safety.** Every active Lock belongs to one `Queued` Intent whose footprint contains the account. A `Queued` Intent holds its whole footprint. No terminal Intent holds a Lock.
@@ -553,7 +553,7 @@ The tests are:
 
 ### Fixed-point math, rate model, utilization band, Pool checkpoint (Tasks 7.1 to 7.3)
 
-**Fixed point (7.1).** `programs/walnut/src/math/fixed.rs` is the single definition: `mul_div_floor/ceil`, `mul_wad_*`, `div_wad_*` (checked `u128`, `MathError` on overflow, division by zero, or a range violation; nothing saturates), the exact `mul_wad_*_wide` variants for public index accrual, `debt_from_shares` (ceil), `shares_from_amount_ceil/floor`, and `to_u64`/`to_i64`. The range table (`MAX_SHARES × MAX_BORROW_INDEX = 10^37`) keeps every share-versus-index product inside `u128`. Rounding: debt up, shares issued for a borrow up, reserve allocation down, per-second rate up. The Arcis helpers in `encrypted-ixs/src/lib.rs` (`circuits::mul_wad_ceil`, `debt_from_shares_checked`, ...) and the bigint mirror `packages/reference-model/src/fixed.ts` replay the same golden vectors (`packages/reference-model/vectors/{fixed,rate,checkpoint}.vectors`). Arcis has no 256-bit type and no `Result`, so circuit helpers range-check first and return an `ok` flag; on `!ok` they compute with clamped inputs and the caller refuses the operation.
+**Fixed point (7.1).** `programs/cendra/src/math/fixed.rs` is the single definition: `mul_div_floor/ceil`, `mul_wad_*`, `div_wad_*` (checked `u128`, `MathError` on overflow, division by zero, or a range violation; nothing saturates), the exact `mul_wad_*_wide` variants for public index accrual, `debt_from_shares` (ceil), `shares_from_amount_ceil/floor`, and `to_u64`/`to_i64`. The range table (`MAX_SHARES × MAX_BORROW_INDEX = 10^37`) keeps every share-versus-index product inside `u128`. Rounding: debt up, shares issued for a borrow up, reserve allocation down, per-second rate up. The Arcis helpers in `encrypted-ixs/src/lib.rs` (`circuits::mul_wad_ceil`, `debt_from_shares_checked`, ...) and the bigint mirror `packages/reference-model/src/fixed.ts` replay the same golden vectors (`packages/reference-model/vectors/{fixed,rate,checkpoint}.vectors`). Arcis has no 256-bit type and no `Result`, so circuit helpers range-check first and return an `ok` flag; on `!ok` they compute with clamped inputs and the caller refuses the operation.
 
 **Rate model and index (7.2).** `math/rate.rs`: annualized-bps kinked rate (`borrow_rate_bps`, capped at 100,000 bps), `rate_per_second_wad` (ceil), 20 utilization bands of 5% (`utilization_band`, cross-multiplied, zero total is band 0), accrual at the **upper edge** of the stored band (`band_rate_per_second_wad`), `project_index(index, ts0, ts1, rate)` = `index + ceil(index × rate × dt / WAD)` (identity at `dt = 0`, never decreases, `TimeRegression`/`ElapsedTooLong`/`OutOfRange` errors), `project_risk_index` (accounting index through Decision Expiry at 1 s per slot), `accrue_asset_index`, `ensure_band_fresh` (never observed, future, and older than `band_max_age_slots` all block new risk), and `apply_band_observation`. Executing a `Rates` configuration change now accrues the index at the old rate and increments `rate_epoch_generation` first (`market::config::execute`). AssetState layout is unchanged (no `reserved` bytes used).
 
@@ -563,7 +563,7 @@ The tests are:
 
 ### Pool and Borrow Index serialization (Task 7.4)
 
-Code: `programs/walnut/src/state/pool_mutation.rs`. Every Pool-financial-state mutation (reserve withdrawal now; supply, withdrawal, borrow, repay, partial liquidation, and Absorb in Tasks 8 to 12) uses the same three functions, so the rule exists once.
+Code: `programs/cendra/src/state/pool_mutation.rs`. Every Pool-financial-state mutation (reserve withdrawal now; supply, withdrawal, borrow, repay, partial liquidation, and Absorb in Tasks 8 to 12) uses the same three functions, so the rule exists once.
 
 | Function                                                                                                           | Called                     | Effect                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -582,7 +582,7 @@ The read-only band update stays lock-free. It captures the Pool generation, the 
 
 ### Reserve withdrawal (Task 7.5)
 
-Code: `programs/walnut/src/state/reserve_withdrawal.rs` (rules, tests in `reserve_withdrawal/tests.rs`), `reserve_withdrawal` and its callback in `lib.rs`, `abandon_reserve_withdrawal` and `set_treasury_usdc_account` in `instructions/reserve_withdrawal.rs`, and the `reserve_withdrawal` circuit in `encrypted-ixs/src/lib.rs`.
+Code: `programs/cendra/src/state/reserve_withdrawal.rs` (rules, tests in `reserve_withdrawal/tests.rs`), `reserve_withdrawal` and its callback in `lib.rs`, `abandon_reserve_withdrawal` and `set_treasury_usdc_account` in `instructions/reserve_withdrawal.rs`, and the `reserve_withdrawal` circuit in `encrypted-ixs/src/lib.rs`.
 
 | Instruction                                                | Signer                                | Pausable          | Effect                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------- | ------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -599,11 +599,11 @@ Commitments: `accounts_commitment` covers the signer, Market, Asset State, Pool 
 
 ### Pool property tests (Task 7.6)
 
-`programs/walnut/src/math/properties.rs` (test-only) drives the real `rate`, `checkpoint`, and `fixed` functions with a deterministic sampler: `prop_rate_curve_is_monotone_and_continuous_at_the_kink` (monotone in utilization, each step bounded by the steeper slope's per-bp increment, exact kink and endpoints), `prop_band_rate_never_undercharges_the_true_utilization`, `prop_interest_split_is_exact_and_rounds_toward_suppliers` (reserve plus supplier interest equals interest, `reserve_add = floor`, interest within one unit of the exact product), `prop_nav_identity_and_nav_grows_by_the_supplier_interest`, `prop_reserve_withdrawal_is_all_or_zero_and_equity_neutral` (cash, reserves, and the transfer move together; refusals commit nothing), `prop_zero_supply_shares_are_safe_and_irrelevant_to_pool_math`, `prop_long_elapsed_time_errors_instead_of_wrapping` (`ElapsedTooLong` or `OutOfRange`, never a wrap), `prop_accrual_is_monotone_and_step_splitting_never_lowers_it`, and `prop_debt_and_borrow_rounding_never_favor_the_borrower` (booked debt is at least the amount delivered and exceeds it by at most `ceil(index / WAD)`). `packages/reference-model/test/pool-properties.test.ts` checks the same properties on the TypeScript mirror (`reserveWithdrawal` in `checkpoint.ts`).
+`programs/cendra/src/math/properties.rs` (test-only) drives the real `rate`, `checkpoint`, and `fixed` functions with a deterministic sampler: `prop_rate_curve_is_monotone_and_continuous_at_the_kink` (monotone in utilization, each step bounded by the steeper slope's per-bp increment, exact kink and endpoints), `prop_band_rate_never_undercharges_the_true_utilization`, `prop_interest_split_is_exact_and_rounds_toward_suppliers` (reserve plus supplier interest equals interest, `reserve_add = floor`, interest within one unit of the exact product), `prop_nav_identity_and_nav_grows_by_the_supplier_interest`, `prop_reserve_withdrawal_is_all_or_zero_and_equity_neutral` (cash, reserves, and the transfer move together; refusals commit nothing), `prop_zero_supply_shares_are_safe_and_irrelevant_to_pool_math`, `prop_long_elapsed_time_errors_instead_of_wrapping` (`ElapsedTooLong` or `OutOfRange`, never a wrap), `prop_accrual_is_monotone_and_step_splitting_never_lowers_it`, and `prop_debt_and_borrow_rounding_never_favor_the_borrower` (booked debt is at least the amount delivered and exceeds it by at most `ceil(index / WAD)`). `packages/reference-model/test/pool-properties.test.ts` checks the same properties on the TypeScript mirror (`reserveWithdrawal` in `checkpoint.ts`).
 
 ### Pool accounting checkpoint (Task 7.7)
 
-`programs/walnut/src/state/pool_checkpoint.rs` (test-only) follows the Task 3.5 pattern. The real side drives `queue_reserve_withdrawal`, `settle_reserve_withdrawal`, `abandon_reserve_withdrawal`, `queue_band_update`, `settle_band_update`, `accrue_independently`, `math::checkpoint::reserve_withdrawal` (the circuit's plaintext twin, behind a reversible test cipher), and `rate::ensure_band_fresh`, and performs the vault transfer where the handler does. An independent model (`M`) re-derives the rate curve, accrual, projection, checkpoint, band, approval, Lock, generation, and staleness rules without calling production code. After every action the harness checks the named invariants on the real side, then requires the real side and the model to agree on the outcome and a full view.
+`programs/cendra/src/state/pool_checkpoint.rs` (test-only) follows the Task 3.5 pattern. The real side drives `queue_reserve_withdrawal`, `settle_reserve_withdrawal`, `abandon_reserve_withdrawal`, `queue_band_update`, `settle_band_update`, `accrue_independently`, `math::checkpoint::reserve_withdrawal` (the circuit's plaintext twin, behind a reversible test cipher), and `rate::ensure_band_fresh`, and performs the vault transfer where the handler does. An independent model (`M`) re-derives the rate curve, accrual, projection, checkpoint, band, approval, Lock, generation, and staleness rules without calling production code. After every action the harness checks the named invariants on the real side, then requires the real side and the model to agree on the outcome and a full view.
 
 Action alphabet: queue a reserve withdrawal (zero, one, current reserves, the exact post-checkpoint boundary, boundary plus one), honest, unauthenticated, and wrong-binding callbacks aimed at the last, first, or previous Intent, abandon, band queue and band callback, clock advances (10, 301, 451, and 9,100 slots, each with one day of time), independent accrual, `Rates` execution, an external Pool generation bump, an Asset State generation bump, treasury account set and unset, treasury authority rotation, the `WITHDRAW_SUPPLY` pause, and a band freshness check.
 
@@ -625,7 +625,7 @@ Tests, all in that module: `prop_pool_exhaustive_lifecycle_sequences_up_to_lengt
 
 ### USDC supply and withdrawal (Task 8)
 
-Code: `programs/walnut/src/math/supply.rs` (plaintext rules, tests in `math/supply/tests.rs`), `state/supply.rs` (queue, callback, abandonment; tests in `state/supply/tests.rs`), `state/first_supplier.rs` (claim-count hooks), `state/recovery.rs` (recovery operation), `supply_flow`, `recover_empty_pool`, their callbacks and abandon instructions in `lib.rs` and `instructions/{supply,recovery}.rs`, and the `supply_flow` and `recover_empty_pool` circuits in `encrypted-ixs/src/lib.rs`. TypeScript mirrors: `packages/reference-model/src/supply.ts` and `packages/sdk/src/supply.ts` (`claimForShares`, `sharesForSupply`). Shared vectors: `packages/reference-model/vectors/supply.vectors`, replayed by the Rust math, the circuit helpers, the reference model, and the SDK.
+Code: `programs/cendra/src/math/supply.rs` (plaintext rules, tests in `math/supply/tests.rs`), `state/supply.rs` (queue, callback, abandonment; tests in `state/supply/tests.rs`), `state/first_supplier.rs` (claim-count hooks), `state/recovery.rs` (recovery operation), `supply_flow`, `recover_empty_pool`, their callbacks and abandon instructions in `lib.rs` and `instructions/{supply,recovery}.rs`, and the `supply_flow` and `recover_empty_pool` circuits in `encrypted-ixs/src/lib.rs`. TypeScript mirrors: `packages/reference-model/src/supply.ts` and `packages/sdk/src/supply.ts` (`claimForShares`, `sharesForSupply`). Shared vectors: `packages/reference-model/vectors/supply.vectors`, replayed by the Rust math, the circuit helpers, the reference model, and the SDK.
 
 One circuit, two Intent kinds (`Supply`, `WithdrawSupply`). No SPL token moves: the vault already holds the USDC from `shield`, and `unshield` moves it out later.
 

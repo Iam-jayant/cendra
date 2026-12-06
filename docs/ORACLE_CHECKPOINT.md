@@ -4,13 +4,13 @@ Status of the Pyth oracle core after Tasks 6.1 to 6.5: what is tested, how each
 requirement maps to a test, what the localnet fixture does, the real devnet
 read, and what remains for Task 9.
 
-Authority: `programs/walnut/src/oracle/mod.rs` (`validate_price`). The TypeScript
+Authority: `programs/cendra/src/oracle/mod.rs` (`validate_price`). The TypeScript
 mirror in `packages/sdk/src/oracle.ts` ports the same rules with `bigint` for
 the SDK, the demo, and the fixture; golden vectors appear in both test suites.
 
 ## Requirement to test map
 
-Rust tests live in `programs/walnut/src/oracle/mod.rs` (`oracle::tests::`).
+Rust tests live in `programs/cendra/src/oracle/mod.rs` (`oracle::tests::`).
 TypeScript tests are in `packages/sdk/test/oracle.test.ts` (SDK) and
 `tests/oracle-fixture.ts` (localnet fixture, mocha).
 
@@ -81,7 +81,7 @@ a stable publish time (the age bound is at most 300 s).
 
 ## Real devnet update
 
-Script: `pnpm --filter @walnut/sdk demo:oracle` (`packages/sdk/demo/oracle-devnet.ts`).
+Script: `pnpm --filter @cendra/sdk demo:oracle` (`packages/sdk/demo/oracle-devnet.ts`).
 
 Finding: Hermes (`hermes.pyth.network`, including `hermes-beta`) now answers
 HTTP 401 without a Pyth API key, so a keyless signed-update fetch is not

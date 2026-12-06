@@ -4,7 +4,7 @@ Status: accepted (feasibility passed). Supersedes the public-amount arguments of
 
 ## Context
 
-`supply_flow` (encrypted NAV, secret divisions) measured 20,736,187,008 CU and Arcium rejected it. The walnut-diffn and walnut-lend work then shipped working flows with public amounts and public pool totals (`lend_op`, `LendingPool`). Public totals leak every amount, because one operation moves the total by exactly its amount.
+`supply_flow` (encrypted NAV, secret divisions) measured 20,736,187,008 CU and Arcium rejected it. The cendra-diffn and cendra-lend work then shipped working flows with public amounts and public pool totals (`lend_op`, `LendingPool`). Public totals leak every amount, because one operation moves the total by exactly its amount.
 
 ## Decision
 
@@ -31,7 +31,7 @@ All three are about 20 times below the rejected `supply_flow` and in the range o
 
 ## Program (tasks P.3 and P.4)
 
-Instructions: `pool_op(op, accrue_to_ts, input_pubkey, input_nonce, input_ciphertexts[2])`, `position_private(op, accrue_to_ts, input_*[2])`, `liquidate_pool(accrue_to_ts, input_*[3])`, their callbacks, `init_*_comp_def`, and `abandon_private_op`. Rules: `programs/walnut/src/state/private_op.rs`.
+Instructions: `pool_op(op, accrue_to_ts, input_pubkey, input_nonce, input_ciphertexts[2])`, `position_private(op, accrue_to_ts, input_*[2])`, `liquidate_pool(accrue_to_ts, input_*[3])`, their callbacks, `init_*_comp_def`, and `abandon_private_op`. Rules: `programs/cendra/src/state/private_op.rs`.
 
 - **Index agreement.** The client picks `accrue_to_ts` (not in the future, at most 120 s old, not before the last accrual) and projects the LendingPool indexes to it. The queue accrues to exactly that time, so both sides use the same indexes. A mismatch only makes the circuit refuse.
 - **Locks.** `pool_op` locks the Pool and the Position, `position_private` the Position, `liquidate_pool` the Pool, the target and the liquidator's Position, all or none. `Applied` stores every payload and bumps every generation.
@@ -41,7 +41,7 @@ Instructions: `pool_op(op, accrue_to_ts, input_pubkey, input_nonce, input_cipher
 
 ## Interest from the band (task P.5)
 
-- `LendingPool.rate_source` (byte 189, formerly reserved and zero, so existing accounts read as `0`): `0` accrues from the public totals (walnut-lend path), `1` from the revealed utilization band. The admin switches it with `set_lending_rate_source`, which first accrues to now with the old source.
+- `LendingPool.rate_source` (byte 189, formerly reserved and zero, so existing accounts read as `0`): `0` accrues from the public totals (cendra-lend path), `1` from the revealed utilization band. The admin switches it with `set_lending_rate_source`, which first accrues to now with the old source.
 - Band mode (`LendingPool::accrue_banded`): borrow index at the kinked rate of the band's upper edge, rounded up; supply index at `rate(lower edge) * lower edge * (1 - reserve factor)`, rounded down. A property test checks that suppliers are never credited more than borrowers pay for any utilization inside the band. Reserves are the implicit surplus inside the encrypted Pool.
 - The existing `update_utilization_band` circuit is reused unchanged. When an optional `lending_pool` account in band mode is passed, the band is measured at `borrow_index_1e9 * 1e9` (WAD), which is exact for debt shares booked at the 1e9 index. The circuit index is bound through `risk_borrow_index_at_expiry`.
 - A band-mode borrow requires a fresh band (`band_max_age_slots`), so borrowers never accrue at a stale band. Repay, withdrawals and collateral never wait on the band.
@@ -51,7 +51,7 @@ Instructions: `pool_op(op, accrue_to_ts, input_pubkey, input_nonce, input_cipher
 
 - **Circuit rules on the host.** Each private circuit's body lives in a plain helper (`pool_op_values`, `liquidate_pool_values`, `position_private_values`) that the `#[instruction]` calls; the measured weights are unchanged. Host tests drive these helpers: value conservation or no change for 20,000 random `pool_op` cases, refusal of any other share count, LTV, debt-cap, cash and supply-cap bounds, liquidation health, close factor, liquidator balance and seize checks, and collateral conservation with the LTV.
 - **Program lifecycle.** `state::private_op` tests cover all three kinds: queue Locks every protected account, rejections change nothing, `Applied` stores every payload and bumps every generation, refusals and expired callbacks store nothing, every binding mismatch reverts with the Intent still queued, abandonment waits for Lock expiry, late callbacks are ignored, the accrual window and band freshness.
-- **Devnet end to end.** `pnpm --filter @walnut/sdk demo:private` (`packages/sdk/demo/private-e2e.ts`): private supply, collateral, borrow, accrual, full repay, collateral withdrawal, supply withdrawal and a refused liquidation, with exact decrypted balance checks, plus a privacy check that no private transaction's instruction data or logs contain a plaintext amount.
+- **Devnet end to end.** `pnpm --filter @cendra/sdk demo:private` (`packages/sdk/demo/private-e2e.ts`): private supply, collateral, borrow, accrual, full repay, collateral withdrawal, supply withdrawal and a refused liquidation, with exact decrypted balance checks, plus a privacy check that no private transaction's instruction data or logs contain a plaintext amount.
 
 ## SDK (task P.6)
 

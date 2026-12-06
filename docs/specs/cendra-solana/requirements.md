@@ -4,7 +4,7 @@
 
 ### Purpose and launch scope
 
-Walnut-Solana is a confidential, over-collateralized lending market on Solana. It uses Arcium MPC for encrypted state transitions. It does not use FHE and SHALL NOT be marketed as an FHE protocol.
+Cendra-Solana is a confidential, over-collateralized lending market on Solana. It uses Arcium MPC for encrypted state transitions. It does not use FHE and SHALL NOT be marketed as an FHE protocol.
 
 The production v1 market is deliberately narrow:
 
@@ -42,7 +42,7 @@ This reduced scope is a safety decision. It removes cross-asset debt, externally
 
 ### Cost and infrastructure policy
 
-Walnut SHALL use open-source or freely usable software wherever possible and SHALL have no mandatory paid SaaS dependency.
+Cendra SHALL use open-source or freely usable software wherever possible and SHALL have no mandatory paid SaaS dependency.
 
 The repository SHALL support:
 
@@ -82,7 +82,7 @@ Mainnet is not zero-cost. The documentation SHALL state that Solana fees, accoun
 
 #### Acceptance Criteria
 
-1. THE Repository SHALL contain `programs/walnut`, `encrypted-ixs`, `packages/sdk`, `packages/reference-model`, `keeper`, `web`, `tests`, `config/networks`, `scripts`, and `docs`.
+1. THE Repository SHALL contain `programs/cendra`, `encrypted-ixs`, `packages/sdk`, `packages/reference-model`, `keeper`, `web`, `tests`, `config/networks`, `scripts`, and `docs`.
 2. THE Repository SHALL pin exact compatible Rust, Solana CLI, Anchor, Arcium CLI/crates/TypeScript packages, Node, and pnpm versions.
 3. All Arcium components SHALL use one coordinated release. The setup task SHALL verify the current compatibility matrix rather than trusting a stale version comment.
 4. CI SHALL run build, clippy with warnings denied, rustfmt, TypeScript type-check, eslint, prettier, unit tests, property tests, Arcium integration tests, dependency audits, secret scanning, and fixture-import checks.
@@ -177,7 +177,7 @@ No financial instruction beyond a test counter may be implemented until this req
 6. A Pending Shield SHALL transition exactly once from `Deposited` to `Credited` or `Refunded`. A retry SHALL require `Deposited`, require the previous attempt to be terminal, increment the attempt sequence, and install a new active Intent and computation offset. Refund SHALL require no queued active attempt. A callback may credit only the matching active attempt.
 7. Unshield SHALL reveal the approved amount because the outgoing SPL transfer is public. Insufficient encrypted balance SHALL approve zero.
 8. SOL unshield SHALL first deliver wSOL. Native SOL unwrap SHALL be a separate owner-signed transaction unless the Requirement 2 spike proves a safe PDA-controlled alternative.
-9. Routine Position reads SHALL decrypt locally and SHALL not contact a Walnut server.
+9. Routine Position reads SHALL decrypt locally and SHALL not contact a Cendra server.
 10. A Position SHALL store `viewing_key_epoch`, starting at zero. Viewing Key derivation SHALL bind program ID, network, Position PDA, and epoch.
 11. Key rotation SHALL require the Position owner’s signature and SHALL bind the Position, old and new key epochs, old and new public keys, program ID, network, sequence, and expiry. Successful callback SHALL re-encrypt state and increment the epoch atomically.
 12. The wallet message signature and Viewing secret SHALL remain client-side and SHALL never be submitted on-chain.
@@ -381,13 +381,13 @@ No financial instruction beyond a test counter may be implemented until this req
 5. Scan rate SHALL be derived from the enforced debt-Position cap and the documented maximum detection-to-freeze time.
 6. JSON logs, `/healthz`, and Prometheus-compatible metrics SHALL report job freshness, RPC failures, computation latency, failure rate, and fee-payer balance without secrets.
 7. The Web App SHALL use Next.js App Router, TypeScript, Tailwind CSS v4, Solana wallet-adapter, and local Telegraf fonts.
-8. The project owner has confirmed permission to use the Telegraf files and to replicate Zama's visual styling. The Web App SHALL reproduce zama.org's visual system (the palette #FFD209, #000000, #2D2D2D, #F4F4F4, #FFFFFF; type scale; spacing; layout grid; component shapes; and motion), recorded as measured tokens in `docs/design-tokens.md`. All text SHALL be Walnut's own: no headline, sentence, tagline, product claim, logo, illustration, or image SHALL be copied from Zama.
+8. The project owner has confirmed permission to use the Telegraf files and to replicate Zama's visual styling. The Web App SHALL reproduce zama.org's visual system (the palette #FFD209, #000000, #2D2D2D, #F4F4F4, #FFFFFF; type scale; spacing; layout grid; component shapes; and motion), recorded as measured tokens in `docs/design-tokens.md`. All text SHALL be Cendra's own: no headline, sentence, tagline, product claim, logo, illustration, or image SHALL be copied from Zama.
 9. The Web App SHALL show each asynchronous state and every required recovery action.
 10. Before signing, each form SHALL show fees and an action-specific privacy label listing public fields, encrypted fields, and permanent metadata.
 11. The borrowing flow SHALL warn before signing that fallback recovery or future protocol versions may disclose additional data; v1 formulaic liquidation SHALL state exactly what it reveals.
 12. The app SHALL pass type-check, lint, component tests, Playwright critical-flow tests, accessibility tests, reduced-motion checks, and mobile Lighthouse targets.
 13. Hosting SHALL work on a free tier or static/self-hosted environment. Vercel is optional.
-14. THE Web App SHALL include a landing page that follows zama.org's section structure and visual style, with Walnut's own copy, in this order: hero; a positioning statement; a live protocol section; use-case cards; a four-step how-it-works (shield, supply or borrow, private liquidation, selective disclosure); an Arcis code snippet from the Walnut repository; a call to action; and a footer.
+14. THE Web App SHALL include a landing page that follows zama.org's section structure and visual style, with Cendra's own copy, in this order: hero; a positioning statement; a live protocol section; use-case cards; a four-step how-it-works (shield, supply or borrow, private liquidation, selective disclosure); an Arcis code snippet from the Cendra repository; a call to action; and a footer.
 15. THE landing page's live protocol section SHALL show only values that are public by protocol design and read from the chain: the current utilization band, the borrow rate, Position count, debt-Position count, and the configured caps. IF the RPC request fails or the market is not initialized, THEN it SHALL show an explicit unavailable state and never placeholder or invented numbers. It SHALL NOT display exact TVL, which v1 keeps encrypted.
 16. THE landing page and docs SHALL follow the public-copy rules in the launch policy (no unsupported "production-grade", "audited", "first", "fully private", "anonymous", "FHE", or "compliance-ready" claims), SHALL describe the protocol as using Arcium MPC (not FHE), SHALL lay out correctly from 360 to 1,920 pixels wide, and SHALL meet the mobile Lighthouse targets.
 17. THE Web App SHALL render docs pages from the Markdown files in the Repository's `docs` folder.

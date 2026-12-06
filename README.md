@@ -1,11 +1,11 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/walnut-lockup-bone.png">
-  <img src="brand/logo/walnut-lockup-ink.png" alt="Walnut" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/cendra-lockup-bone.png">
+  <img src="brand/logo/cendra-lockup-ink.png" alt="Cendra" width="360">
 </picture>
 
-# Walnut Protocol
+# Cendra Protocol
 
 **Native confidential lending and liquidity on Solana L1, powered by Arcium MPC**
 
@@ -14,10 +14,10 @@
 [![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet_·_Live-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea)
 [![Arcium MPC](https://img.shields.io/badge/Arcium_MPC-v0.16.0-FFD208?logoColor=black)](https://arcium.com)
 [![Anchor Framework](https://img.shields.io/badge/Anchor-v1.0.2-black)](https://anchor-lang.com)
-[![TypeScript SDK](https://img.shields.io/badge/%40walnut%2Fsdk-TypeScript-blue?logo=typescript)](packages/sdk)
+[![TypeScript SDK](https://img.shields.io/badge/%40cendra%2Fsdk-TypeScript-blue?logo=typescript)](packages/sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#21-license)
 
-[Website](https://walnut.so) · [App](#17-run-locally) · [X](https://x.com/walnut_solana) · [Telegram](https://t.me/walnutprotocol) · [GitHub](https://github.com/Iam-jayant/walnut-solana) · [Brand kit](brand)
+[Website](https://walnut.so) · [App](#17-run-locally) · [X](https://x.com/walnut_solana) · [Telegram](https://t.me/walnutprotocol) · [GitHub](https://github.com/Iam-jayant/cendra) · [Brand kit](brand)
 
 </div>
 
@@ -56,11 +56,11 @@
 
 ## 1. What this is and who it's for
 
-Walnut is a **confidential lending and liquidity protocol** on Solana L1. You can supply USDC to earn yield, deposit SOL as collateral, and borrow USDC, like on any money market. The difference is that **your balances, collateral and debt are stored encrypted on-chain**. Only you can read them, with a Viewing Key derived from your own wallet.
+Cendra is a **confidential lending and liquidity protocol** on Solana L1. You can supply USDC to earn yield, deposit SOL as collateral, and borrow USDC, like on any money market. The difference is that **your balances, collateral and debt are stored encrypted on-chain**. Only you can read them, with a Viewing Key derived from your own wallet.
 
 Risk checks (is this loan still safe? can this position be liquidated?) run inside **Arcium multi-party computation (MPC)**. The network learns a yes or no answer, never your numbers.
 
-Walnut is for:
+Cendra is for:
 
 - **Borrowers and lenders** who don't want their balance sheet public.
 - **DAOs, treasuries and trading desks** that can't lend on-chain without leaking their strategy.
@@ -77,7 +77,7 @@ Two things came together to make a better design possible:
 - **Confidential DeFi is becoming real.** FHE-based confidential finance on Ethereum (Zama, Fhenix) showed that encrypted balances and private liquidation checks are practical, and that there is demand for them.
 - **Solana now has a native private-compute layer.** Arcium brings MPC to Solana, so a Solana program can hand encrypted inputs to a compute network and get a verified result back, while keeping Solana's speed and cost.
 
-Walnut applies the first idea on the second foundation: private lending that feels like normal DeFi, on the chain where most on-chain lending already lives.
+Cendra applies the first idea on the second foundation: private lending that feels like normal DeFi, on the chain where most on-chain lending already lives.
 
 ---
 
@@ -93,14 +93,14 @@ In transparent DeFi lending:
 
 ## 4. Solution
 
-Walnut separates **pool-level health** from **user-level privacy**:
+Cendra separates **pool-level health** from **user-level privacy**:
 
-| Layer | What is visible | What is hidden |
-| :--- | :--- | :--- |
-| **Public (macro)** | Total liquidity, utilization in 5% bands, interest indexes, oracle price, risk parameters | Nothing here is sensitive |
-| **Private (micro)** | Nothing | Each user's free balances, collateral, debt shares and supply shares (encrypted ciphertexts) |
+| Layer               | What is visible                                                                           | What is hidden                                                                               |
+| :------------------ | :---------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
+| **Public (macro)**  | Total liquidity, utilization in 5% bands, interest indexes, oracle price, risk parameters | Nothing here is sensitive                                                                    |
+| **Private (micro)** | Nothing                                                                                   | Each user's free balances, collateral, debt shares and supply shares (encrypted ciphertexts) |
 
-Solvency is proven as a boolean predicate inside Arcium MPC circuits: *"is this position healthy?"* returns yes or no without revealing the balances behind it.
+Solvency is proven as a boolean predicate inside Arcium MPC circuits: _"is this position healthy?"_ returns yes or no without revealing the balances behind it.
 
 ---
 
@@ -109,7 +109,7 @@ Solvency is proven as a boolean predicate inside Arcium MPC circuits: *"is this 
 1. **Connect your wallet.** Sign a message once; your wallet signature derives a private Viewing Key that never leaves your browser.
 2. **Shield.** Wrap SOL or USDC into confidential balances. From this point, your balance is stored encrypted.
 3. **Use it.** Add collateral, borrow, repay, supply to earn, or withdraw. The app encrypts your amount and sends it to Solana.
-4. **MPC checks the rules.** The Walnut program queues a computation. Arcium nodes compute on the encrypted values (collateral limits, interest, share conversion) and return a signed result.
+4. **MPC checks the rules.** The Cendra program queues a computation. Arcium nodes compute on the encrypted values (collateral limits, interest, share conversion) and return a signed result.
 5. **State updates.** Solana commits the new encrypted position and releases the position lock. Public pool numbers (indexes, utilization band) update at the same time.
 6. **Liquidations stay confidential.** Anyone can ask "is this position unhealthy?". If yes, a partial liquidation settles in MPC with a 5% bonus to the liquidator; if no, it is refused and refunded.
 7. **Selective disclosure.** You can reveal chosen fields to an auditor's public key without making anything public.
@@ -121,7 +121,7 @@ sequenceDiagram
     autonumber
     actor User
     participant App as App and SDK
-    participant Solana as Solana L1 (Walnut program)
+    participant Solana as Solana L1 (Cendra program)
     participant Arcium as Arcium MPC cluster
 
     User->>App: Borrow request (amount stays on the device)
@@ -143,13 +143,13 @@ More diagrams (operation lifecycle, callback decisions, intent states, Viewing K
 
 ## 6. Target users
 
-| User | Why they use Walnut |
-| :--- | :--- |
-| **Retail lenders and borrowers** | Earn and borrow without a public balance sheet or liquidation target |
-| **DAO and project treasuries** | Raise liquidity without signalling treasury moves to the market |
-| **Market makers and trading desks** | Leverage without revealing positions to competitors |
-| **Institutions and funds** | Private by default, with selective disclosure for auditors and compliance |
-| **Developers and wallets** | Integrate confidential lending using the TypeScript SDK |
+| User                                | Why they use Cendra                                                       |
+| :---------------------------------- | :------------------------------------------------------------------------ |
+| **Retail lenders and borrowers**    | Earn and borrow without a public balance sheet or liquidation target      |
+| **DAO and project treasuries**      | Raise liquidity without signalling treasury moves to the market           |
+| **Market makers and trading desks** | Leverage without revealing positions to competitors                       |
+| **Institutions and funds**          | Private by default, with selective disclosure for auditors and compliance |
+| **Developers and wallets**          | Integrate confidential lending using the TypeScript SDK                   |
 
 ---
 
@@ -176,19 +176,19 @@ Status on Solana Mainnet:
 
 ### Deployed addresses
 
-| Entity | Solana Mainnet |
-| :--- | :--- |
-| **Walnut program** | [`5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea) |
-| **Lending market** | [`Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr`](https://explorer.solana.com/address/Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr) |
-| **USDC mint** | [`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`](https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) (native USDC) |
-| **Wrapped SOL mint** | `So11111111111111111111111111111111111111112` |
-| **wSOL vault** | [`8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP`](https://explorer.solana.com/address/8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP) |
-| **USDC vault** | [`4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ`](https://explorer.solana.com/address/4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ) |
-| **Arcium cluster offset** | `2026` |
+| Entity                    | Solana Mainnet                                                                                                                                   |
+| :------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cendra program**        | [`5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea)                 |
+| **Lending market**        | [`Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr`](https://explorer.solana.com/address/Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr)               |
+| **USDC mint**             | [`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`](https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) (native USDC) |
+| **Wrapped SOL mint**      | `So11111111111111111111111111111111111111112`                                                                                                    |
+| **wSOL vault**            | [`8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP`](https://explorer.solana.com/address/8wLfwZZbLUqkqpJ4gu2jdEqKtrqT9D17d1LwPX7EyBvP)               |
+| **USDC vault**            | [`4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ`](https://explorer.solana.com/address/4Nk1Lvbs5cHZ4V1oVBtG5JRbimEKrPVMxg6M1fL6h9JZ)               |
+| **Arcium cluster offset** | `2026`                                                                                                                                           |
 
-### How Walnut earns revenue
+### How Cendra earns revenue
 
-Walnut earns through a **reserve factor** on borrower interest. It is built into the program today:
+Cendra earns through a **reserve factor** on borrower interest. It is built into the program today:
 
 - Borrowers pay interest, which accrues continuously through the borrow index.
 - On every accrual, a share of that interest (**10% at launch**, `reserve_factor_bps = 1000`) is credited to protocol **reserves**.
@@ -202,36 +202,36 @@ Illustrative example at the 80% utilization kink with the launch rate curve (bor
 
 ## 9. Sponsor & partner integrations
 
-| Partner | How Walnut uses it |
-| :--- | :--- |
-| **[Arcium](https://arcium.com)** | MPC network. All private logic is written as Arcis circuits and executed by an Arcium MXE cluster (offset `2026` on Solana Mainnet). Arcium client `v0.16.0`. |
-| **[Pyth Network](https://pyth.network)** | SOL/USD price oracle for LTV, health checks and liquidations, with maximum age (60 s), confidence (2%) and sanity-clamp checks. |
-| **[Solana](https://solana.com) & [Anchor](https://anchor-lang.com)** | L1 settlement and the program framework (Anchor `1.0.2`). |
-| **Phantom, Solflare and other wallets** | Detected automatically through the Wallet Standard; no wallet-specific code needed. |
-| **[Vercel](https://vercel.com)** | Hosts the web app and runs the scheduled utilization-band refresh. |
-| **[Fhenix](https://www.fhenix.io)** | Ecosystem support for the team: buildathon win and grant (see [22](#22-previous-hackathon-wins) and [23](#23-previous-grants-taken)). |
+| Partner                                                              | How Cendra uses it                                                                                                                                            |
+| :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **[Arcium](https://arcium.com)**                                     | MPC network. All private logic is written as Arcis circuits and executed by an Arcium MXE cluster (offset `2026` on Solana Mainnet). Arcium client `v0.16.0`. |
+| **[Pyth Network](https://pyth.network)**                             | SOL/USD price oracle for LTV, health checks and liquidations, with maximum age (60 s), confidence (2%) and sanity-clamp checks.                               |
+| **[Solana](https://solana.com) & [Anchor](https://anchor-lang.com)** | L1 settlement and the program framework (Anchor `1.0.2`).                                                                                                     |
+| **Phantom, Solflare and other wallets**                              | Detected automatically through the Wallet Standard; no wallet-specific code needed.                                                                           |
+| **[Vercel](https://vercel.com)**                                     | Hosts the web app and runs the scheduled utilization-band refresh.                                                                                            |
+| **[Fhenix](https://www.fhenix.io)**                                  | Ecosystem support for the team: buildathon win and grant (see [22](#22-previous-hackathon-wins) and [23](#23-previous-grants-taken)).                         |
 
 ---
 
 ## 10. Tech stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Smart contract** | Rust, Anchor `1.0.2`, Arcium program integration |
-| **Confidential compute** | Arcis circuits (Rust) in `encrypted-ixs/`, Arcium MPC `0.16.0` |
-| **Cryptography** | Rescue ciphertexts, x25519 key exchange, HKDF-derived Viewing Keys from Ed25519 wallet signatures |
-| **Oracle** | Pyth |
-| **Client SDK** | TypeScript, `@solana/web3.js`, `@arcium-hq/client` |
-| **Web app** | Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Solana Wallet Adapter |
-| **Tooling** | pnpm workspaces, ESLint, Prettier, rustfmt, clippy, mocha and Node test runner |
-| **CI / security** | GitHub Actions, cargo-audit, pnpm audit, gitleaks |
-| **Hosting** | Vercel |
+| Layer                    | Technology                                                                                        |
+| :----------------------- | :------------------------------------------------------------------------------------------------ |
+| **Smart contract**       | Rust, Anchor `1.0.2`, Arcium program integration                                                  |
+| **Confidential compute** | Arcis circuits (Rust) in `encrypted-ixs/`, Arcium MPC `0.16.0`                                    |
+| **Cryptography**         | Rescue ciphertexts, x25519 key exchange, HKDF-derived Viewing Keys from Ed25519 wallet signatures |
+| **Oracle**               | Pyth                                                                                              |
+| **Client SDK**           | TypeScript, `@solana/web3.js`, `@arcium-hq/client`                                                |
+| **Web app**              | Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Solana Wallet Adapter               |
+| **Tooling**              | pnpm workspaces, ESLint, Prettier, rustfmt, clippy, mocha and Node test runner                    |
+| **CI / security**        | GitHub Actions, cargo-audit, pnpm audit, gitleaks                                                 |
+| **Hosting**              | Vercel                                                                                            |
 
 ---
 
 ## 11. Architecture
 
-Walnut pairs Solana's L1 execution with Arcium's multi-party execution environment (MXE).
+Cendra pairs Solana's L1 execution with Arcium's multi-party execution environment (MXE).
 
 ```mermaid
 graph TD
@@ -242,7 +242,7 @@ graph TD
     end
 
     subgraph Solana [Solana L1 Ledger]
-        PROG[Walnut Core Program]
+        PROG[Cendra Core Program]
         MARKET[Market State and Indexes]
         POS[Encrypted Position Accounts]
         LOCK[Position Optimistic Locks]
@@ -287,30 +287,30 @@ It holds five encrypted values: `free_sol`, `collateral_sol`, `free_usdc`, `debt
 
 ### Active MPC circuits
 
-| Circuit | Purpose |
-| :--- | :--- |
-| `lend_op` | Core lending operations: add and withdraw collateral, borrow, repay, supply, withdraw supply, health check, liquidate |
-| `pool_op` | Encrypted-amount supply, withdraw, borrow and repay against the pool (ADR-0004) |
-| `position_private` | Private position updates (ADR-0004) |
-| `liquidate_pool` | Pool-level confidential liquidation |
-| `pool_band` | Utilization band computation for the public pool state |
-| `disclose_position` | Field-masked disclosure sealed to an auditor's key |
-| `rotate_position_key` | Re-encrypts a position to a new Viewing Key |
+| Circuit               | Purpose                                                                                                               |
+| :-------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `lend_op`             | Core lending operations: add and withdraw collateral, borrow, repay, supply, withdraw supply, health check, liquidate |
+| `pool_op`             | Encrypted-amount supply, withdraw, borrow and repay against the pool (ADR-0004)                                       |
+| `position_private`    | Private position updates (ADR-0004)                                                                                   |
+| `liquidate_pool`      | Pool-level confidential liquidation                                                                                   |
+| `pool_band`           | Utilization band computation for the public pool state                                                                |
+| `disclose_position`   | Field-masked disclosure sealed to an auditor's key                                                                    |
+| `rotate_position_key` | Re-encrypts a position to a new Viewing Key                                                                           |
 
 ### Risk model
 
 Launch defaults (basis points, 10,000 = 100%):
 
-| Parameter | Value |
-| :--- | :--- |
-| Max loan-to-value | 5,000 (50%) |
-| Liquidation threshold | 6,500 (65%) |
-| Liquidation bonus | 500 (5%) |
-| Close factor | 5,000 (50%) |
-| Target health factor after liquidation | 11,000 (1.10) |
-| Reserve factor | 1,000 (10%) |
-| Oracle max age / max confidence | 60 s / 2% |
-| Rate curve | base 0%, slope 4% up to 80% utilization, then 75% |
+| Parameter                              | Value                                             |
+| :------------------------------------- | :------------------------------------------------ |
+| Max loan-to-value                      | 5,000 (50%)                                       |
+| Liquidation threshold                  | 6,500 (65%)                                       |
+| Liquidation bonus                      | 500 (5%)                                          |
+| Close factor                           | 5,000 (50%)                                       |
+| Target health factor after liquidation | 11,000 (1.10)                                     |
+| Reserve factor                         | 1,000 (10%)                                       |
+| Oracle max age / max confidence        | 60 s / 2%                                         |
+| Rate curve                             | base 0%, slope 4% up to 80% utilization, then 75% |
 
 Borrowing power:
 
@@ -358,14 +358,14 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 ## 12. Competitors
 
-| Category | Examples | Balances and debt private? | Solana-native? | Notes |
-| :--- | :--- | :---: | :---: | :--- |
-| **Transparent Solana lenders** | Kamino, Jupiter Lend, Save, marginfi | No | Yes | Deep liquidity and strong integrations, but every position is public |
-| **Transparent EVM lenders** | Aave, Compound | No | No | Established, but public and on other chains |
-| **FHE-based confidential DeFi** | Zama, Fhenix | Yes | No (EVM) | Confidential lending and vaults on Ethereum using FHE; different chain and different cryptography |
-| **Early MPC / Arcium experiments** | Hackathon-stage private lending projects on Solana | Yes | Yes | Mostly prototypes; Walnut is live on Solana Mainnet with a full app, SDK and CI |
+| Category                           | Examples                                           | Balances and debt private? | Solana-native? | Notes                                                                                             |
+| :--------------------------------- | :------------------------------------------------- | :------------------------: | :------------: | :------------------------------------------------------------------------------------------------ |
+| **Transparent Solana lenders**     | Kamino, Jupiter Lend, Save, marginfi               |             No             |      Yes       | Deep liquidity and strong integrations, but every position is public                              |
+| **Transparent EVM lenders**        | Aave, Compound                                     |             No             |       No       | Established, but public and on other chains                                                       |
+| **FHE-based confidential DeFi**    | Zama, Fhenix                                       |            Yes             |    No (EVM)    | Confidential lending and vaults on Ethereum using FHE; different chain and different cryptography |
+| **Early MPC / Arcium experiments** | Hackathon-stage private lending projects on Solana |            Yes             |      Yes       | Mostly prototypes; Cendra is live on Solana Mainnet with a full app, SDK and CI                   |
 
-**Walnut's edge:** it is the combination of **Solana-native speed and cost**, **MPC-based privacy** (no single party can see plaintext), a **complete product** (app, SDK, tests, runbooks), and **selective disclosure** for compliance. Walnut doesn't need to beat incumbents on liquidity on day one; it serves users and sizes those markets can't serve because they are public.
+**Cendra's edge:** it is the combination of **Solana-native speed and cost**, **MPC-based privacy** (no single party can see plaintext), a **complete product** (app, SDK, tests, runbooks), and **selective disclosure** for compliance. Cendra doesn't need to beat incumbents on liquidity on day one; it serves users and sizes those markets can't serve because they are public.
 
 ---
 
@@ -390,6 +390,7 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 ## 15. Roadmap
 
 **Done**
+
 - [x] Anchor program with encrypted positions and optimistic locking
 - [x] Arcis MPC circuits registered on the Arcium cluster
 - [x] Lending pool with kinked rates, indexes and utilization bands
@@ -401,9 +402,10 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 - [x] CI: tests, property tests, lint, dependency audit, secret scan
 
 **Next**
+
 - [ ] Independent security audit
 - [ ] Production keeper for rate epochs, health checks and recovery
-- [ ] Publish `@walnut/sdk` to npm
+- [ ] Publish `@cendra/sdk` to npm
 - [ ] More collateral and borrow assets
 - [ ] Token launch (see [25](#25-token-flywheel) and [26](#26-token-details))
 
@@ -411,8 +413,8 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 ## 16. Team
 
-| Name | Role | Links |
-| :--- | :--- | :--- |
+| Name               | Role                                                            | Links                                   |
+| :----------------- | :-------------------------------------------------------------- | :-------------------------------------- |
 | **Jayant Kurekar** | Founder and sole developer: protocol, circuits, SDK and web app | [GitHub](https://github.com/Iam-jayant) |
 
 ---
@@ -424,14 +426,14 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 **Web app:**
 
 ```bash
-git clone https://github.com/Iam-jayant/walnut-solana.git
-cd walnut-solana
+git clone https://github.com/Iam-jayant/cendra.git
+cd cendra
 pnpm install
 
 # Optional: configure a custom Solana RPC endpoint
 cp web/.env.example web/.env.local
 
-pnpm --filter @walnut/web dev
+pnpm --filter @cendra/web dev
 # open http://localhost:3000
 ```
 
@@ -448,7 +450,7 @@ pnpm build             # arcium build
 
 ```bash
 scripts/build-mainnet.sh                    # size-optimized mainnet program + off-chain circuits
-pnpm --filter @walnut/sdk demo:lend         # supply, borrow, health check, repay, liquidation, key rotation, disclosure
+pnpm --filter @cendra/sdk demo:lend         # supply, borrow, health check, repay, liquidation, key rotation, disclosure
 ```
 
 Other demos: `demo:balance`, `demo:loan`, `demo:supply`, `demo:private`, `demo:oracle`.
@@ -480,9 +482,9 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs JS checks, Rust
 ## 19. Repo layout
 
 ```
-├── programs/walnut/           # Anchor program: market, positions, locks, callbacks, governance
+├── programs/cendra/           # Anchor program: market, positions, locks, callbacks, governance
 ├── encrypted-ixs/             # Arcis circuits compiled for Arcium MPC
-├── packages/sdk/              # @walnut/sdk: encryption, Viewing Keys, instruction builders, oracle, disclosure, demos, benchmarks
+├── packages/sdk/              # @cendra/sdk: encryption, Viewing Keys, instruction builders, oracle, disclosure, demos, benchmarks
 ├── packages/reference-model/  # Plaintext reference model used to verify the circuits
 ├── web/                       # Next.js 16 web app and landing page
 ├── keeper/                    # Keeper scaffold (band refresh currently runs as a Vercel cron route in web/)
@@ -501,11 +503,11 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs JS checks, Rust
 
 - **Optimistic position locks.** A position is locked when an MPC computation is queued; nothing else can touch it until the callback finalizes or the decision expires (150 slots). This prevents double-spends and race conditions.
 - **Oracle safety.** Pyth prices must be fresh (60 s) and tight (2% confidence), and are sanity-clamped to resist manipulation.
-- **No single party sees plaintext.** Arcium nodes compute on secret shares; Walnut's servers never hold Viewing Keys.
+- **No single party sees plaintext.** Arcium nodes compute on secret shares; Cendra's servers never hold Viewing Keys.
 - **Governance controls.** Risk changes are bounded and timelocked; the market has pause controls and separated roles (all covered by tests).
 - **Supply-chain hygiene.** Exact toolchain pins, `cargo audit`, `pnpm audit` and a full-history gitleaks scan run in CI.
 - **Never commit secrets.** `NEXT_PUBLIC_*` values are public in the browser; use RPC keys restricted to your domain.
-- **Audit status.** Internal security audit report: [`docs/security/AUDIT_REPORT.md`](docs/security/AUDIT_REPORT.md); independent third-party audit is scheduled.
+- **Audit status.** Independent third-party audit is scheduled.
 - **Reporting a vulnerability.** Please email **contact@walnut.so** (or open a private security advisory on GitHub) instead of a public issue.
 
 See [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) for the full threat analysis.
@@ -514,22 +516,22 @@ See [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) for the full threat analysis.
 
 ## 21. License
 
-Walnut is released under the [MIT License](LICENSE).
+Cendra is released under the [MIT License](LICENSE).
 
 ---
 
 ## 22. Previous hackathon wins
 
-| Hackathon | Result | Link |
-| :--- | :--- | :--- |
+| Hackathon                                                 | Result    | Link                                                                    |
+| :-------------------------------------------------------- | :-------- | :---------------------------------------------------------------------- |
 | **Fhenix: Private By Design dApp Buildathon** (on Akindo) | 🏆 Winner | [Announcement on X](https://x.com/akindo_io/status/2042768226761760768) |
 
 ---
 
 ## 23. Previous grants taken
 
-| Grantor | Amount | Status |
-| :--- | :--- | :--- |
+| Grantor    | Amount | Status   |
+| :--------- | :----- | :------- |
 | **Fhenix** | $5,000 | Received |
 
 ---

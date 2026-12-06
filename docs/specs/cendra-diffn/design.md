@@ -2,7 +2,7 @@
 
 ## Overview
 
-Walnut-Diffn adds one circuit, `position_op`, and one queue/callback/abandon instruction set to the existing Walnut program. It follows the proven Task 5 shield/unshield pattern exactly: the queue instruction reads the stored `Enc<Shared, PositionSecret>`, locks the Position, creates an Operation Intent, and queues the circuit; the callback verifies the output, stores the new encrypted payload, and releases the Lock.
+Cendra-Diffn adds one circuit, `position_op`, and one queue/callback/abandon instruction set to the existing Cendra program. It follows the proven Task 5 shield/unshield pattern exactly: the queue instruction reads the stored `Enc<Shared, PositionSecret>`, locks the Position, creates an Operation Intent, and queues the circuit; the callback verifies the output, stores the new encrypted payload, and releases the Lock.
 
 Everything else is reused: Market, vaults, `initialize_position`, `shield`, `unshield`, `buildUnwrapWsolTransaction`, the derived output nonce scheme (`state/nonce.rs`), the Viewing Key SDK, and the devnet demo infrastructure (`packages/sdk/demo`).
 
@@ -11,7 +11,7 @@ Everything else is reused: Market, vaults, `initialize_position`, `shield`, `uns
 ```mermaid
 flowchart LR
   W[Wallet] -->|shield SOL/USDC, public amount| V[(Vaults)]
-  W -->|position_op: op + encrypted state| P[Walnut program]
+  W -->|position_op: op + encrypted state| P[Cendra program]
   P -->|queue| A[Arcium MPC]
   A -->|callback: new Enc state + applied| P
   P -->|store| S[(Position Enc payload)]
@@ -52,7 +52,7 @@ A refusal returns the input state unchanged. The output is always resealed to th
 ## Components and Interfaces
 
 - `encrypted-ixs`: circuit `position_op(state: Enc<Shared, PositionSecret>, owner: Shared, op: u8, amount: u64, price: u64, ltv_bps: u64) -> (Enc<Shared, PositionSecret>, bool, u8, u64)`.
-- `programs/walnut`: `init_position_op_comp_def`, `position_op(computation_offset: u64, sequence: u64, op: u8, amount: u64, price: u64)`, `position_op_callback`, `abandon_position_op`; events `PositionOpQueued`, `PositionOpApplied`, `PositionOpRejected`, `PositionOpAbandoned`.
+- `programs/cendra`: `init_position_op_comp_def`, `position_op(computation_offset: u64, sequence: u64, op: u8, amount: u64, price: u64)`, `position_op_callback`, `abandon_position_op`; events `PositionOpQueued`, `PositionOpApplied`, `PositionOpRejected`, `PositionOpAbandoned`.
 - `packages/sdk`: `PositionOp` enum, `applyPositionOp(state, op, amount, price, ltvBps)`, `buildPositionOpInstruction(...)`.
 - `packages/sdk/demo/loan-demo.ts`: the end-to-end devnet demo.
 

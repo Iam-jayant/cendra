@@ -9,15 +9,15 @@ about 0.05–0.1 SOL, are actually spent.
 
 ## Summary (slim build, off-chain circuits)
 
-| Item                                                 | SOL            |
-| ---------------------------------------------------- | -------------- |
-| Program data (`walnut.so`, 1,471,048 bytes)          | 7.47           |
-| Deploy buffer (the first deploy reuses its SOL)      | 0 extra        |
-| 11 circuits, hosted on GitHub Releases               | 0              |
-| Comp def, MXE, market, pool and treasury accounts    | about 0.1      |
-| Fees and operating reserve                           | about 1        |
-| **Locked after deploy**                              | **about 8.6**  |
-| **Peak needed during the first deploy**              | **about 8.6**  |
+| Item                                              | SOL           |
+| ------------------------------------------------- | ------------- |
+| Program data (`cendra.so`, 1,471,048 bytes)       | 7.47          |
+| Deploy buffer (the first deploy reuses its SOL)   | 0 extra       |
+| 11 circuits, hosted on GitHub Releases            | 0             |
+| Comp def, MXE, market, pool and treasury accounts | about 0.1     |
+| Fees and operating reserve                        | about 1       |
+| **Locked after deploy**                           | **about 8.6** |
+| **Peak needed during the first deploy**           | **about 8.6** |
 
 Arcium's per-computation fees on mainnet are not included. Confirm them with
 Arcium.

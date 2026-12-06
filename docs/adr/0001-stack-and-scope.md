@@ -6,15 +6,15 @@
 
 ## Context
 
-Walnut-Solana is a confidential lending market. An earlier design combined dual-asset borrowing, credit tiers, private user-to-user transfers, and sealed whole-position auctions. That design multiplied cross-asset debt cases, externally initiated Position writes, and callback-size risk, and included an auction whose bidders could not price an unknown-size lot.
+Cendra-Solana is a confidential lending market. An earlier design combined dual-asset borrowing, credit tiers, private user-to-user transfers, and sealed whole-position auctions. That design multiplied cross-asset debt cases, externally initiated Position writes, and callback-size risk, and included an auction whose bidders could not price an unknown-size lot.
 
-Walnut needs encrypted computation on balances that the chain can verify and that only the owner can read, with no Walnut-operated decryption server and no mandatory paid service.
+Cendra needs encrypted computation on balances that the chain can verify and that only the owner can read, with no Cendra-operated decryption server and no mandatory paid service.
 
 ## Decision
 
 ### Encryption: Arcium MPC, not FHE
 
-Walnut uses **Arcium multi-party computation**. Encrypted state transitions are Arcis circuits executed by an Arcium MPC cluster and applied through authenticated callbacks to the Walnut Solana program. Walnut does not use fully homomorphic encryption and must not be described as FHE.
+Cendra uses **Arcium multi-party computation**. Encrypted state transitions are Arcis circuits executed by an Arcium MPC cluster and applied through authenticated callbacks to the Cendra Solana program. Cendra does not use fully homomorphic encryption and must not be described as FHE.
 
 Reasons:
 
@@ -34,7 +34,7 @@ The Position ciphertext layout (one `Enc<Shared>` structure, or `Enc<Mxe>` plus 
 
 | Layer              | Choice                                                                                               |
 | ------------------ | ---------------------------------------------------------------------------------------------------- |
-| On-chain program   | Rust, Anchor, Arcium program integration (`programs/walnut`)                                         |
+| On-chain program   | Rust, Anchor, Arcium program integration (`programs/cendra`)                                         |
 | Encrypted circuits | Arcis (`encrypted-ixs`)                                                                              |
 | Oracle             | Pyth `PriceUpdateV2` via the Pyth receiver; public Hermes for updates                                |
 | SDK                | TypeScript, browser and Node (`packages/sdk`)                                                        |

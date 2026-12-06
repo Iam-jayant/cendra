@@ -16,7 +16,7 @@ All feasibility code runs green in CI on native Linux (the `rust-arcium` and JS-
 
 ### 1. Encryption model: `Enc<Shared>` with local reads (primary), `Enc<Mxe>` view fallback not required
 
-Walnut v1 persists each Position as a single `Enc<Shared, PositionSecret>` structure sealed to the owner's Viewing Key, and the client decrypts it locally. The `Enc<Mxe>` + owner-authorized-view fallback that Requirement 2.5 allows was evaluated and is **not** required.
+Cendra v1 persists each Position as a single `Enc<Shared, PositionSecret>` structure sealed to the owner's Viewing Key, and the client decrypts it locally. The `Enc<Mxe>` + owner-authorized-view fallback that Requirement 2.5 allows was evaluated and is **not** required.
 
 This resolves the layout `EncGroup` left open in `design.md` (the "exact public key metadata, nonce, and ciphertext format approved by ADR-0003").
 
@@ -29,7 +29,7 @@ Because the single-structure `Enc<Shared>` layout stores, rereads, updates, seal
 
 ### 2. Exact account-backed encrypted-input API (pinned 0.16.0)
 
-Recorded so Task 3+ builds on the proven surface (`programs/walnut/src/lib.rs`, `encrypted-ixs/src/lib.rs`):
+Recorded so Task 3+ builds on the proven surface (`programs/cendra/src/lib.rs`, `encrypted-ixs/src/lib.rs`):
 
 - **Circuit side (Arcis):** `use arcis::*;` with `#[encrypted] mod circuits`, `#[instruction]` functions; inputs are `Enc<Shared, T>` (and `Enc<Mxe, T>` for Pool), read with `input.to_arcis()` and sealed with `owner.from_arcis(value)`. Tuple returns produce one `SharedEncryptedStruct<N>` per owner, each with its own `encryption_key` and `nonce`.
 - **Program side (Anchor + Arcium):** `#[arcium_program]`; `arcium_client::idl::arcium::types::CallbackAccount { pubkey, is_writable }` names callback-writable custom accounts; `init_computation_def(ctx.accounts, None)` registers comp defs.
@@ -41,7 +41,7 @@ Recorded so Task 3+ builds on the proven surface (`programs/walnut/src/lib.rs`, 
 ### 3. Persisted Position encryption layout
 
 - `PositionSecret` holds 5 scalar fields (above). The `Enc<Shared>` output is a `SharedEncryptedStruct<5>` = `encryption_key` (32, the Viewing public key) + `nonce` (16) + 5 × 32-byte ciphertexts.
-- The long-lived `encryption_key` is stored once on the account as `viewing_pubkey`; the per-revision `EncryptedPositionState` (`EncGroup`) stores `nonce: u128` + `[[u8; 32]; 5]`, a fixed **176-byte** payload (`programs/walnut/src/position.rs`, asserted).
+- The long-lived `encryption_key` is stored once on the account as `viewing_pubkey`; the per-revision `EncryptedPositionState` (`EncGroup`) stores `nonce: u128` + `[[u8; 32]; 5]`, a fixed **176-byte** payload (`programs/cendra/src/position.rs`, asserted).
 - The whole `SpikePosition` account is **265 bytes** (8 discriminator + 32 owner + 32 viewing key + 8 epoch + 8 revision + 176 payload + 1 bump), far under account and transaction limits — asserted in `position.rs` unit tests.
 - Store → read → update → decrypt is proven end-to-end in `tests/position-state.ts`; the queue re-feeds the five ciphertexts in canonical field order and the client decrypts in the same order.
 
@@ -53,7 +53,7 @@ Recorded so Task 3+ builds on the proven surface (`programs/walnut/src/lib.rs`, 
 
 ### 5. Failure matrix (Task 2.4)
 
-Thirteen conditions are split between a localnet Arcium layer (`tests/failure-matrix.ts`) and a pure-Rust state-machine layer (`programs/walnut/src/operation/failure_matrix.rs`, one `#[test]` per item plus a 5,000-iteration property test):
+Thirteen conditions are split between a localnet Arcium layer (`tests/failure-matrix.ts`) and a pure-Rust state-machine layer (`programs/cendra/src/operation/failure_matrix.rs`, one `#[test]` per item plus a 5,000-iteration property test):
 
 - Localnet-proven: success callback (Applied); `OutputTooLarge` via the `oversized_output` circuit; callback compute-unit exhaustion via a fixed tiny `callback_cu_limit`; finalized-rent claim via `claimComputationRent`.
 - Pure-Rust-proven coordination invariants: static-failure → `Failed`; invalid output left queued then abandoned; callback custom-account failure; callback CPI failure (revert leaves nothing); decision-expiry → `Expired` and mempool expiry → abandonment; abandon-before-late-execution; duplicate callback no-op; late callback no-op; and the cross-cutting property that no failing path ever moves a generation.
@@ -151,10 +151,10 @@ Phase 1 is 10 concurrent writers on one shared Position. Phase 2 is a sustained 
 
 Harness commands used (run in Linux/WSL2, never in CI):
 
-- `pnpm --filter @walnut/sdk bench:init-devnet`
-- `pnpm --filter @walnut/sdk bench:latency -- --runs 50 --reclaim --no-init-compdefs`
-- `pnpm --filter @walnut/sdk bench:latency -- --op apply_position_delta --runs 50 --no-init-compdefs`
-- `pnpm --filter @walnut/sdk bench:contention -- --concurrency 10 --duration 120 --no-init-compdefs`
+- `pnpm --filter @cendra/sdk bench:init-devnet`
+- `pnpm --filter @cendra/sdk bench:latency -- --runs 50 --reclaim --no-init-compdefs`
+- `pnpm --filter @cendra/sdk bench:latency -- --op apply_position_delta --runs 50 --no-init-compdefs`
+- `pnpm --filter @cendra/sdk bench:contention -- --concurrency 10 --duration 120 --no-init-compdefs`
 
 ### 9. Operational findings
 

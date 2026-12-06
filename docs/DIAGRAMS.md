@@ -1,6 +1,6 @@
-# Walnut diagrams
+# Cendra diagrams
 
-Visual reference for how Walnut works. The system overview and the confidential liquidation flow live in the [README](../README.md#11-architecture). This page adds the flows that were not drawn there. Details and field layouts are in [ARCHITECTURE.md](ARCHITECTURE.md).
+Visual reference for how Cendra works. The system overview and the confidential liquidation flow live in the [README](../README.md#11-architecture). This page adds the flows that were not drawn there. Details and field layouts are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Contents: [1. Life of a private operation](#1-life-of-a-private-operation) · [2. Callback decision flow](#2-callback-decision-flow) · [3. Operation Intent states](#3-operation-intent-states) · [4. Viewing Key derivation and rotation](#4-viewing-key-derivation-and-rotation) · [5. Account map](#5-account-map) · [6. Reserve and supply revenue flow](#6-interest-and-reserve-flow)
 
@@ -15,24 +15,24 @@ sequenceDiagram
     autonumber
     actor User
     participant App as Web app / SDK
-    participant Walnut as Walnut program (Solana)
+    participant Cendra as Cendra program (Solana)
     participant Arcium as Arcium MPC cluster
 
     User->>App: Borrow 100 USDC
     App->>App: Encrypt amount with x25519 key
-    App->>Walnut: queue instruction + encrypted amount
-    Walnut->>Walnut: Create Operation Intent, capture generations
-    Walnut->>Walnut: Lock Position and Pool (atomic)
-    Walnut->>Arcium: Queue computation (pool_op / position_private)
+    App->>Cendra: queue instruction + encrypted amount
+    Cendra->>Cendra: Create Operation Intent, capture generations
+    Cendra->>Cendra: Lock Position and Pool (atomic)
+    Cendra->>Arcium: Queue computation (pool_op / position_private)
     Arcium->>Arcium: Check collateral, LTV and pool liquidity on secret shares
-    Arcium-->>Walnut: Signed callback (new encrypted state + yes/no)
-    Walnut->>Walnut: Verify output, classify decision
+    Arcium-->>Cendra: Signed callback (new encrypted state + yes/no)
+    Cendra->>Cendra: Verify output, classify decision
     alt Applied
-        Walnut->>Walnut: Write new ciphertexts, bump generation
-        Walnut-->>App: USDC released, Lock cleared
+        Cendra->>Cendra: Write new ciphertexts, bump generation
+        Cendra-->>App: USDC released, Lock cleared
     else Zero / Stale / Expired / Failed
-        Walnut->>Walnut: Change nothing, release Lock
-        Walnut-->>App: Operation refused, funds safe
+        Cendra->>Cendra: Change nothing, release Lock
+        Cendra-->>App: Operation refused, funds safe
     end
     App->>App: Decrypt new balance locally with Viewing Key
 ```
@@ -111,17 +111,17 @@ Rotation re-encrypts the position to a new key without revealing any value:
 sequenceDiagram
     autonumber
     actor Owner
-    participant Walnut as Walnut program
+    participant Cendra as Cendra program
     participant Arcium as Arcium MPC
 
     Owner->>Owner: Sign message for epoch + 1, derive new key
-    Owner->>Walnut: rotate_position_key(new public key, expected old epoch)
-    Walnut->>Walnut: Lock Position, create Intent
-    Walnut->>Arcium: Queue rotate_position_key circuit
+    Owner->>Cendra: rotate_position_key(new public key, expected old epoch)
+    Cendra->>Cendra: Lock Position, create Intent
+    Cendra->>Arcium: Queue rotate_position_key circuit
     Arcium->>Arcium: Decrypt under old key, re-seal under new key
-    Arcium-->>Walnut: Callback with re-encrypted payload
-    Walnut->>Walnut: Write payload, new key and epoch together
-    Note over Walnut: Failure leaves the old key valid
+    Arcium-->>Cendra: Callback with re-encrypted payload
+    Cendra->>Cendra: Write payload, new key and epoch together
+    Note over Cendra: Failure leaves the old key valid
 ```
 
 ---

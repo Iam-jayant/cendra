@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Walnut-Diffn is a hackathon demo of private lending on Solana with Arcium MPC. It reuses the deployed Walnut program, Market, vaults, Position, shield and unshield from the main `walnut-solana` spec, and adds private collateral, borrow and repay. Balances live encrypted in each user's Position; only shield and unshield move public token amounts.
+Cendra-Diffn is a hackathon demo of private lending on Solana with Arcium MPC. It reuses the deployed Cendra program, Market, vaults, Position, shield and unshield from the main `cendra-solana` spec, and adds private collateral, borrow and repay. Balances live encrypted in each user's Position; only shield and unshield move public token amounts.
 
 This spec is for testing only. It deliberately skips hardening: no interest, no shares or NAV, no liquidation, no oracle validation, no caps beyond what the circuit checks, and the SOL price is a public instruction argument. The main spec stays the source of truth for the production design.
 

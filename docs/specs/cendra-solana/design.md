@@ -1,10 +1,10 @@
-﻿# Design Document: Walnut-Solana
+﻿# Design Document: Cendra-Solana
 
 ## Overview
 
 This document defines the production-v1 design. It supersedes the earlier dual-asset, credit-tier, private-transfer, and whole-position auction design.
 
-Walnut-Solana is a Solana program coordinated with Arcium MPC. It is not an FHE application. The v1 market has one risk direction:
+Cendra-Solana is a Solana program coordinated with Arcium MPC. It is not an FHE application. The v1 market has one risk direction:
 
 - collateral: SOL held as wSOL;
 - supplied and borrowed asset: Circle USDC;
@@ -38,7 +38,7 @@ flowchart TB
   REF[Plaintext Reference Model]
 
   subgraph Solana
-    PRG[Walnut Anchor + Arcium Program]
+    PRG[Cendra Anchor + Arcium Program]
     MKT[(Market)]
     AST[(Asset State)]
     POOL[(Encrypted USDC Pool)]
@@ -77,20 +77,20 @@ flowchart TB
 
 ### Trust model
 
-- Solana orders and finalizes Walnut instructions.
+- Solana orders and finalizes Cendra instructions.
 - Arcium executes encrypted circuits using dishonest-majority, detect-and-abort MPC.
 - Privacy requires at least one honest cluster member under Arcium’s documented model.
 - Integrity relies on correct circuit code, Arcium’s authenticated output, and callback verification.
 - A malicious or unavailable cluster participant may harm liveness even when it cannot silently forge a valid result.
-- Pyth supplies signed market data, but Walnut remains responsible for freshness, confidence, bounds, and anomaly policy.
+- Pyth supplies signed market data, but Cendra remains responsible for freshness, confidence, bounds, and anomaly policy.
 - Upgrade and risk multisigs remain trusted until upgrades are frozen.
 - The frontend is part of the key-security boundary because it derives and handles the Viewing Key.
 
 ### Repository layout
 
 ```text
-walnut-solana/
-  programs/walnut/
+cendra-solana/
+  programs/cendra/
     src/
       state/
       instructions/
@@ -204,7 +204,7 @@ struct Lock {
 
 A generation changes whenever accepted state changes or an old operation is abandoned. Callbacks compare captured and current generations before writing.
 
-The safety invariant is not “only one computation is executing.” Walnut cannot prove that after expiry. The enforceable invariant is:
+The safety invariant is not “only one computation is executing.” Cendra cannot prove that after expiry. The enforceable invariant is:
 
 > Only one generation is current, and only a callback bound to that generation may commit.
 
@@ -670,7 +670,7 @@ The owner chooses which v1 fields to include. The computation re-encrypts those 
 
 - owner and Position;
 - Position generation;
-- Walnut program and version;
+- Cendra program and version;
 - network;
 - slot and timestamp;
 - Borrow Index;
@@ -724,11 +724,11 @@ The on-chain debt-Position cap is chosen so that the measured keeper fleet can s
 
 ### Web and key security
 
-The Web App uses the project owner-approved Telegraf fonts and replicates zama.org's visual system: the palette (#FFD209, #000000, #2D2D2D, #F4F4F4, #FFFFFF), type scale, spacing, layout grid, component shapes, and motion. These are measured from the live site and recorded as tokens in `docs/design-tokens.md`, then implemented as Tailwind v4 `@theme` tokens. Only the styling is reused. Every word of copy, the name, the logo, imagery, and product claims are Walnut's own; no Zama text, logo, or illustration is copied.
+The Web App uses the project owner-approved Telegraf fonts and replicates zama.org's visual system: the palette (#FFD209, #000000, #2D2D2D, #F4F4F4, #FFFFFF), type scale, spacing, layout grid, component shapes, and motion. These are measured from the live site and recorded as tokens in `docs/design-tokens.md`, then implemented as Tailwind v4 `@theme` tokens. Only the styling is reused. Every word of copy, the name, the logo, imagery, and product claims are Cendra's own; no Zama text, logo, or illustration is copied.
 
 Routes: `/` (landing), `/docs/[slug]` (rendered from `docs/*.md`), and `/app/*` (protocol screens).
 
-The landing page mirrors zama.org's section order with Walnut copy: hero, positioning statement, live protocol section, use-case cards, four-step how-it-works (shield → supply or borrow → private liquidation → selective disclosure), an Arcis snippet taken from `encrypted-ixs`, call to action, and footer. The live section is a server component that reads only protocol-public values (utilization band, borrow rate, Position and debt-Position counts, caps), revalidates every 60 seconds, and shows an explicit unavailable state on RPC failure or before market initialization. Exact TVL is encrypted in v1 and is never shown or estimated.
+The landing page mirrors zama.org's section order with Cendra copy: hero, positioning statement, live protocol section, use-case cards, four-step how-it-works (shield → supply or borrow → private liquidation → selective disclosure), an Arcis snippet taken from `encrypted-ixs`, call to action, and footer. The live section is a server component that reads only protocol-public values (utilization band, borrow rate, Position and debt-Position counts, caps), revalidates every 60 seconds, and shows an explicit unavailable state on RPC failure or before market initialization. Exact TVL is encrypted in v1 and is never shown or estimated.
 
 While the Viewing Key is unlocked:
 

@@ -1,13 +1,13 @@
-# Walnut-Solana operations
+# Cendra-Solana operations
 
 Status: baseline (Task 1.4). Deployment scripts, keeper configuration, and runbooks are written in later tasks (14, 16, 17). This document fixes the operating model they must follow. A separate `MAINNET_CHECKLIST.md` is added before mainnet preparation.
 
 ## Environments
 
-| Network  | Purpose                       | Arcium                 | Pyth               | USDC               |
-| -------- | ----------------------------- | ---------------------- | ------------------ | ------------------ |
-| Localnet | Development and CI            | Local Arcium cluster   | Test-only fixtures | Test mint          |
-| Mainnet  | Production lending market     | Arcium mainnet cluster | Real Pyth updates  | Circle USDC        |
+| Network  | Purpose                   | Arcium                 | Pyth               | USDC        |
+| -------- | ------------------------- | ---------------------- | ------------------ | ----------- |
+| Localnet | Development and CI        | Local Arcium cluster   | Test-only fixtures | Test mint   |
+| Mainnet  | Production lending market | Arcium mainnet cluster | Real Pyth updates  | Circle USDC |
 
 Each network has a Network Profile in `config/networks/` containing only public configuration: program ID, Arcium cluster, mints, vaults, Pyth feed IDs, RPC endpoint, commitment, and mainnet confirmation policy. Secrets are never stored in profiles.
 

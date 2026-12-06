@@ -2,11 +2,11 @@
 
 ## Introduction
 
-Walnut-Lend turns the working devnet private-lending product (`walnut-diffn`) into a lending market on Solana with Arcium MPC. It adds an on-chain Pyth price, enforced pause and caps, USDC supply and withdraw for lenders, interest through public indexes, health check and liquidation, Viewing Key rotation, selective disclosure to an auditor, and a landing page at "/" with the existing app moved to "/app". Per-position balances, collateral and debt stay encrypted. Operation amounts stay public. Baseline: program `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`, Arcium cluster 456, branch `v2`, `docs/DEVNET_LOAN_DEMO.md`.
+Cendra-Lend turns the working devnet private-lending product (`cendra-diffn`) into a lending market on Solana with Arcium MPC. It adds an on-chain Pyth price, enforced pause and caps, USDC supply and withdraw for lenders, interest through public indexes, health check and liquidation, Viewing Key rotation, selective disclosure to an auditor, and a landing page at "/" with the existing app moved to "/app". Per-position balances, collateral and debt stay encrypted. Operation amounts stay public. Baseline: program `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`, Arcium cluster 456, branch `v2`, `docs/DEVNET_LOAN_DEMO.md`.
 
 ## Glossary
 
-- **Program**: the deployed Walnut Anchor program.
+- **Program**: the deployed Cendra Anchor program.
 - **Market**: the existing public account holding configuration, pause flag, caps, indexes and pool totals.
 - **Position**: the per-owner account holding `Enc<Shared, PositionSecret>`, sealed to the owner's Viewing Key.
 - **Circuit**: an Arcium MPC computation over secret values.
@@ -116,11 +116,11 @@ Walnut-Lend turns the working devnet private-lending product (`walnut-diffn`) in
 
 ### Requirement 8: Landing page and app routing
 
-**User Story:** As a visitor, I want a landing page describing Walnut on Solana, so that I understand the product before opening the app.
+**User Story:** As a visitor, I want a landing page describing Cendra on Solana, so that I understand the product before opening the app.
 
 #### Acceptance Criteria
 
-1. THE Landing_Page SHALL be served at "/" and ported from the EVM reference `d:\solana\walnut` (`components/landing/*`, `app/page.tsx`).
+1. THE Landing_Page SHALL be served at "/" and ported from the EVM reference `d:\solana\cendra` (`components/landing/*`, `app/page.tsx`).
 2. THE Landing_Page SHALL describe Solana and Arcium MPC and SHALL NOT mention FHE.
 3. THE App SHALL serve the existing application at "/app", with all internal links, navigation and redirects updated.
 4. THE Landing_Page SHALL link to "/app" for launching the application.

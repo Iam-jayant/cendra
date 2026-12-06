@@ -48,8 +48,8 @@ circuits off-chain on GitHub Releases. Read with
 scripts/build-mainnet.sh                  # Linux or WSL2; builds, deploys nothing
 ```
 
-It writes `artifacts/mainnet/`: `walnut.so`, `walnut.json` (IDL) and
-`circuits/` with `SHA256SUMS`. It also overwrites `target/deploy/walnut.so`,
+It writes `artifacts/mainnet/`: `cendra.so`, `cendra.json` (IDL) and
+`circuits/` with `SHA256SUMS`. It also overwrites `target/deploy/cendra.so`,
 so run `arcium build` again before localnet work.
 
 The program is compiled from a temporary copy of the workspace whose crate type
@@ -61,7 +61,7 @@ any other way. `-Zfmt-debug=none` blanks `{:?}` output: a native
 `ProgramError` logs without its name. Error numbers and Anchor error names are
 unaffected. Sizes are in [`MAINNET_COST.md`](MAINNET_COST.md).
 
-Cargo features in `programs/walnut/Cargo.toml`:
+Cargo features in `programs/cendra/Cargo.toml`:
 
 - `legacy` (default): the spike circuits, `position_op`, the public-amount
   `lend_op` and `liquidate`, the v1 supply flows, reserve withdrawal and empty
@@ -69,7 +69,7 @@ Cargo features in `programs/walnut/Cargo.toml`:
   mainnet build leaves it out (52 of 104 instructions).
 - `offchain-circuits`: comp def registration records a release URL and
   `circuit_hash!` instead of expecting an on-chain upload. The URL is set in the
-  `circuit_source!` macro in `programs/walnut/src/lib.rs`.
+  `circuit_source!` macro in `programs/cendra/src/lib.rs`.
 
 Both builds have `init_comp_def(circuit)`, which registers any of the 11 live
 circuits; it is the only initializer in the mainnet build. The caller picks the
@@ -108,19 +108,19 @@ rotation, and every retry, refund and abandon path.
 ```bash
 scripts/build-mainnet.sh
 cd artifacts/mainnet/circuits
-gh release create circuits-v1 --title "Walnut circuits v1" --notes "Arcium circuits for mainnet program <PROGRAM_ID>" ./*.arcis SHA256SUMS
+gh release create circuits-v1 --title "Cendra circuits v1" --notes "Arcium circuits for mainnet program <PROGRAM_ID>" ./*.arcis SHA256SUMS
 # Check that the files download without authentication and match the hashes
-curl -sL https://github.com/Iam-jayant/walnut-solana/releases/download/circuits-v1/lend_op.arcis | sha256sum
+curl -sL https://github.com/Iam-jayant/cendra/releases/download/circuits-v1/lend_op.arcis | sha256sum
 ```
 
 ## 5. Program keypair & configuration
 
 1. Store the program keypair in your secrets vault and never commit it
    (`*keypair*.json` is gitignored).
-2. Before building, ensure `target/deploy/walnut-keypair.json` matches the
+2. Before building, ensure `target/deploy/cendra-keypair.json` matches the
    target program ID (`arcium build` syncs `declare_id!`).
 3. Ensure `[clusters.mainnet]` is configured in `Arcium.toml` with offset `2026`.
-4. Configure `web` and `@walnut/sdk` network settings and `NEXT_PUBLIC_*` env.
+4. Configure `web` and `@cendra/sdk` network settings and `NEXT_PUBLIC_*` env.
 5. Regenerate the IDL (`web/lib/idl/`) from the mainnet build.
 6. Deploy with a hardware wallet or multisig as upgrade authority, and transfer
    upgrade authority to a Squads multisig.
@@ -128,15 +128,15 @@ curl -sL https://github.com/Iam-jayant/walnut-solana/releases/download/circuits-
 ## 6. Order of operations
 
 1. Dry run on a local validator or staging program id: build, verify circuit
-   hashes, and run `pnpm --filter @walnut/sdk demo:private` to confirm every
+   hashes, and run `pnpm --filter @cendra/sdk demo:private` to confirm every
    queue and callback stays within compute limits.
 2. `scripts/build-mainnet.sh` with the mainnet keypair in place.
 3. Create the `circuits-v1` GitHub Release and verify every hash over plain HTTP.
 4. `arcium deploy --cluster-offset 2026 …` on mainnet, then check that the
    deployed program is the one in `artifacts/mainnet/`.
 5. Register the 11 comp defs, with the mainnet RPC and wallet configured:
-   `WALNUT_ALL_CIRCUITS=1 WALNUT_IDL=artifacts/mainnet/walnut.json node packages/sdk/scripts/lend-deploy.ts comp-defs run`.
-   Set `WALNUT_IDL` for every deploy script against the mainnet program.
+   `CENDRA_ALL_CIRCUITS=1 CENDRA_IDL=artifacts/mainnet/cendra.json node packages/sdk/scripts/lend-deploy.ts comp-defs run`.
+   Set `CENDRA_IDL` for every deploy script against the mainnet program.
 6. Initialize the market, pool state and lending pool, then
    `lend-deploy.ts private-setup`.
 7. Point the web app at mainnet (`web/lib/config.ts`, IDL, oracle, RPC), then

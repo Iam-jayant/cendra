@@ -1,7 +1,7 @@
-# Walnut maths
+# Cendra maths
 
 The rules the pool follows, with worked numbers. Everything here mirrors the code:
-the Rust program (`programs/walnut/src/math`), the TypeScript reference model
+the Rust program (`programs/cendra/src/math`), the TypeScript reference model
 (`packages/reference-model`) and the circuits (`encrypted-ixs`). The two
 implementations replay the same test vectors, so these formulas are the ones the
 tests check.
@@ -9,18 +9,18 @@ tests check.
 Parameters below are the **launch values**. All of them are governed and change
 only through the timelock.
 
-| Symbol | Meaning | Launch value |
-| :-- | :-- | :-- |
-| $u$ | pool utilization, $\text{debt} / (\text{cash} + \text{debt})$ | live |
-| $u^*$ | optimal utilization (the kink) | 80% |
-| $r_0$ | base borrow rate | 0% |
-| $s_1$ | slope below the kink | 4% |
-| $s_2$ | slope above the kink | 75% |
-| $f$ | reserve factor (share of interest kept by the protocol) | 10% |
-| LTV | maximum borrow against collateral | 50% |
-| LT | liquidation threshold | 65% |
-| $b$ | liquidation bonus | 5% |
-| $c$ | close factor (share of debt repayable per liquidation) | 50% |
+| Symbol | Meaning                                                       | Launch value |
+| :----- | :------------------------------------------------------------ | :----------- |
+| $u$    | pool utilization, $\text{debt} / (\text{cash} + \text{debt})$ | live         |
+| $u^*$  | optimal utilization (the kink)                                | 80%          |
+| $r_0$  | base borrow rate                                              | 0%           |
+| $s_1$  | slope below the kink                                          | 4%           |
+| $s_2$  | slope above the kink                                          | 75%          |
+| $f$    | reserve factor (share of interest kept by the protocol)       | 10%          |
+| LTV    | maximum borrow against collateral                             | 50%          |
+| LT     | liquidation threshold                                         | 65%          |
+| $b$    | liquidation bonus                                             | 5%           |
+| $c$    | close factor (share of debt repayable per liquidation)        | 50%          |
 
 ## 1. Fixed-point numbers
 
@@ -36,7 +36,7 @@ $$u = \frac{D}{C + D}$$
 where $D$ is total debt and $C$ is cash in the pool. Totals are encrypted, so the
 program publishes only a **band**: $u$ rounded down to a 5% step, 20 bands in all.
 
-$$\text{band}(u) = \#\{\,k \in \{1,\dots,19\} : u \ge 5\% \cdot k\,\}, \qquad
+$$ \text{band}(u) = #{,k \in {1,\dots,19} : u \ge 5% \cdot k,}, \qquad
 [\,l,\,h\,] = [\,5\% \cdot \text{band},\; 5\% \cdot (\text{band}+1)\,]$$
 
 An observer who sees the band learns at most $\log_2 20 \approx 4.3$ bits about
@@ -45,11 +45,13 @@ the pool per refresh, and nothing about any single position or transaction size.
 ## 3. Borrow rate (kinked)
 
 $$
+
 r(u) =
 \begin{cases}
-r_0 + \left\lceil \dfrac{s_1 \, u}{u^*} \right\rceil & u \le u^* \\[2ex]
-r_0 + s_1 + \left\lceil \dfrac{s_2\,(u - u^*)}{1 - u^*} \right\rceil & u > u^*
+r_0 + \left\lceil \dfrac{s_1 \, u}{u^_} \right\rceil & u \le u^_ \\[2ex]
+r_0 + s_1 + \left\lceil \dfrac{s_2\,(u - u^_)}{1 - u^_} \right\rceil & u > u^*
 \end{cases}
+
 $$
 
 capped at 1000% a year. Worked values at launch parameters:
@@ -110,7 +112,7 @@ of the pool, of which suppliers receive $33.6\%$.
 ## 6. Private amounts: verify, never divide
 
 Division inside multi-party computation is very expensive (an earlier design
-needed about 20 billion compute units and was rejected). Walnut avoids it.
+needed about 20 billion compute units and was rejected). Cendra avoids it.
 The client knows the public indexes, computes the share count itself, encrypts
 $(\text{amount}, \text{shares})$ to the MXE, and the circuit only **checks** the
 conversion with multiplications and comparisons:
@@ -175,3 +177,4 @@ governed parameter.
 | Fixed point | `math/fixed.rs` | `reference-model/src/fixed.ts` | `vectors/fixed.vectors` |
 | Shares | `math/supply.rs` | `reference-model/src/supply.ts` | `vectors/supply.vectors` |
 | Private conversions | `state/private_op.rs` | `sdk/src/private-op.ts` | `docs/adr/0004-private-amounts.md` |
+$$

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Walnut-Lend extends the working devnet loan product (`walnut-diffn`) into a lending market. Per-position balances stay encrypted in `Enc<Shared, PositionSecret>`. Operation amounts, the pool totals and the interest indexes are public. Division never touches a secret: the Program computes every share amount, seize amount and index publicly, and the circuit only multiplies and compares.
+Cendra-Lend extends the working devnet loan product (`cendra-diffn`) into a lending market. Per-position balances stay encrypted in `Enc<Shared, PositionSecret>`. Operation amounts, the pool totals and the interest indexes are public. Division never touches a secret: the Program computes every share amount, seize amount and index publicly, and the circuit only multiplies and compares.
 
 Two new circuits are added, because each circuit upload costs about 2 to 3.5 SOL:
 
@@ -11,13 +11,13 @@ Two new circuits are added, because each circuit upload costs about 2 to 3.5 SOL
 
 `rotate_position_key` already exists and is only registered on devnet and exposed in the App. Existing Positions need no migration: their `debt_shares_usdc` holds plain USDC debt, which equals shares at Borrow_Index 1.0 (`1e9` in the 9-decimal index scale).
 
-The baseline is `docs/specs/walnut-diffn/design.md`, `docs/DEVNET_LOAN_DEMO.md` and the code named there. Program id, cluster 456 and branch `v2` are unchanged.
+The baseline is `docs/specs/cendra-diffn/design.md` and the code named there. Program id, cluster 456 and branch `v2` are unchanged.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  UI[Web app /app] -->|queue lend_op: op, amount, enc state| P[Walnut program]
+  UI[Web app /app] -->|queue lend_op: op, amount, enc state| P[Cendra program]
   P -->|accrue indexes| LP[(LendingPool PDA)]
   P -->|read price| PY[Pyth SOL/USD]
   P -->|queue| A[Arcium MPC lend_op]
@@ -116,7 +116,7 @@ Seed liquidity: the admin init sets `total_supply_shares = vault_usdc_balance` a
 
 ## Components and Interfaces
 
-### Program (`programs/walnut`)
+### Program (`programs/cendra`)
 
 New and changed pieces:
 
@@ -162,7 +162,7 @@ Liquidation. The Liquidator pays `repay_amount` USDC into the vault at queue tim
 
 Routes:
 
-- `/`: Landing_Page ported from `d:\solana\walnut` (`components/landing/*`, `app/page.tsx`: hero, problem, solution, features, how-it-works, security, metrics strip, CTA, footer, page loader, scroll progress, magic bento), same layout and design, with copy rewritten for Solana and Arcium MPC. No FHE wording. Every "launch app" CTA links to `/app`.
+- `/`: Landing_Page ported from `d:\solana\cendra` (`components/landing/*`, `app/page.tsx`: hero, problem, solution, features, how-it-works, security, metrics strip, CTA, footer, page loader, scroll progress, magic bento), same layout and design, with copy rewritten for Solana and Arcium MPC. No FHE wording. Every "launch app" CTA links to `/app`.
 - `/app`: the existing app moved under `web/app/app/`; navigation, links and redirects updated.
 - `/app/audit`: auditor view.
 
@@ -320,7 +320,7 @@ Per task: compile checks only (`cargo check`/`cargo test` for the touched crate,
 
 - Unit tests (Rust): `lend_op_rules` for all eight ops including boundary at the LTV and liquidation thresholds and overflow edges; share maths and rounding direction; accrual; pause matrix; caps; price validation rejection paths; callback wiring and commitment.
 - SDK: `applyLendOp` matches shared golden vectors with the Rust mirror; index projection and APR/APY helpers.
-- Property tests (100+ iterations each, tag `Feature: walnut-lend, Property N: ...`), for the pure maths: Properties 1 to 6 and 11 in Rust with `proptest`, Properties 3, 4, 5 also in TypeScript with `fast-check` against the SDK helpers. Properties 7 and 8 run against the pure pause and cap functions. Properties 9 and 10 are covered by the devnet run and example tests (MPC cannot run 100 iterations).
+- Property tests (100+ iterations each, tag `Feature: cendra-lend, Property N: ...`), for the pure maths: Properties 1 to 6 and 11 in Rust with `proptest`, Properties 3, 4, 5 also in TypeScript with `fast-check` against the SDK helpers. Properties 7 and 8 run against the pure pause and cap functions. Properties 9 and 10 are covered by the devnet run and example tests (MPC cannot run 100 iterations).
 - Circuit CU: record the `arcium build` weight for `lend_op` and `disclose_position`; target at most 1.5e9 CU for `lend_op`.
 - Web: component checks (landing has no "FHE", CTA links to `/app`, nav links use `/app`) with example tests; no property tests for UI.
 - Final pass: build, `cargo fmt`, `clippy`, unit tests, typecheck, lint.

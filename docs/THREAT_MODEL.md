@@ -1,4 +1,4 @@
-# Walnut-Solana threat model
+# Cendra-Solana threat model
 
 Status: baseline (Task 1.4). This document will be revised after the Task 2 feasibility gate (ADR-0003) and before the independent reviews required for mainnet. It lists threats the design addresses. It does not claim losses are impossible.
 
@@ -17,7 +17,7 @@ Status: baseline (Task 1.4). This document will be revised after the Task 2 feas
 | -------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
 | Solana validators          | Ordering and finality                                          | Confidentiality (all transaction data is public)    |
 | Arcium cluster             | Privacy if at least one member is honest; authenticated output | Liveness: a member can delay or abort computations  |
-| Pyth                       | Signed price data                                              | Freshness, confidence, sanity (Walnut checks these) |
+| Pyth                       | Signed price data                                              | Freshness, confidence, sanity (Cendra checks these) |
 | Upgrade and risk multisigs | Code and parameter changes, behind timelocks                   | Instant adverse changes (timelocked, cancellable)   |
 | Guardian                   | Immediate, expiring pauses                                     | Long pauses or parameter changes                    |
 | Keeper                     | Nothing. Every keeper action is permissionless and checked     | Funds, admin actions, Viewing Keys                  |

@@ -1,12 +1,12 @@
-# Walnut-Solana privacy model
+# Cendra-Solana privacy model
 
-Status: baseline (Task 1.4). Source of truth: `docs/specs/walnut-solana/requirements.md` (Requirements 5, 7, 12, 13, 17) and `design.md`. The encrypted Position format is pending ADR-0003; see [Pending decision](#pending-decision-position-ciphertext-mode).
+Status: baseline (Task 1.4). Source of truth: `docs/specs/cendra-solana/requirements.md` (Requirements 5, 7, 12, 13, 17) and `design.md`. The encrypted Position format is pending ADR-0003; see [Pending decision](#pending-decision-position-ciphertext-mode).
 
 ## Summary
 
-Walnut uses **Arcium multi-party computation (MPC)**, not fully homomorphic encryption (FHE). Encrypted amounts are processed by an Arcium MPC cluster. No single cluster node sees plaintext, and Walnut runs no server that decrypts user data.
+Cendra uses **Arcium multi-party computation (MPC)**, not fully homomorphic encryption (FHE). Encrypted amounts are processed by an Arcium MPC cluster. No single cluster node sees plaintext, and Cendra runs no server that decrypts user data.
 
-Walnut hides **amounts inside a Position and inside the Pool**. It does not hide **who** uses the protocol, **when**, or **which action** they take. Walnut is not anonymous and does not provide "full privacy". Anyone reading the chain can see wallet addresses, Position addresses, instruction types, timing, every SPL transfer into or out of the vaults, and the public lifecycle fields listed below.
+Cendra hides **amounts inside a Position and inside the Pool**. It does not hide **who** uses the protocol, **when**, or **which action** they take. Cendra is not anonymous and does not provide "full privacy". Anyone reading the chain can see wallet addresses, Position addresses, instruction types, timing, every SPL transfer into or out of the vaults, and the public lifecycle fields listed below.
 
 ## Assumptions
 

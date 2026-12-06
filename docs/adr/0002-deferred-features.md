@@ -6,7 +6,7 @@
 
 ## Context
 
-Walnut v1 is deliberately narrow (ADR-0001). Several features from earlier designs, or commonly expected of lending protocols, each add a class of risk that v1 is not built to handle: cross-asset debt, writes to a Position initiated by someone other than its owner, farmable scoring, or auctions that bidders cannot price.
+Cendra v1 is deliberately narrow (ADR-0001). Several features from earlier designs, or commonly expected of lending protocols, each add a class of risk that v1 is not built to handle: cross-asset debt, writes to a Position initiated by someone other than its owner, farmable scoring, or auctions that bidders cannot price.
 
 ## Decision
 
