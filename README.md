@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/cendra-lockup-bone.png">
-  <img src="brand/logo/cendra-lockup-ink.png" alt="Cendra" width="360">
-</picture>
+<img src="brand/social/readme-banner.png" alt="Cendra" width="100%">
 
 # Cendra Protocol
 
