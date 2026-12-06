@@ -187,7 +187,7 @@ describe("oracle fixture (Task 6.5)", () => {
   const publishTime = BigInt(
     process.env.ORACLE_FIXTURE_PUBLISH_TIME ?? Math.floor(Date.now() / 1000),
   );
-  const outDir = path.resolve(__dirname, "..", "target", "oracle-fixture");
+  const outDir = path.resolve(process.cwd(), "target", "oracle-fixture");
 
   it("encodes the golden PriceUpdateV2 bytes", () => {
     const golden = encodePriceUpdate({
