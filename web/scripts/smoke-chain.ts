@@ -1,7 +1,7 @@
 // Read-only check of the Web App's chain module: loads the Market, the
 // AssetState LTV, the MXE key and the Pyth SOL price. No keys, no signing.
 //
-//   pnpm --filter @walnut/web smoke
+//   pnpm --filter @cendra/web smoke
 import { readFileSync } from "node:fs";
 import type { Idl } from "@anchor-lang/core";
 import {
@@ -14,7 +14,7 @@ import {
 import { rpcUrl } from "../lib/config.ts";
 
 const idl = JSON.parse(
-  readFileSync(new URL("../lib/idl/walnut.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../lib/idl/cendra.json", import.meta.url), "utf8"),
 ) as Idl;
 const chain = createChain(createConnection(rpcUrl()), idl);
 const protocol = await loadProtocol(chain);

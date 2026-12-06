@@ -25,25 +25,22 @@ export function Hero() {
 
   return (
     <section className="mx-auto max-w-(--container-page) px-6 pt-8 md:px-10 md:pt-12">
-      <div className="relative overflow-hidden rounded-[2rem] bg-walnut-black px-6 py-12 text-walnut-white md:px-14 md:py-20">
+      <div className="relative overflow-hidden rounded-[2rem] bg-cendra-black px-6 py-12 text-cendra-white md:px-14 md:py-20">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-walnut-yellow/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cendra-yellow/20 blur-3xl"
         />
-        <p className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-3 py-1.5 text-caption font-[800] uppercase text-walnut-bone">
+        <p className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-3 py-1.5 text-caption font-[800] uppercase text-cendra-bone">
           <LockIcon /> Private lending on Solana
         </p>
         <h1
           className={`mt-6 max-w-4xl font-[200] ${connected ? "text-h1" : "text-display"}`}
         >
           Borrow against your SOL.
-          <span className="font-[800] text-walnut-bone">
-            {" "}
-            Keep it private.
-          </span>
+          <span className="font-[800] text-cendra-bone"> Keep it private.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lead text-white/75">
-          Walnut is a lending protocol powered by Arcium multi-party
+          Cendra is a lending protocol powered by Arcium multi-party
           computation. Your balances, collateral and debt are encrypted, and
           only you can decrypt them with your Viewing Key.
         </p>
@@ -65,7 +62,7 @@ export function Hero() {
                 key={title}
                 className="rounded-card bg-white/5 p-5 ring-1 ring-white/10"
               >
-                <p className="text-small font-[800] text-walnut-bone">
+                <p className="text-small font-[800] text-cendra-bone">
                   {title}
                 </p>
                 <p className="mt-2 text-small text-white/70">{text}</p>

@@ -1,4 +1,4 @@
-// Read-side chain access: connection with rate-limit backoff, the Walnut
+// Read-side chain access: connection with rate-limit backoff, the Cendra
 // program client, the Market, the LTV from AssetState, the Pyth SOL price and
 // Position reads. No signing happens here, so the module also runs in Node
 // (the read-only smoke check).
@@ -18,7 +18,7 @@ import {
   u64ToLeBytes,
   type LendingPool,
   type RateParams,
-} from "@walnut/sdk";
+} from "@cendra/sdk";
 import {
   Connection,
   PublicKey,

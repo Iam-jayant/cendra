@@ -1,4 +1,4 @@
-import type { PositionBalances } from "@walnut/sdk";
+import type { PositionBalances } from "@cendra/sdk";
 
 const LAMPORTS = 1_000_000_000n;
 const SCALE = LAMPORTS * 10_000n;

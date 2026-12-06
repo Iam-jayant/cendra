@@ -1,4 +1,4 @@
-// Public configuration of the Walnut deployment. No secrets live here.
+// Public configuration of the Cendra deployment. No secrets live here.
 import { PublicKey } from "@solana/web3.js";
 
 export const NETWORK = "devnet";

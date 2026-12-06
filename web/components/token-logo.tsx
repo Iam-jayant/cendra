@@ -1,6 +1,6 @@
 "use client";
 
-import { WalnutLogo } from "./brand-logo.tsx";
+import { CendraLogo } from "./brand-logo.tsx";
 import React from "react";
 
 /**
@@ -8,7 +8,7 @@ import React from "react";
  *
  * Uses the official USDC and SOL logo files in /public/logos so every page
  * (landing, wallet screen, action panels, liquidations) shows the same real
- * coin logos. Confidential tokens (cSOL, cUSDC, cWALNUT) get the golden
+ * coin logos. Confidential tokens (cSOL, cUSDC, cCENDRA) get the golden
  * shield badge.
  */
 
@@ -52,9 +52,9 @@ export function ConfidentialBadge({ size = 14 }: { size?: number }) {
   );
 }
 
-/** Walnut's own mark (cWALNUT): the seam coin. */
-export function WalnutMark({ size = 40 }: { size?: number }) {
-  return <WalnutLogo size={size} />;
+/** Cendra's own mark (cCENDRA): the seam coin. */
+export function CendraMark({ size = 40 }: { size?: number }) {
+  return <CendraLogo size={size} />;
 }
 
 export function TokenLogo({
@@ -75,10 +75,9 @@ export function TokenLogo({
       className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
       style={{ width: size, height: size }}
     >
-      {base === "WALNUT" ? (
-        <WalnutMark size={size} />
+      {base === "CENDRA" ? (
+        <CendraMark size={size} />
       ) : src ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt={base}

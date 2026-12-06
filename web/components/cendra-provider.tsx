@@ -12,7 +12,7 @@ import {
   type PoolOp,
   type PositionBalances,
   type WalletEventSource,
-} from "@walnut/sdk";
+} from "@cendra/sdk";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey, type Connection, type Transaction } from "@solana/web3.js";
 import {
@@ -78,7 +78,7 @@ import {
   type Stage,
   type StuckOperation,
 } from "../lib/ops.ts";
-import walnutIdl from "../lib/idl/walnut.json";
+import cendraIdl from "../lib/idl/cendra.json";
 import { useToast } from "./toast.tsx";
 
 export interface ActivityLink {
@@ -104,7 +104,7 @@ export interface WalletBalances {
 export type AccountState =
   "loading" | "none" | "initializing" | "active" | "failed";
 
-export interface WalnutState {
+export interface CendraState {
   connection: Connection;
   protocol: Protocol | null;
   protocolError: string | null;
@@ -166,15 +166,15 @@ export interface WalnutState {
   refresh(): Promise<void>;
 }
 
-const WalnutContext = createContext<WalnutState | null>(null);
+const CendraContext = createContext<CendraState | null>(null);
 
-export function useWalnut(): WalnutState {
-  const value = useContext(WalnutContext);
-  if (value === null) throw new Error("WalnutProvider is missing");
+export function useCendra(): CendraState {
+  const value = useContext(CendraContext);
+  if (value === null) throw new Error("CendraProvider is missing");
   return value;
 }
 
-export function WalnutProvider({ children }: { children: ReactNode }) {
+export function CendraProvider({ children }: { children: ReactNode }) {
   const wallet = useWallet();
   const { publicKey, connected } = wallet;
 
@@ -182,7 +182,7 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
     () =>
       createChain(
         createConnection(rpcUrl()),
-        walnutIdl as unknown as Parameters<typeof createChain>[1],
+        cendraIdl as unknown as Parameters<typeof createChain>[1],
       ),
     [],
   );
@@ -221,9 +221,12 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return;
     try {
       const key = publicKey
-        ? `walnut_act_${publicKey.toBase58()}`
-        : "walnut_act_guest";
-      const raw = localStorage.getItem(key);
+        ? `cendra_act_${publicKey.toBase58()}`
+        : "cendra_act_guest";
+      // History saved under the project's previous name is still read.
+      const raw =
+        localStorage.getItem(key) ??
+        localStorage.getItem(key.replace("cendra_", "walnut_"));
       if (raw) {
         const items = JSON.parse(raw);
         if (Array.isArray(items)) {
@@ -242,8 +245,8 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
       if (typeof window === "undefined") return;
       try {
         const key = publicKey
-          ? `walnut_act_${publicKey.toBase58()}`
-          : "walnut_act_guest";
+          ? `cendra_act_${publicKey.toBase58()}`
+          : "cendra_act_guest";
         localStorage.setItem(key, JSON.stringify(items.slice(0, 50)));
       } catch (e) {
         console.warn("Failed to persist activity:", e);
@@ -256,9 +259,10 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
     setActivity([]);
     if (typeof window !== "undefined") {
       const key = publicKey
-        ? `walnut_act_${publicKey.toBase58()}`
-        : "walnut_act_guest";
+        ? `cendra_act_${publicKey.toBase58()}`
+        : "cendra_act_guest";
       localStorage.removeItem(key);
+      localStorage.removeItem(key.replace("cendra_", "walnut_"));
     }
     showToast({
       type: "info",
@@ -448,7 +452,8 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
 
   // Keep private balances unlocked for 5 minutes when switching browser tabs
   useEffect(() => {
-    if (typeof window === "undefined" || typeof document === "undefined") return;
+    if (typeof window === "undefined" || typeof document === "undefined")
+      return;
 
     const onVisibilityChange = () => {
       if (document.visibilityState === "hidden") {
@@ -476,7 +481,10 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
 
         if (hiddenAt !== null && Date.now() - hiddenAt >= HIDE_TIMEOUT_MS) {
           clearSession();
-        } else if (sessionRef.current !== null && sessionRef.current.isUnlocked) {
+        } else if (
+          sessionRef.current !== null &&
+          sessionRef.current.isUnlocked
+        ) {
           // Within 5 minutes: session remains active and unlocked; refresh state
           void refresh();
         }
@@ -591,21 +599,25 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
             updateToast(toastId, {
               type: "pending",
               title: label,
-              message: "Transaction submitted to Solana. Awaiting confirmation...",
+              message:
+                "Transaction submitted to Solana. Awaiting confirmation...",
               signature: p.signature,
             });
           } else if (p.stage === "computing") {
             updateToast(toastId, {
               type: "pending",
               title: label,
-              message: p.detail ?? "Arcium MPC network is computing confidential state...",
+              message:
+                p.detail ??
+                "Arcium MPC network is computing confidential state...",
               signature: p.signature,
             });
           } else if (p.stage === "applied") {
             updateToast(toastId, {
               type: "success",
               title: `${label} Successful`,
-              message: p.detail ?? "Operation applied and verified privately onchain.",
+              message:
+                p.detail ?? "Operation applied and verified privately onchain.",
               signature: p.signature,
               duration: 6500,
             });
@@ -613,7 +625,8 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
             updateToast(toastId, {
               type: "error",
               title: `${label} Refused`,
-              message: p.detail ?? "Refused by the MPC circuit. State unchanged.",
+              message:
+                p.detail ?? "Refused by the MPC circuit. State unchanged.",
               signature: p.signature,
               duration: 8000,
             });
@@ -694,7 +707,8 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
         id: "toast-unlock",
         type: "pending",
         title: "Unlock Private Balances",
-        message: "Please sign the zero-gas Viewing Key message in your wallet...",
+        message:
+          "Please sign the zero-gas Viewing Key message in your wallet...",
       });
       const position = await fetchAccount<PositionAccount>(
         chain.program,
@@ -753,7 +767,16 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
         setError(errMsg);
       }
     }
-  }, [adoptSession, chain, protocol, publicKey, refresh, showToast, updateToast, wallet]);
+  }, [
+    adoptSession,
+    chain,
+    protocol,
+    publicKey,
+    refresh,
+    showToast,
+    updateToast,
+    wallet,
+  ]);
 
   const createAccount = useCallback(async () => {
     if (sessionRef.current === null || !sessionRef.current.isUnlocked) {
@@ -834,7 +857,7 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
     });
   }, [adoptSession, chain, track, wallet]);
 
-  const value: WalnutState = {
+  const value: CendraState = {
     connection: chain.connection,
     protocol,
     protocolError,
@@ -971,7 +994,7 @@ export function WalnutProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <WalnutContext.Provider value={value}>{children}</WalnutContext.Provider>
+    <CendraContext.Provider value={value}>{children}</CendraContext.Provider>
   );
 }
 function equalBytes(a: Uint8Array, b: ArrayLike<number>): boolean {

@@ -37,7 +37,7 @@ import {
   type LendOp,
   type PositionBalances,
   type ViewingKeyMaterial,
-} from "@walnut/sdk";
+} from "@cendra/sdk";
 import {
   ComputeBudgetProgram,
   SystemProgram,
@@ -47,7 +47,7 @@ import {
   type Connection,
 } from "@solana/web3.js";
 import { CLUSTER_OFFSET, PROGRAM_ID, QUEUE_COMPUTE_UNITS } from "./config.ts";
-import walnutIdl from "./idl/walnut.json";
+import cendraIdl from "./idl/cendra.json";
 import {
   ATA_PROGRAM_ID,
   ataAddress,
@@ -110,7 +110,7 @@ interface IdlError {
 }
 
 const PROGRAM_ERRORS = new Map<number, IdlError>(
-  (walnutIdl as unknown as { errors: IdlError[] }).errors.map((e) => [
+  (cendraIdl as unknown as { errors: IdlError[] }).errors.map((e) => [
     e.code,
     e,
   ]),
@@ -153,8 +153,7 @@ const ERROR_TEXT: Record<number, string> = {
   6174: "Choose at least one field to disclose.",
   6175: "That disclosure is not pending for this account.",
   6176: "The disclosure was not sealed to the requested auditor key.",
-  6135:
-    "The utilization band is refreshing. Please try again in a few seconds.",
+  6135: "The utilization band is refreshing. Please try again in a few seconds.",
   6136: "The utilization band has not been observed yet, so borrowing is not available yet.",
   6177: "That private operation is not valid here.",
   6178: "The accrual time is out of the accepted window. Refresh and try again.",

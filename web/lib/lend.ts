@@ -11,7 +11,7 @@ import {
   supplyApyBps,
   utilizationBps,
   type PositionBalances,
-} from "@walnut/sdk";
+} from "@cendra/sdk";
 import type { LendingView, Protocol } from "./chain.ts";
 
 export interface Indexes {

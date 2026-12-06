@@ -4,16 +4,16 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { NETWORK_LABEL } from "../lib/config.ts";
 import { shortAddress } from "../lib/format.ts";
-import { useWalnut } from "./walnut-provider.tsx";
+import { useCendra } from "./cendra-provider.tsx";
 import { Button, LockIcon } from "./ui.tsx";
-import { WalnutLogo } from "./brand-logo.tsx";
+import { CendraLogo } from "./brand-logo.tsx";
 import { WalletAvatar } from "./wallet-avatar.tsx";
 
 export function Logo() {
   return (
     <div className="flex items-center gap-2.5">
-      <WalnutLogo size={32} />
-      <span className="text-lead font-[800] tracking-tight">Walnut</span>
+      <CendraLogo size={32} />
+      <span className="text-lead font-[800] tracking-tight">Cendra</span>
     </div>
   );
 }
@@ -21,10 +21,10 @@ export function Logo() {
 export function Header() {
   const { publicKey, connected, disconnect, connecting } = useWallet();
   const { setVisible } = useWalletModal();
-  const { unlocked, lock } = useWalnut();
+  const { unlocked, lock } = useCendra();
 
   return (
-    <header className="sticky top-0 z-20 border-b border-black/5 bg-walnut-white/90 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-black/5 bg-cendra-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-(--container-page) flex-wrap items-center justify-between gap-3 px-6 py-3 md:px-10">
         <div className="flex items-center gap-6">
           <Logo />
@@ -35,7 +35,7 @@ export function Header() {
           </nav>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-pill bg-walnut-mist px-3 py-1.5 text-caption font-[800]">
+          <span className="inline-flex items-center gap-2 rounded-pill bg-cendra-mist px-3 py-1.5 text-caption font-[800]">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             {NETWORK_LABEL}
           </span>

@@ -20,7 +20,6 @@ export function WalletAvatar({
 }) {
   const src = useMemo(() => avatarDataUri(address), [address]);
   return (
-    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt="Wallet avatar"

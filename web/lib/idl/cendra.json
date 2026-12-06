@@ -1,10 +1,10 @@
 {
   "address": "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
   "metadata": {
-    "name": "walnut",
+    "name": "cendra",
     "version": "0.1.0",
     "spec": "0.1.0",
-    "description": "Walnut-Solana: private lending on Solana coordinated with Arcium MPC"
+    "description": "Cendra-Solana: private lending on Solana coordinated with Arcium MPC"
   },
   "instructions": [
     {
@@ -4485,7 +4485,7 @@
           "signer": true
         },
         {
-          "name": "walnut_program",
+          "name": "cendra_program",
           "docs": [
             "loader state is parsed by `check_upgrade_authority`."
           ],
@@ -10808,7 +10808,7 @@
           }
         },
         {
-          "name": "walnut_program",
+          "name": "cendra_program",
           "docs": [
             "loader state is parsed by `check_loader_upgrade_authority`."
           ],
@@ -17441,7 +17441,7 @@
     {
       "name": "LendingPoolInitialized",
       "docs": [
-        "Emitted by `init_lending_pool` (walnut-lend)."
+        "Emitted by `init_lending_pool` (cendra-lend)."
       ],
       "type": {
         "kind": "struct",

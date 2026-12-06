@@ -42,8 +42,23 @@ const BACKGROUNDS = [
 ] as const;
 
 const SKINS = ["#F6D2B8", "#E8AE86", "#C98860", "#9A6240", "#6B3F28"] as const;
-const HAIRS = ["#1B1720", "#4A2C1A", "#8A5A2B", "#D8B15A", "#3F5E8C", "#B5483A"] as const;
-const OUTFITS = ["#16151A", "#2F4B7C", "#B5483A", "#2C6B5F", "#5B3E8A", "#E8E2D2", "#C9892B"] as const;
+const HAIRS = [
+  "#1B1720",
+  "#4A2C1A",
+  "#8A5A2B",
+  "#D8B15A",
+  "#3F5E8C",
+  "#B5483A",
+] as const;
+const OUTFITS = [
+  "#16151A",
+  "#2F4B7C",
+  "#B5483A",
+  "#2C6B5F",
+  "#5B3E8A",
+  "#E8E2D2",
+  "#C9892B",
+] as const;
 const NEON = ["#35E0E0", "#FF4FA3", "#FFB020", "#7CFF6B", "#9B7BFF"] as const;
 const GOLD = "#F2B82E";
 
@@ -64,7 +79,8 @@ function weighted(weights: readonly number[], rand: Rand): number {
   return weights.length - 1;
 }
 
-const stroke = (w = 1.6) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const stroke = (w = 1.6) =>
+  `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
 function heart(cx: number, cy: number, s: number): string {
   return `M${cx} ${cy + s * 0.95}C${cx - s * 1.7} ${cy - s * 0.1} ${cx - s * 0.8} ${cy - s * 1.35} ${cx} ${cy - s * 0.4}C${cx + s * 0.8} ${cy - s * 1.35} ${cx + s * 1.7} ${cy - s * 0.1} ${cx} ${cy + s * 0.95}Z`;
@@ -75,7 +91,8 @@ function glint(x: number, y: number, w: number): string {
 }
 
 function sunglasses(style: number, accent: string, rand: Rand): string {
-  const lens = rand() > 0.5 ? "#1B1720" : pick(["#27324A", "#3B1F2E", "#17352F"], rand);
+  const lens =
+    rand() > 0.5 ? "#1B1720" : pick(["#27324A", "#3B1F2E", "#17352F"], rand);
   switch (style) {
     case 0: // wayfarer
       return (
@@ -168,9 +185,12 @@ function mouth(style: number): string {
   }
 }
 
-type HeadKind = "human" | "alien" | "robot" | "walnut";
+type HeadKind = "human" | "alien" | "robot" | "nut";
 
-function head(kind: HeadKind, skin: string): { back: string; front: string; ears: string } {
+function head(
+  kind: HeadKind,
+  skin: string,
+): { back: string; front: string; ears: string } {
   switch (kind) {
     case "alien":
       return {
@@ -188,7 +208,7 @@ function head(kind: HeadKind, skin: string): { back: string; front: string; ears
           `<rect x="17" y="12" width="30" height="31" rx="7" fill="#C9D2DE" ${stroke(1.8)}/>` +
           `<path d="M17 20H47" stroke="${INK}" stroke-opacity="0.18" stroke-width="1"/><circle cx="21" cy="16" r="1" fill="${INK}" fill-opacity="0.35"/><circle cx="43" cy="16" r="1" fill="${INK}" fill-opacity="0.35"/>`,
       };
-    case "walnut":
+    case "nut":
       return {
         back: "",
         ears: "",
@@ -208,7 +228,11 @@ function head(kind: HeadKind, skin: string): { back: string; front: string; ears
   }
 }
 
-function headwear(style: number, hair: string, accent: string): { back: string; front: string } {
+function headwear(
+  style: number,
+  hair: string,
+  accent: string,
+): { back: string; front: string } {
   switch (style) {
     case 0: // short hair
       return {
@@ -255,7 +279,10 @@ function headwear(style: number, hair: string, accent: string): { back: string; 
         front: `<path d="M19 17L21 5.5L26.5 11.5L32 3.5L37.5 11.5L43 5.5L45 17Z" fill="${GOLD}" ${stroke(1.6)}/><circle cx="32" cy="9" r="1.3" fill="#E83E4C"/>`,
       };
     default: // bald with a shine
-      return { back: "", front: `<path d="M23 16.5Q27 14 31 14.4" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>` };
+      return {
+        back: "",
+        front: `<path d="M23 16.5Q27 14 31 14.4" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>`,
+      };
   }
 }
 
@@ -272,7 +299,11 @@ function pattern(style: number): string {
       return rays;
     }
     case 1: // dots
-      return Array.from({ length: 9 }, (_, i) => `<circle cx="${8 + (i % 3) * 24}" cy="${10 + Math.floor(i / 3) * 22}" r="2.2" fill="#fff" fill-opacity="0.22"/>`).join("");
+      return Array.from(
+        { length: 9 },
+        (_, i) =>
+          `<circle cx="${8 + (i % 3) * 24}" cy="${10 + Math.floor(i / 3) * 22}" r="2.2" fill="#fff" fill-opacity="0.22"/>`,
+      ).join("");
     case 2: // diagonal bands
       return `<path d="M-4 44L44 -4H58L-4 58Z" fill="#fff" fill-opacity="0.12"/><path d="M14 68L68 14V28L28 68Z" fill="#fff" fill-opacity="0.1"/>`;
     default: // soft spotlight
@@ -285,7 +316,9 @@ export function avatarSvg(seed: string): string {
   const rand = mulberry32(fnv1a(seed));
   const bg = pick(BACKGROUNDS, rand);
   const patternStyle = Math.floor(rand() * 4);
-  const kind = (["human", "alien", "robot", "walnut"] as const)[weighted([62, 14, 14, 10], rand)]!;
+  const kind = (["human", "alien", "robot", "nut"] as const)[
+    weighted([62, 14, 14, 10], rand)
+  ]!;
   const skin = pick(SKINS, rand);
   const hair = pick(HAIRS, rand);
   const outfit = pick(OUTFITS, rand);
@@ -302,7 +335,14 @@ export function avatarSvg(seed: string): string {
   const w = headwear(wear, hair, accent);
   const hideEars = wear === 5 || wear === 2;
   const bodyFill = outfit;
-  const neckFill = kind === "alien" ? "#8FD98A" : kind === "robot" ? "#9AA5B4" : kind === "walnut" ? "#B98254" : skin;
+  const neckFill =
+    kind === "alien"
+      ? "#8FD98A"
+      : kind === "robot"
+        ? "#9AA5B4"
+        : kind === "nut"
+          ? "#B98254"
+          : skin;
 
   const body =
     `<path d="M7 64C8 50 19 45.5 32 45.5C45 45.5 56 50 57 64Z" fill="${bodyFill}" ${stroke(1.8)}/>` +
@@ -311,12 +351,18 @@ export function avatarSvg(seed: string): string {
   const chain = hasChain
     ? `<path d="M23 49Q32 60 41 49" fill="none" stroke="${GOLD}" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="56" r="2.6" fill="${GOLD}" ${stroke(1.2)}/>`
     : "";
-  const earring = hasEarring && kind === "human" && !hideEars ? `<circle cx="17.5" cy="34.6" r="1.9" fill="${GOLD}" ${stroke(1)}/>` : "";
+  const earring =
+    hasEarring && kind === "human" && !hideEars
+      ? `<circle cx="17.5" cy="34.6" r="1.9" fill="${GOLD}" ${stroke(1)}/>`
+      : "";
 
-  const face = hasShades ? sunglasses(shadeStyle, accent, rand) : bareEyes(eyeStyle, accent);
-  const mouthSvg = kind === "robot"
-    ? `<rect x="26" y="35.5" width="12" height="5.5" rx="1.5" fill="#fff" ${stroke(1.4)}/><path d="M29 35.5V41M32 35.5V41M35 35.5V41" stroke="${INK}" stroke-width="0.9"/>`
-    : mouth(mouthStyle);
+  const face = hasShades
+    ? sunglasses(shadeStyle, accent, rand)
+    : bareEyes(eyeStyle, accent);
+  const mouthSvg =
+    kind === "robot"
+      ? `<rect x="26" y="35.5" width="12" height="5.5" rx="1.5" fill="#fff" ${stroke(1.4)}/><path d="M29 35.5V41M32 35.5V41M35 35.5V41" stroke="${INK}" stroke-width="0.9"/>`
+      : mouth(mouthStyle);
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
