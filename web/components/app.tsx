@@ -8,93 +8,54 @@ import {
   WalletModalProvider,
   useWalletModal,
 } from "@solana/wallet-adapter-react-ui";
-import { NETWORK_LABEL } from "../lib/config.ts";
 import { AppSidebar, type AppTab } from "./app-sidebar.tsx";
 import { AppHeaderBar } from "./app-header-bar.tsx";
 import { AppWelcome } from "./app-welcome.tsx";
 import { Dashboard } from "./dashboard.tsx";
-import { WalnutProvider, useWalnut } from "./walnut-provider.tsx";
+import { CendraProvider } from "./cendra-provider.tsx";
 
 function AppMain() {
   const [activeTab, setActiveTab] = useState<AppTab>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const { connected, publicKey, connecting, disconnect } = useWallet();
+  const { connected, connecting } = useWallet();
   const { setVisible } = useWalletModal();
-  const { unlocked, lock } = useWalnut();
 
   return (
-    <div className="min-h-dvh flex bg-[#F4F2EE] bg-[radial-gradient(ellipse_50%_40%_at_0%_0%,_#E7E3D9_0%,_transparent_100%),radial-gradient(ellipse_40%_35%_at_100%_100%,_#E9E6DF_0%,_transparent_100%)] text-gray-900 font-app-sans antialiased relative overflow-x-hidden">
-      {/* Mobile Backdrop Overlay when sidebar is open */}
+    <div className="min-h-dvh bg-page font-app-sans text-ink antialiased">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          aria-hidden="true"
+          className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-[2px] animate-in fade-in lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Responsive Openable/Closeable Left Sidebar */}
       <AppSidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        connected={connected}
-        publicKey={publicKey}
-        connecting={connecting}
-        onConnect={() => setVisible(true)}
-        onDisconnect={() => void disconnect()}
-        unlocked={unlocked}
-        onLock={lock}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         isCollapsed={isCollapsed}
         onToggleCollapse={() => setIsCollapsed(!isCollapsed)}
       />
 
-      {/* Main Canvas Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-dvh overflow-y-auto">
-        {connected ? (
-          <>
-            <AppHeaderBar
-              activeTab={activeTab}
-              onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
-            />
-            <main className="flex-1 p-4 md:p-6 lg:p-7">
-              <Dashboard activeTab={activeTab} onSelectTab={setActiveTab} />
-            </main>
-          </>
-        ) : (
-          <main className="flex-1 flex flex-col h-full w-full p-4 md:p-6 lg:p-7 relative">
-            {/* Mobile Top Menu Button when disconnected */}
-            <div className="lg:hidden absolute top-5 left-5 z-20">
-              <button
-                type="button"
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="p-2 rounded-lg bg-white/80 backdrop-blur border border-black/[0.06] text-gray-700 shadow-2xs hover:bg-white"
-                title="Toggle menu"
-                aria-label="Toggle navigation"
-              >
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-              </button>
-            </div>
-
+      <div
+        className={`flex min-h-dvh flex-col transition-[padding] duration-300 ${
+          isCollapsed ? "lg:pl-24" : "lg:pl-[16.5rem]"
+        }`}
+      >
+        <AppHeaderBar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+        <main className="flex flex-1 flex-col px-4 pb-6 pt-1 sm:px-6 lg:pr-6">
+          {connected ? (
+            <Dashboard activeTab={activeTab} onSelectTab={setActiveTab} />
+          ) : (
             <AppWelcome
               onConnect={() => setVisible(true)}
               connecting={connecting}
             />
-          </main>
-        )}
+          )}
+        </main>
       </div>
     </div>
   );
@@ -109,9 +70,9 @@ export default function App() {
     <WalletProvider wallets={[]} autoConnect>
       <WalletModalProvider>
         <ToastProvider>
-          <WalnutProvider>
+          <CendraProvider>
             <AppMain />
-          </WalnutProvider>
+          </CendraProvider>
         </ToastProvider>
       </WalletModalProvider>
     </WalletProvider>
