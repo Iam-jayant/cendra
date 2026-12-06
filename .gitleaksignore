@@ -10,8 +10,8 @@
 # scripts (commit 78cb06d) and a summary file (commit 6865fca). Those files are
 # long gone from the tree, but gitleaks scans the whole history, so each finding
 # is allowlisted by fingerprint instead of rewriting pushed history.
-# The key itself must be revoked at the provider; this list only stops CI from
-# reporting the same old findings again.
+# The key itself must be revoked at the provider; this list only stops the scanner
+# from reporting the same old findings again.
 6865fca6a4f896ca5b764447b1b8c36bfcda1e79:FIX_SUMMARY.md:generic-api-key:80
 78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-5qyybr.sh:generic-api-key:9
 78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-idl-account.sh:generic-api-key:14

@@ -475,8 +475,6 @@ pnpm check:toolchain      # pinned toolchain matches every manifest
 pnpm audit:deps           # dependency advisories (cargo audit + pnpm audit)
 ```
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs JS checks, Rust and Arcium build and tests, a dependency audit and a full-history secret scan on every change, plus a daily scheduled run. Details: [`docs/CI.md`](docs/CI.md).
-
 ---
 
 ## 19. Repo layout
@@ -493,8 +491,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs JS checks, Rust
 ├── config/networks/           # Public network profiles
 ├── brand/                     # Logo, colours, X and social assets, usage rules
 ├── docs/                      # Specs, architecture, privacy and threat models, runbooks, ADRs (index: docs/README.md)
-├── security/                  # Advisory exceptions
-└── .github/workflows/         # CI
+└── security/                  # Advisory exceptions
 ```
 
 ---

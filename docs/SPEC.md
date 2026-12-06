@@ -115,4 +115,4 @@ Users pay their own action and computation fees. Protocol maintenance transactio
 - [OPERATIONS.md](OPERATIONS.md): environments, keeper, monitoring, costs, and launch gates.
 - [ADR-0001](adr/0001-stack-and-scope.md): stack and scope.
 - [ADR-0002](adr/0002-deferred-features.md): deferred features.
-- [CI.md](CI.md) and [WSL2_SETUP.md](WSL2_SETUP.md): build and toolchain.
+- [WSL2_SETUP.md](WSL2_SETUP.md): build and toolchain.

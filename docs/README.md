@@ -18,7 +18,6 @@
 - [MAINNET_DEPLOY.md](MAINNET_DEPLOY.md): deployment guide (program build, off-chain circuits on GitHub Releases)
 - [MAINNET_COST.md](MAINNET_COST.md): SOL cost breakdown
 - [OPERATIONS.md](OPERATIONS.md): operations runbook
-- [CI.md](CI.md): CI jobs and their local equivalents
 
 ## Reviews
 

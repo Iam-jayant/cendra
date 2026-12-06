@@ -43,7 +43,6 @@ The Position ciphertext layout (one `Enc<Shared>` structure, or `Enc<Mxe>` plus 
 | Web App            | Next.js App Router, TypeScript, Tailwind CSS v4, Solana wallet-adapter, local Telegraf fonts (`web`) |
 | Package management | pnpm workspace                                                                                       |
 | Build environment  | Linux or WSL2 for all Rust, Solana, Anchor, and Arcium commands                                      |
-| CI                 | GitHub Actions; see [CI.md](../CI.md)                                                                |
 
 Exact versions are pinned in `toolchain.versions` and checked by `scripts/check-toolchain.sh`. At the date of this ADR the coordinated set is Arcium 0.16.0 (CLI, crates, `@arcium-hq/client`), Anchor 1.0.2, Solana CLI 3.1.10, Rust 1.99.1, Node 26.13.1, and pnpm 9.15.9. All Arcium components move together as one release. `toolchain.versions` is authoritative if this table falls out of date. See [WSL2_SETUP.md](../WSL2_SETUP.md#compatibility-matrix).
 
