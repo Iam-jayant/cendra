@@ -17,14 +17,17 @@ export function FinalCta() {
               <h2
                 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] tracking-tight text-black max-w-2xl select-none"
                 style={{
-                  fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                  fontFamily:
+                    "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                   fontWeight: 200,
                   lineHeight: 1.15,
                 }}
               >
-                From billions to trillions with <br />
-                confidential onchain finance. Talk to <br />
-                the Walnut team and start building.
+                From billions to trillions with{" "}
+                <br className="hidden xl:block" />
+                confidential onchain finance. Talk to{" "}
+                <br className="hidden xl:block" />
+                the Cendra team and start building.
               </h2>
             </div>
 
@@ -46,17 +49,26 @@ export function FinalCta() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl border border-black/[0.08]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-black">Contact Walnut</h3>
+              <h3 className="text-xl font-bold text-black">Contact Cendra</h3>
               <button
                 type="button"
                 onClick={() => setContactModalOpen(false)}
                 className="rounded-lg p-1 text-black/50 hover:bg-black/5 hover:text-black transition cursor-pointer"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
               </button>
             </div>
             <p className="text-sm text-black/70 mb-5">
-              Building confidential DeFi on Solana or looking to integrate private lending? Get in touch with our protocol engineering team.
+              Building confidential DeFi on Solana or looking to integrate
+              private lending? Get in touch with our protocol engineering team.
             </p>
             <div className="space-y-3">
               <a
@@ -64,8 +76,12 @@ export function FinalCta() {
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Email Us</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">contact@walnut.so</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">
+                    Email Us
+                  </div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">
+                    contact@walnut.so
+                  </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>
@@ -76,8 +92,12 @@ export function FinalCta() {
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Telegram Community</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">@walnutprotocol</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">
+                    Telegram Community
+                  </div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">
+                    @walnutprotocol
+                  </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>

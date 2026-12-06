@@ -38,7 +38,7 @@ export function LandingPage() {
       {/* 9. Final Conversion Banner */}
       <FinalCta />
 
-      {/* 10. Multi-Column Footer + Giant WALNUT Watermark */}
+      {/* 10. Multi-Column Footer + Giant CENDRA Watermark */}
       <Footer />
     </div>
   );

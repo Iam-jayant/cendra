@@ -10,7 +10,7 @@ import {
   ChartIcon,
 } from "./icons.tsx";
 import { PartnerLogo } from "./partner-logo.tsx";
-import { WalnutLogo } from "../brand-logo.tsx";
+import { CendraLogo } from "../brand-logo.tsx";
 import { PROGRAM_ID } from "../../lib/config.ts";
 import { LINKS } from "./links.ts";
 
@@ -56,7 +56,11 @@ const PILLS: PillItem[] = [
     href: LINKS.litepaper,
     glyph: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
   },
-  { label: "Docs", href: LINKS.docs, glyph: "M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4zM8 8h8M8 12h8" },
+  {
+    label: "Docs",
+    href: LINKS.docs,
+    glyph: "M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4zM8 8h8M8 12h8",
+  },
   { label: "Maths", href: LINKS.maths, glyph: "M5 12h14M12 5v14M7 19l10-14" },
   { label: "GitHub", href: LINKS.github, logo: "/logos/github.svg" },
   { label: "X", href: LINKS.x, logo: "/logos/x.svg" },
@@ -77,7 +81,11 @@ const PILLS: PillItem[] = [
     href: LINKS.ambassador,
     glyph: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
   },
-  { label: "Brand kit", href: LINKS.brandKit, glyph: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" },
+  {
+    label: "Brand kit",
+    href: LINKS.brandKit,
+    glyph: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+  },
 ];
 
 function Pill({ item }: { item: PillItem }) {
@@ -176,8 +184,8 @@ export function Footer() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <div className="lg:max-w-[260px]">
               <div className="flex items-center gap-2.5">
-                <WalnutLogo size={32} />
-                <span className="text-lg font-bold text-black">Walnut</span>
+                <CendraLogo size={32} />
+                <span className="text-lg font-bold text-black">Cendra</span>
               </div>
               <p className="mt-4 text-[15px] leading-relaxed text-black/60">
                 Lend and borrow on Solana without showing your balance sheet.
@@ -250,15 +258,13 @@ export function Footer() {
 
           {/* Program ID */}
           <div className="mt-10">
-            <div className="text-[13px] text-black/50 mb-3">
-              Program ID
-            </div>
+            <div className="text-[13px] text-black/50 mb-3">Program ID</div>
             <CopyAddress value={PROGRAM_ID.toBase58()} />
           </div>
 
           {/* Bottom line */}
           <div className="mt-8 mb-8 flex flex-col gap-2 text-[12px] text-black/45 sm:flex-row sm:items-center sm:justify-between select-none">
-            <span>© 2026 Walnut Protocol · Confidential onchain finance</span>
+            <span>© 2026 Cendra Protocol · Confidential onchain finance</span>
             <span>Solana · Arcium MPC. Not financial advice.</span>
           </div>
         </div>
@@ -273,7 +279,7 @@ export function Footer() {
           >
             <defs>
               <linearGradient
-                id="walnutFadeGradient"
+                id="cendraFadeGradient"
                 x1="0%"
                 y1="0%"
                 x2="0%"
@@ -289,7 +295,7 @@ export function Footer() {
               x="50%"
               y="218"
               textAnchor="middle"
-              fill="url(#walnutFadeGradient)"
+              fill="url(#cendraFadeGradient)"
               textLength="1580"
               lengthAdjust="spacingAndGlyphs"
               style={{
@@ -299,7 +305,7 @@ export function Footer() {
                 fontSize: "250px",
               }}
             >
-              WALNUT
+              CENDRA
             </text>
           </svg>
 
@@ -319,7 +325,7 @@ export function Footer() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl border border-black/[0.08]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-black">Contact Walnut</h3>
+              <h3 className="text-xl font-bold text-black">Contact Cendra</h3>
               <button
                 type="button"
                 onClick={() => setContactModalOpen(false)}

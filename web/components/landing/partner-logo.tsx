@@ -32,7 +32,6 @@ export function PartnerLogo({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt={name}

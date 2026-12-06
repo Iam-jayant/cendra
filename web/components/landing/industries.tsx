@@ -2,7 +2,7 @@
 
 import React from "react";
 
-// Minimalist Line Icons matching Walnut & Zama aesthetic
+// Minimalist Line Icons matching Cendra & Zama aesthetic
 function VaultIcon() {
   return (
     <svg
@@ -86,21 +86,24 @@ export function Industries() {
           <h2
             className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] tracking-tight text-black mb-3 select-none"
             style={{
-              fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+              fontFamily:
+                "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
               fontWeight: 200,
               lineHeight: 1.08,
             }}
           >
-            Built for onchain finance where <br />
+            Built for onchain finance where <br className="hidden xl:block" />
             confidentiality isn&apos;t optional
           </h2>
           <p className="max-w-2xl text-[13.5px] sm:text-[14.5px] font-normal leading-relaxed text-black/75">
-            From encrypted collateral to selective compliance — Walnut delivers native privacy to Solana L1, preventing toxic MEV and liquidation hunting.
+            From encrypted collateral to selective compliance — Cendra delivers
+            native privacy to Solana L1, preventing toxic MEV and liquidation
+            hunting.
           </p>
         </div>
 
         {/* 4 Warm Linen Cards (#F2EFEC) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
           {/* Card 1: Confidential Lending & Borrowing */}
           <div className="rounded-[16px] sm:rounded-[18px] bg-[#F2EFEC] p-6 sm:p-7 lg:p-8 min-h-[300px] sm:min-h-[320px] flex flex-col justify-between transition-all duration-200 hover:shadow-xs">
             <div>
@@ -112,7 +115,9 @@ export function Industries() {
                 &amp; Borrowing
               </h3>
               <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-black/60 font-normal">
-                Supply assets to earn private yield or post SOL collateral to borrow without broadcasting loan sizes, leverage, or debt positions.
+                Supply assets to earn private yield or post SOL collateral to
+                borrow without broadcasting loan sizes, leverage, or debt
+                positions.
               </p>
             </div>
           </div>
@@ -128,7 +133,9 @@ export function Industries() {
                 &amp; Health Factors
               </h3>
               <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-black/60 font-normal">
-                Arcium MPC circuits verify account solvency and health ratios in multi-party computation, eliminating predatory liquidation hunting.
+                Arcium MPC circuits verify account solvency and health ratios in
+                multi-party computation, eliminating predatory liquidation
+                hunting.
               </p>
             </div>
           </div>
@@ -144,7 +151,8 @@ export function Industries() {
                 &amp; Private Yield
               </h3>
               <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-black/60 font-normal">
-                Deposit USDC to mint encrypted cUSDC 1:1 and compound onchain yield through curated vaults with balance confidentiality.
+                Deposit USDC to mint encrypted cUSDC 1:1 and compound onchain
+                yield through curated vaults with balance confidentiality.
               </p>
             </div>
           </div>
@@ -160,7 +168,9 @@ export function Industries() {
                 &amp; Viewing Keys
               </h3>
               <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-black/60 font-normal">
-                Generate cryptographic Viewing Keys to selectively disclose positions and audit history to verifiers without making data public.
+                Generate cryptographic Viewing Keys to selectively disclose
+                positions and audit history to verifiers without making data
+                public.
               </p>
             </div>
           </div>

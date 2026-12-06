@@ -4,16 +4,22 @@ import React from "react";
 
 export function HttpsMoment() {
   return (
-    <section id="learn-more-section" className="py-24 md:py-36 bg-[#F5F3EF] border-b border-black/[0.06]">
+    <section
+      id="learn-more-section"
+      className="py-24 md:py-36 bg-[#F5F3EF] border-b border-black/[0.06]"
+    >
       <div className="mx-auto max-w-5xl px-6 text-center md:px-10">
         <div className="inline-block text-xs font-bold uppercase tracking-widest text-black/70 mb-4 bg-[#D8D4CB]/40 px-3 py-1 rounded-full border border-[#D8D4CB]/60">
           The Privacy Paradigm
         </div>
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-black leading-tight mb-8">
-          Walnut is the HTTPS moment for public blockchains
+          Cendra is the HTTPS moment for public blockchains
         </h2>
         <p className="mx-auto max-w-3xl text-lg sm:text-xl font-normal leading-relaxed text-black/70 mb-6">
-          Just as HTTPS unlocked banking, commerce, and enterprise applications on the internet, the Walnut Protocol enables institutions to operate on public blockchains through encrypted, verifiable, and programmable onchain computation with Arcium MPC.
+          Just as HTTPS unlocked banking, commerce, and enterprise applications
+          on the internet, the Cendra Protocol enables institutions to operate
+          on public blockchains through encrypted, verifiable, and programmable
+          onchain computation with Arcium MPC.
         </p>
 
         {/* 3D Flowing Shield Component matching Zama Section 2 */}
@@ -42,7 +48,10 @@ export function HttpsMoment() {
             {/* Ambient radial glow behind shield */}
             <div
               className="absolute inset-0 rounded-full blur-2xl opacity-40 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #D8D4CB 0%, transparent 70%)" }}
+              style={{
+                background:
+                  "radial-gradient(circle, #D8D4CB 0%, transparent 70%)",
+              }}
             />
             {/* 3D Shield Vector Geometry */}
             <svg
@@ -71,7 +80,7 @@ export function HttpsMoment() {
                 stroke="rgba(216, 212, 203, 0.45)"
                 strokeWidth="1.5"
               />
-              {/* Central Walnut Brand Lock Symbol */}
+              {/* Central Cendra Brand Lock Symbol */}
               <circle cx="100" cy="115" r="24" fill="#D8D4CB" />
               <path
                 d="M93 113V107C93 103.134 96.134 100 100 100C103.866 100 107 103.134 107 107V113M90 113H110V127H90V113Z"
@@ -81,7 +90,14 @@ export function HttpsMoment() {
                 strokeLinejoin="round"
               />
               <defs>
-                <linearGradient id="shield-grad" x1="20" y1="15" x2="180" y2="225" gradientUnits="userSpaceOnUse">
+                <linearGradient
+                  id="shield-grad"
+                  x1="20"
+                  y1="15"
+                  x2="180"
+                  y2="225"
+                  gradientUnits="userSpaceOnUse"
+                >
                   <stop stopColor="rgba(255, 255, 255, 0.90)" />
                   <stop offset="0.5" stopColor="rgba(255, 248, 220, 0.70)" />
                   <stop offset="1" stopColor="rgba(216, 212, 203, 0.35)" />
@@ -100,15 +116,21 @@ export function HttpsMoment() {
             </div>
             <div className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#D8D4CB] text-black shadow-lg text-xs sm:text-sm font-bold border border-black/10">
               <span>0x7F</span>
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[9px] text-white">🔒</span>
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[9px] text-white">
+                🔒
+              </span>
             </div>
             <div className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#D8D4CB] text-black shadow-lg text-xs sm:text-sm font-bold border border-black/10">
               <span>0x3A</span>
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[9px] text-white">🔒</span>
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[9px] text-white">
+                🔒
+              </span>
             </div>
             <div className="relative hidden sm:flex h-14 w-14 items-center justify-center rounded-full bg-[#D8D4CB] text-black shadow-lg text-sm font-bold border border-black/10">
               <span>0xE2</span>
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[9px] text-white">🔒</span>
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[9px] text-white">
+                🔒
+              </span>
             </div>
           </div>
         </div>

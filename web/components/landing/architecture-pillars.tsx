@@ -20,7 +20,7 @@ export function ArchitecturePillars() {
       {/* Standard 75px side margins */}
       <div className="w-full px-4 sm:px-8 lg:px-[75px]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
-          {/* Left Card: Luminous Warm Yellow Atmosphere with WALNUT | Solana Brand Lockup */}
+          {/* Left Card: Luminous Warm Yellow Atmosphere with CENDRA | Solana Brand Lockup */}
           <div
             className="group relative overflow-hidden rounded-[18px] sm:rounded-[22px] min-h-[340px] sm:min-h-[380px] lg:min-h-[410px] flex items-center justify-center p-8 sm:p-12 border border-black/[0.04] shadow-xs transition-all duration-300 hover:shadow-md"
             style={{
@@ -36,14 +36,15 @@ export function ArchitecturePillars() {
             <div
               className="pointer-events-none absolute inset-0 opacity-60"
               style={{
-                background: "radial-gradient(ellipse 60% 60% at 75% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 70%)",
+                background:
+                  "radial-gradient(ellipse 60% 60% at 75% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 70%)",
               }}
             />
 
             {/* Centered Brand Lockup */}
             <div className="relative z-10 flex items-center gap-5 sm:gap-6 select-none transition-transform duration-300 group-hover:scale-[1.02]">
               <span className="text-2xl sm:text-3xl font-black tracking-wider text-black font-sans">
-                WALNUT
+                CENDRA
               </span>
               <div className="h-8 w-px bg-black/25" />
               <div className="flex items-center gap-3">
@@ -61,16 +62,21 @@ export function ArchitecturePillars() {
               <h3
                 className="text-2xl sm:text-3xl lg:text-[34px] tracking-tight text-black mb-4 select-none"
                 style={{
-                  fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                  fontFamily:
+                    "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                   fontWeight: 200,
                   lineHeight: 1.15,
                 }}
               >
-                Solana – Confidentiality Meets <br />
+                Solana – Confidentiality Meets{" "}
+                <br className="hidden xl:block" />
                 DeFi Lending
               </h3>
               <p className="text-xs sm:text-[13px] leading-relaxed text-black/75 max-w-lg mt-4">
-                Walnut brings native confidential positions and private liquidity to Solana. Supply USDC to earn yield, post SOL collateral, and borrow with balances, health factors, and liquidation thresholds encrypted onchain via Arcium MPC.
+                Cendra brings native confidential positions and private
+                liquidity to Solana. Supply USDC to earn yield, post SOL
+                collateral, and borrow with balances, health factors, and
+                liquidation thresholds encrypted onchain via Arcium MPC.
               </p>
             </div>
 

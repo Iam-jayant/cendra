@@ -15,11 +15,11 @@ import {
   SdkIcon,
 } from "./icons.tsx";
 import { PartnerLogo } from "./partner-logo.tsx";
-import { WalnutLockup } from "../brand-logo.tsx";
+import { CendraLockup } from "../brand-logo.tsx";
 
 const APP_HREF = "/app";
 
-const GITHUB_HREF = "https://github.com/Iam-jayant/walnut-solana";
+const GITHUB_HREF = "https://github.com/Iam-jayant/cendra";
 
 interface NavLeaf {
   label: string;
@@ -50,23 +50,58 @@ const NAV: ReadonlyArray<NavEntry> = [
       {
         title: "Confidential tokens",
         items: [
-          { label: "Shield", desc: "Wrap SOL and USDC into encrypted tokens", href: APP_HREF, icon: <ShieldIcon /> },
-          { label: "Unshield", desc: "Withdraw back to your public wallet", href: APP_HREF, icon: <UnshieldIcon /> },
+          {
+            label: "Shield",
+            desc: "Wrap SOL and USDC into encrypted tokens",
+            href: APP_HREF,
+            icon: <ShieldIcon />,
+          },
+          {
+            label: "Unshield",
+            desc: "Withdraw back to your public wallet",
+            href: APP_HREF,
+            icon: <UnshieldIcon />,
+          },
         ],
       },
       {
         title: "Lending",
         items: [
-          { label: "Collateral", desc: "Add or withdraw private collateral", href: APP_HREF, icon: <LayersIcon /> },
-          { label: "Borrow & Repay", desc: "Private debt, checked by MPC", href: APP_HREF, icon: <BorrowIcon /> },
-          { label: "Supply & Earn", desc: "Earn yield on supplied USDC", href: APP_HREF, icon: <EarnIcon /> },
+          {
+            label: "Collateral",
+            desc: "Add or withdraw private collateral",
+            href: APP_HREF,
+            icon: <LayersIcon />,
+          },
+          {
+            label: "Borrow & Repay",
+            desc: "Private debt, checked by MPC",
+            href: APP_HREF,
+            icon: <BorrowIcon />,
+          },
+          {
+            label: "Supply & Earn",
+            desc: "Earn yield on supplied USDC",
+            href: APP_HREF,
+            icon: <EarnIcon />,
+          },
         ],
       },
       {
         title: "Monitor",
         items: [
-          { label: "Liquidations", desc: "Health checks and liquidations", href: APP_HREF, icon: <VaultIcon /> },
-          { label: "Activity", desc: "Live status of your operations", href: APP_HREF, icon: <TokensIcon /> },
+          {
+            label: "Liquidations",
+            desc: "Health checks and liquidations",
+            href: APP_HREF,
+            icon: <VaultIcon />,
+          },
+          {
+            label: "Activity",
+            desc: "Live status of your operations",
+            href: APP_HREF,
+            icon: <TokensIcon />,
+          },
         ],
       },
     ],
@@ -82,15 +117,38 @@ const NAV: ReadonlyArray<NavEntry> = [
       {
         title: "Build",
         items: [
-          { label: "TypeScript SDK", desc: "Client code and examples", href: "#developers", icon: <SdkIcon /> },
-          { label: "GitHub", desc: "Source code and issues", href: GITHUB_HREF, logo: "/logos/github.svg", external: true },
+          {
+            label: "TypeScript SDK",
+            desc: "Client code and examples",
+            href: "#developers",
+            icon: <SdkIcon />,
+          },
+          {
+            label: "GitHub",
+            desc: "Source code and issues",
+            href: GITHUB_HREF,
+            logo: "/logos/github.svg",
+            external: true,
+          },
         ],
       },
       {
         title: "Powered by",
         items: [
-          { label: "Arcium", desc: "Multi-party computation", href: "https://arcium.com", logo: "/logos/arcium.png", external: true },
-          { label: "Pyth Network", desc: "SOL/USD price oracle", href: "https://pyth.network", logo: "/logos/pyth.png", external: true },
+          {
+            label: "Arcium",
+            desc: "Multi-party computation",
+            href: "https://arcium.com",
+            logo: "/logos/arcium.png",
+            external: true,
+          },
+          {
+            label: "Pyth Network",
+            desc: "SOL/USD price oracle",
+            href: "https://pyth.network",
+            logo: "/logos/pyth.png",
+            external: true,
+          },
         ],
       },
     ],
@@ -102,23 +160,52 @@ const NAV: ReadonlyArray<NavEntry> = [
     width: "w-[300px]",
     columns: [
       {
-        title: "Follow Walnut",
+        title: "Follow Cendra",
         items: [
-          { label: "X / Twitter", desc: "News and updates", href: "https://x.com/walnut_solana", logo: "/logos/x.svg", external: true },
-          { label: "Telegram", desc: "Chat with the team", href: "https://t.me/walnutprotocol", logo: "/logos/telegram.svg", external: true },
-          { label: "GitHub", desc: "Star and contribute", href: GITHUB_HREF, logo: "/logos/github.svg", external: true },
+          {
+            label: "X / Twitter",
+            desc: "News and updates",
+            href: "https://x.com/walnut_solana",
+            logo: "/logos/x.svg",
+            external: true,
+          },
+          {
+            label: "Telegram",
+            desc: "Chat with the team",
+            href: "https://t.me/walnutprotocol",
+            logo: "/logos/telegram.svg",
+            external: true,
+          },
+          {
+            label: "GitHub",
+            desc: "Star and contribute",
+            href: GITHUB_HREF,
+            logo: "/logos/github.svg",
+            external: true,
+          },
         ],
       },
     ],
   },
 ];
 
-function NavLeafLink({ item, onNavigate }: { item: NavLeaf; onNavigate: () => void }) {
+function NavLeafLink({
+  item,
+  onNavigate,
+}: {
+  item: NavLeaf;
+  onNavigate: () => void;
+}) {
   const inner = (
     <>
       {item.logo ? (
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-black/[0.08] bg-white">
-          <PartnerLogo src={item.logo} name={item.label} size={18} className="rounded-[4px]" />
+          <PartnerLogo
+            src={item.logo}
+            name={item.label}
+            size={18}
+            className="rounded-[4px]"
+          />
         </span>
       ) : (
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#D8D4CB] shadow-xs transition-transform group-hover:scale-105">
@@ -128,19 +215,30 @@ function NavLeafLink({ item, onNavigate }: { item: NavLeaf; onNavigate: () => vo
       <span className="min-w-0">
         <span className="flex items-center gap-1 text-[14px] font-medium text-black">
           {item.label}
-          {item.external ? <span className="text-[12px] text-black/50">↗</span> : null}
+          {item.external ? (
+            <span className="text-[12px] text-black/50">↗</span>
+          ) : null}
         </span>
         {item.desc ? (
-          <span className="mt-0.5 block text-[12px] leading-snug text-black/50">{item.desc}</span>
+          <span className="mt-0.5 block text-[12px] leading-snug text-black/50">
+            {item.desc}
+          </span>
         ) : null}
       </span>
     </>
   );
-  const cls = "group flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-black/[0.04]";
+  const cls =
+    "group flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-black/[0.04]";
 
   if (item.external) {
     return (
-      <a href={item.href} target="_blank" rel="noreferrer" onClick={onNavigate} className={cls}>
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noreferrer"
+        onClick={onNavigate}
+        className={cls}
+      >
         {inner}
       </a>
     );
@@ -164,6 +262,21 @@ export function Navbar() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const pointerType = useRef("");
+
+  // Mouse users open menus by hovering. The short delay on leaving lets the
+  // pointer cross the gap between the button and its panel.
+  const hoverOpen = (name: string) => {
+    clearTimeout(closeTimer.current);
+    setDropdownOpen(name);
+  };
+  const hoverClose = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setDropdownOpen(null), 160);
+  };
+
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -196,34 +309,60 @@ export function Navbar() {
         ref={navRef}
         className="relative z-40 w-full bg-transparent transition-all"
       >
-        <div className="flex h-[56px] w-full items-center justify-between px-0">
-          {/* Left: Text Logo (WALNUT) matching ZAMA typography */}
+        <div className="flex h-[54px] sm:h-[66px] w-full items-center justify-between px-0">
+          {/* Left: Text Logo (CENDRA) matching ZAMA typography */}
           <div className="flex items-center">
             <Link
               href="/"
               className="hover:opacity-85 transition select-none"
-              aria-label="Walnut home"
+              aria-label="Cendra home"
             >
-              <WalnutLockup size={28} />
+              <span className="flex sm:hidden">
+                <CendraLockup size={26} />
+              </span>
+              <span className="hidden sm:flex">
+                <CendraLockup size={32} />
+              </span>
             </Link>
           </div>
 
           {/* Center: Navigation (desktop) */}
-          <nav className="hidden lg:flex items-center gap-7 text-[13.5px] font-normal text-black" aria-label="Main">
+          <nav
+            className="hidden lg:flex items-center gap-4 xl:gap-8 text-[15px] xl:text-[16px] font-normal text-black"
+            aria-label="Main"
+          >
             {NAV.map((entry) =>
               entry.kind === "link" ? (
                 <a
                   key={entry.label}
                   href={entry.href}
+                  onPointerEnter={() => setDropdownOpen(null)}
                   className="py-2 text-black transition hover:text-black/70"
                 >
                   {entry.label}
                 </a>
               ) : (
-                <div key={entry.id}>
+                <div
+                  key={entry.id}
+                  onPointerEnter={(e) =>
+                    e.pointerType === "mouse" && hoverOpen(entry.id)
+                  }
+                  onPointerLeave={(e) =>
+                    e.pointerType === "mouse" && hoverClose()
+                  }
+                >
                   <button
                     type="button"
-                    onClick={() => toggleDropdown(entry.id)}
+                    onPointerDown={(e) => {
+                      pointerType.current = e.pointerType;
+                    }}
+                    onClick={(e) => {
+                      // A mouse click must not close what hovering just opened.
+                      // Touch and keyboard still toggle.
+                      if (e.detail > 0 && pointerType.current === "mouse")
+                        hoverOpen(entry.id);
+                      else toggleDropdown(entry.id);
+                    }}
                     aria-expanded={dropdownOpen === entry.id}
                     aria-haspopup="true"
                     className="flex cursor-pointer items-center gap-1 py-2 font-normal text-black transition hover:text-black/70"
@@ -242,7 +381,9 @@ export function Navbar() {
                     >
                       <div
                         className="grid gap-x-6 gap-y-4"
-                        style={{ gridTemplateColumns: `repeat(${entry.columns.length}, minmax(0, 1fr))` }}
+                        style={{
+                          gridTemplateColumns: `repeat(${entry.columns.length}, minmax(0, 1fr))`,
+                        }}
                       >
                         {entry.columns.map((col) => (
                           <div key={col.title}>
@@ -273,16 +414,16 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setContactModalOpen(true)}
-              className="inline-flex items-center justify-center rounded-[6px] border border-black/15 bg-transparent px-4 py-2 text-[13px] font-medium text-black transition hover:bg-black/[0.05] cursor-pointer"
+              className="inline-flex items-center justify-center rounded-[8px] border border-black/15 bg-transparent px-4 xl:px-5 py-2.5 text-[15px] font-medium text-black transition hover:bg-black/[0.05] cursor-pointer"
             >
               Contact us
             </button>
             <Link
               href={APP_HREF}
-              className="inline-flex items-center justify-center gap-1 rounded-[6px] bg-[#111111] hover:bg-[#2B2B2B] px-4 py-2 text-[13px] font-medium text-white transition cursor-pointer shadow-2xs"
+              className="inline-flex items-center justify-center gap-1 rounded-[8px] bg-[#111111] hover:bg-[#2B2B2B] px-4 xl:px-5 py-2.5 text-[15px] font-medium text-white transition cursor-pointer shadow-2xs"
             >
               <span>Launch App</span>
-              <span className="text-[12px] font-normal">↗</span>
+              <span className="text-[14px] font-normal">↗</span>
             </Link>
           </div>
 
@@ -290,20 +431,36 @@ export function Navbar() {
           <div className="flex lg:hidden items-center gap-2">
             <Link
               href={APP_HREF}
-              className="inline-flex items-center justify-center rounded-[6px] bg-[#111111] px-3.5 py-1.5 text-[13px] font-semibold text-white"
+              className="hidden sm:inline-flex items-center justify-center rounded-[6px] bg-[#111111] px-4 py-2 text-[15px] font-normal text-white"
             >
               App ↗
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-black hover:opacity-75 transition"
+              className="-mr-2 p-2 text-black hover:opacity-75 transition"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                <svg
+                  className="w-6 h-6 sm:w-7 sm:h-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
               ) : (
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                <svg
+                  className="w-6 h-6 sm:w-7 sm:h-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
               )}
             </button>
           </div>
@@ -319,23 +476,25 @@ export function Navbar() {
                     key={entry.label}
                     href={entry.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-1 font-semibold"
+                    className="py-1 font-normal"
                   >
                     {entry.label}
                   </a>
                 ) : (
                   <div key={entry.id}>
-                    <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-black/45">
+                    <div className="mb-1.5 text-[11px] font-normal uppercase tracking-wider text-black/45">
                       {entry.label}
                     </div>
                     <div className="flex flex-col">
-                      {entry.columns.flatMap((col) => col.items).map((item) => (
-                        <NavLeafLink
-                          key={`${entry.id}-${item.label}`}
-                          item={item}
-                          onNavigate={() => setMobileMenuOpen(false)}
-                        />
-                      ))}
+                      {entry.columns
+                        .flatMap((col) => col.items)
+                        .map((item) => (
+                          <NavLeafLink
+                            key={`${entry.id}-${item.label}`}
+                            item={item}
+                            onNavigate={() => setMobileMenuOpen(false)}
+                          />
+                        ))}
                     </div>
                   </div>
                 ),
@@ -344,14 +503,17 @@ export function Navbar() {
             <div className="pt-3 border-t border-black/[0.08] flex gap-3">
               <button
                 type="button"
-                onClick={() => { setMobileMenuOpen(false); setContactModalOpen(true); }}
-                className="w-1/2 rounded-[6px] border border-black/15 py-2.5 text-center text-xs font-semibold text-black"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setContactModalOpen(true);
+                }}
+                className="w-1/2 rounded-[6px] border border-black/15 py-2.5 text-center text-[13px] font-normal text-black"
               >
                 Contact us
               </button>
               <Link
                 href={APP_HREF}
-                className="w-1/2 rounded-[6px] bg-[#111111] py-2.5 text-center text-xs font-semibold text-white flex items-center justify-center gap-1"
+                className="w-1/2 rounded-[6px] bg-[#111111] py-2.5 text-center text-[13px] font-normal text-white flex items-center justify-center gap-1"
               >
                 Launch App ↗
               </Link>
@@ -365,17 +527,26 @@ export function Navbar() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl border border-black/[0.08]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-black">Contact Walnut</h3>
+              <h3 className="text-xl font-bold text-black">Contact Cendra</h3>
               <button
                 type="button"
                 onClick={() => setContactModalOpen(false)}
                 className="rounded-lg p-1 text-black/50 hover:bg-black/5 hover:text-black transition cursor-pointer"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
               </button>
             </div>
             <p className="text-sm text-black/70 mb-5">
-              Building confidential DeFi on Solana or looking to integrate private lending? Get in touch with our protocol engineering team.
+              Building confidential DeFi on Solana or looking to integrate
+              private lending? Get in touch with our protocol engineering team.
             </p>
             <div className="space-y-3">
               <a
@@ -383,8 +554,12 @@ export function Navbar() {
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Email Us</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">contact@walnut.so</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">
+                    Email Us
+                  </div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">
+                    contact@walnut.so
+                  </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>
@@ -395,8 +570,12 @@ export function Navbar() {
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">Telegram Community</div>
-                  <div className="text-sm font-semibold text-black group-hover:text-black">@walnutprotocol</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-black/50">
+                    Telegram Community
+                  </div>
+                  <div className="text-sm font-semibold text-black group-hover:text-black">
+                    @walnutprotocol
+                  </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>

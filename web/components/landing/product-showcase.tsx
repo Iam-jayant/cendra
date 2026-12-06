@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { TokenLogo, WalnutMark } from "../token-logo.tsx";
+import { TokenLogo, CendraMark } from "../token-logo.tsx";
 
 const APP_HREF = "/app";
 
@@ -19,17 +19,25 @@ function CSolLogo({ className = "w-4 h-4" }: { className?: string }) {
   return <TokenLogo symbol="cSOL" size={20} className={className} />;
 }
 
-function WalnutEmblem({ className = "w-6 h-6" }: { className?: string }) {
+function CendraEmblem({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <span className={`inline-flex ${className}`}>
-      <WalnutMark size={28} />
+      <CendraMark size={28} />
     </span>
   );
 }
 
 function ShieldBadgeIcon() {
   return (
-    <svg className="w-3.5 h-3.5 text-black/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-3.5 h-3.5 text-black/80"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
     </svg>
   );
@@ -37,7 +45,15 @@ function ShieldBadgeIcon() {
 
 function CheckmarkIcon() {
   return (
-    <svg className="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-3.5 h-3.5 text-emerald-600"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polyline points="20 6 9 17 4 12" />
     </svg>
   );
@@ -52,7 +68,7 @@ export function ProductShowcase() {
     <section id="products" className="py-10 sm:py-16 bg-[#F5F3EF]">
       {/* Outer Section Card: 75px side padding, soft rounded corners, warm yellow atmospheric glow on the right */}
       <div className="w-full px-4 sm:px-8 lg:px-[75px]">
-        <div className="relative overflow-hidden rounded-[12px] sm:rounded-[14px] border border-black/[0.06] bg-[#fafafa] py-16 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-14 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
+        <div className="relative overflow-hidden rounded-[12px] sm:rounded-[14px] border border-black/[0.06] bg-[#fafafa] py-12 sm:py-20 lg:py-24 px-4 sm:px-10 lg:px-6 xl:px-14 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
           {/* Subtle luminous warm yellow glow blooming from the top-right / right edge */}
           <div
             className="pointer-events-none absolute inset-0 z-0"
@@ -71,7 +87,8 @@ export function ProductShowcase() {
             <h2
               className="text-3xl sm:text-4xl lg:text-[46px] tracking-tight text-black mb-3 select-none"
               style={{
-                fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                fontFamily:
+                  "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                 fontWeight: 200,
                 lineHeight: 1.1,
               }}
@@ -84,9 +101,9 @@ export function ProductShowcase() {
           </div>
 
           {/* 3 Interactive Mockup Cards Grid matching Zama Section with Hover Motion */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7">
+          <div className="relative z-10 mx-auto grid max-w-md grid-cols-1 gap-6 sm:gap-7 lg:max-w-none lg:grid-cols-3">
             {/* Card 1: Shield */}
-            <div className="group rounded-[10px] bg-white p-6 sm:p-7 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(0,0,0,0.10)] hover:border-black/[0.08] cursor-pointer">
+            <div className="group rounded-[10px] bg-white p-6 sm:p-7 lg:p-4 xl:p-7 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(0,0,0,0.10)] hover:border-black/[0.08] cursor-pointer">
               <div>
                 {/* Embedded UI Mockup Box */}
                 <div className="rounded-[8px] bg-[#EDEDEB] p-4 sm:p-5 mb-6 relative flex flex-col justify-between min-h-[305px] border border-black/[0.03]">
@@ -136,7 +153,8 @@ export function ProductShowcase() {
                         linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.25) 100%),
                         linear-gradient(90deg, #050505 0%, #161616 16%, #282828 50%, #161616 84%, #050505 100%)
                       `,
-                      boxShadow: "0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.5)",
+                      boxShadow:
+                        "0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.5)",
                     }}
                   >
                     <span className="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
@@ -151,25 +169,29 @@ export function ProductShowcase() {
                   className="inline-flex items-center gap-1 text-[10.5px] font-medium tracking-[0.08em] uppercase text-[#8C8880] mb-2 hover:text-[#6B675F] transition"
                 >
                   <span>CONFIDENTIAL TOKENS</span>
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
                 </Link>
                 <h3
                   className="text-2xl sm:text-[26px] font-light text-black mb-2 tracking-tight select-none"
                   style={{
-                    fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                    fontFamily:
+                      "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                     fontWeight: 200,
                   }}
                 >
                   Shield
                 </h3>
                 <p className="text-[13px] sm:text-[13.5px] leading-[1.55] text-[#555] font-normal">
-                  Deposit USDC into the official cUSDC contract and receive cUSDC 1:1. Your balance is encrypted from that point on.
+                  Deposit USDC into the official cUSDC contract and receive
+                  cUSDC 1:1. Your balance is encrypted from that point on.
                 </p>
               </div>
             </div>
 
             {/* Card 2: Earn */}
-            <div className="group rounded-[10px] bg-white p-6 sm:p-7 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(0,0,0,0.10)] hover:border-black/[0.08] cursor-pointer">
+            <div className="group rounded-[10px] bg-white p-6 sm:p-7 lg:p-4 xl:p-7 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(0,0,0,0.10)] hover:border-black/[0.08] cursor-pointer">
               <div>
                 {/* Embedded UI Mockup Box */}
                 <div className="rounded-[8px] bg-[#EDEDEB] p-4 sm:p-5 mb-6 relative flex flex-col justify-between min-h-[305px] border border-black/[0.03]">
@@ -192,13 +214,13 @@ export function ProductShowcase() {
 
                   {/* Vault badge card */}
                   <div className="rounded-[8px] bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.03)] border border-black/[0.02] flex items-center gap-2.5 mt-2.5">
-                    <WalnutEmblem className="w-7 h-7 shrink-0" />
+                    <CendraEmblem className="w-7 h-7 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-black leading-tight">
-                        Walnut Confidential Prime USDC
+                        Cendra Confidential Prime USDC
                       </div>
                       <div className="text-[10px] text-black/50">
-                        Curated by Walnut Protocol
+                        Curated by Cendra Protocol
                       </div>
                     </div>
                   </div>
@@ -214,7 +236,8 @@ export function ProductShowcase() {
                         linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.25) 100%),
                         linear-gradient(90deg, #050505 0%, #161616 16%, #282828 50%, #161616 84%, #050505 100%)
                       `,
-                      boxShadow: "0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.5)",
+                      boxShadow:
+                        "0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.5)",
                     }}
                   >
                     <span className="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
@@ -229,12 +252,15 @@ export function ProductShowcase() {
                   className="inline-flex items-center gap-1 text-[10.5px] font-medium tracking-[0.08em] uppercase text-[#8C8880] mb-2 hover:text-[#6B675F] transition"
                 >
                   <span>CONFIDENTIAL VAULTS</span>
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
                 </Link>
                 <h3
                   className="text-2xl sm:text-[26px] font-light text-black mb-2 tracking-tight select-none"
                   style={{
-                    fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                    fontFamily:
+                      "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                     fontWeight: 200,
                   }}
                 >
@@ -247,7 +273,7 @@ export function ProductShowcase() {
             </div>
 
             {/* Card 3: Swap */}
-            <div className="group rounded-[10px] bg-white p-6 sm:p-7 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(0,0,0,0.10)] hover:border-black/[0.08] cursor-pointer">
+            <div className="group rounded-[10px] bg-white p-6 sm:p-7 lg:p-4 xl:p-7 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(0,0,0,0.10)] hover:border-black/[0.08] cursor-pointer">
               <div>
                 {/* Embedded UI Mockup Box */}
                 <div className="rounded-[8px] bg-[#EDEDEB] p-4 sm:p-5 mb-6 relative flex flex-col justify-between min-h-[305px] border border-black/[0.03]">
@@ -293,7 +319,8 @@ export function ProductShowcase() {
                         linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.25) 100%),
                         linear-gradient(90deg, #050505 0%, #161616 16%, #282828 50%, #161616 84%, #050505 100%)
                       `,
-                      boxShadow: "0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.5)",
+                      boxShadow:
+                        "0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.5)",
                     }}
                   >
                     <span className="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
@@ -308,19 +335,23 @@ export function ProductShowcase() {
                   className="inline-flex items-center gap-1 text-[10.5px] font-medium tracking-[0.08em] uppercase text-[#8C8880] mb-2 hover:text-[#6B675F] transition"
                 >
                   <span>CONFIDENTIAL SWAPS</span>
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
                 </Link>
                 <h3
                   className="text-2xl sm:text-[26px] font-light text-black mb-2 tracking-tight select-none"
                   style={{
-                    fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+                    fontFamily:
+                      "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
                     fontWeight: 200,
                   }}
                 >
                   Swap
                 </h3>
                 <p className="text-[13px] sm:text-[13.5px] leading-[1.55] text-[#555] font-normal">
-                  Trade confidentially at any size, with your amount, direction, and price limit encrypted.
+                  Trade confidentially at any size, with your amount, direction,
+                  and price limit encrypted.
                 </p>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-const DOCS_HREF = "https://github.com/Iam-jayant/walnut-solana";
+const DOCS_HREF = "https://github.com/Iam-jayant/cendra";
 
 export function CodeTerminal() {
   const [activeTab, setActiveTab] = useState<"ts" | "sol">("ts");
@@ -22,7 +22,8 @@ export function CodeTerminal() {
       <div
         className="pointer-events-none absolute -top-24 left-1/4 h-[350px] w-[500px] -translate-x-1/2 rounded-full opacity-30 blur-[120px]"
         style={{
-          background: "radial-gradient(circle, #D8D4CB 0%, rgba(216, 212, 203, 0.4) 60%, transparent 100%)",
+          background:
+            "radial-gradient(circle, #D8D4CB 0%, rgba(216, 212, 203, 0.4) 60%, transparent 100%)",
         }}
       />
 
@@ -32,7 +33,8 @@ export function CodeTerminal() {
           <h2
             className="text-3xl sm:text-4xl lg:text-[46px] tracking-tight leading-[1.12] mb-4 select-none"
             style={{
-              fontFamily: "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
+              fontFamily:
+                "var(--font-telegraf), ui-sans-serif, system-ui, sans-serif",
               fontWeight: 200,
             }}
           >
@@ -43,7 +45,8 @@ export function CodeTerminal() {
             <span className="text-white">few lines of code</span>
           </h2>
           <p className="text-xs sm:text-[14px] text-white/60 max-w-lg mx-auto leading-relaxed font-normal">
-            Whether you&apos;re building confidential apps or integrating confidential lending, start with our SDK and docs.
+            Whether you&apos;re building confidential apps or integrating
+            confidential lending, start with our SDK and docs.
           </p>
         </div>
 
@@ -53,7 +56,9 @@ export function CodeTerminal() {
           <div className="flex items-center justify-between px-5 sm:px-7 py-3.5 border-b border-white/[0.06] bg-[#18181A]/90 select-none">
             <div className="flex items-center gap-3">
               <span className="text-xs sm:text-[13px] font-sans font-medium text-white/85">
-                {activeTab === "ts" ? "TypeScript SDK — Confidential Lending" : "Rust Anchor — Program State Transition"}
+                {activeTab === "ts"
+                  ? "TypeScript SDK — Confidential Lending"
+                  : "Rust Anchor — Program State Transition"}
               </span>
               <div className="h-3 w-px bg-white/20 hidden sm:block" />
               <div className="flex items-center gap-1 bg-white/[0.04] p-0.5 rounded-[6px] border border-white/[0.06]">
@@ -61,7 +66,9 @@ export function CodeTerminal() {
                   type="button"
                   onClick={() => setActiveTab("ts")}
                   className={`text-[11px] px-2.5 py-0.5 rounded-[4px] font-medium transition cursor-pointer ${
-                    activeTab === "ts" ? "bg-white/15 text-white" : "text-white/40 hover:text-white/70"
+                    activeTab === "ts"
+                      ? "bg-white/15 text-white"
+                      : "text-white/40 hover:text-white/70"
                   }`}
                 >
                   TS
@@ -70,7 +77,9 @@ export function CodeTerminal() {
                   type="button"
                   onClick={() => setActiveTab("sol")}
                   className={`text-[11px] px-2.5 py-0.5 rounded-[4px] font-medium transition cursor-pointer ${
-                    activeTab === "sol" ? "bg-white/15 text-white" : "text-white/40 hover:text-white/70"
+                    activeTab === "sol"
+                      ? "bg-white/15 text-white"
+                      : "text-white/40 hover:text-white/70"
                   }`}
                 >
                   Rust
@@ -95,151 +104,316 @@ export function CodeTerminal() {
             {activeTab === "ts" ? (
               <div className="table w-full">
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px] w-8">1</span>
-                  <span className="table-cell text-[#6B7280]">// Confidential lending on Solana via Arcium MPC</span>
-                </div>
-                <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">2</span>
-                  <span className="table-cell">
-                    <span className="text-[#FF7B72]">import</span> <span className="text-[#E6EDF3]">{'{'}</span> <span className="text-[#79C0FF]">WalnutClient</span> <span className="text-[#E6EDF3]">{'}'}</span> <span className="text-[#FF7B72]">from</span> <span className="text-[#7EE787]">&quot;@walnut/sdk&quot;</span><span className="text-[#E6EDF3]">;</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px] w-8">
+                    1
+                  </span>
+                  <span className="table-cell text-[#6B7280]">
+                    // Confidential lending on Solana via Arcium MPC
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">3</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    2
+                  </span>
                   <span className="table-cell">
-                    <span className="text-[#FF7B72]">import</span> <span className="text-[#E6EDF3]">{'{'}</span> <span className="text-[#79C0FF]">Connection</span><span className="text-[#E6EDF3]">,</span> <span className="text-[#79C0FF]">PublicKey</span> <span className="text-[#E6EDF3]">{'}'}</span> <span className="text-[#FF7B72]">from</span> <span className="text-[#7EE787]">&quot;@solana/web3.js&quot;</span><span className="text-[#E6EDF3]">;</span>
+                    <span className="text-[#FF7B72]">import</span>{" "}
+                    <span className="text-[#E6EDF3]">{"{"}</span>{" "}
+                    <span className="text-[#79C0FF]">CendraClient</span>{" "}
+                    <span className="text-[#E6EDF3]">{"}"}</span>{" "}
+                    <span className="text-[#FF7B72]">from</span>{" "}
+                    <span className="text-[#7EE787]">
+                      &quot;@cendra/sdk&quot;
+                    </span>
+                    <span className="text-[#E6EDF3]">;</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">4</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    3
+                  </span>
+                  <span className="table-cell">
+                    <span className="text-[#FF7B72]">import</span>{" "}
+                    <span className="text-[#E6EDF3]">{"{"}</span>{" "}
+                    <span className="text-[#79C0FF]">Connection</span>
+                    <span className="text-[#E6EDF3]">,</span>{" "}
+                    <span className="text-[#79C0FF]">PublicKey</span>{" "}
+                    <span className="text-[#E6EDF3]">{"}"}</span>{" "}
+                    <span className="text-[#FF7B72]">from</span>{" "}
+                    <span className="text-[#7EE787]">
+                      &quot;@solana/web3.js&quot;
+                    </span>
+                    <span className="text-[#E6EDF3]">;</span>
+                  </span>
+                </div>
+                <div className="table-row">
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    4
+                  </span>
                   <span className="table-cell text-transparent">&nbsp;</span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">5</span>
-                  <span className="table-cell text-[#6B7280]">// Initialize Walnut client on Solana Mainnet</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    5
+                  </span>
+                  <span className="table-cell text-[#6B7280]">
+                    // Initialize Cendra client on Solana Mainnet
+                  </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">6</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    6
+                  </span>
                   <span className="table-cell">
-                    <span className="text-[#FF7B72]">const</span> <span className="text-[#E6EDF3]">client</span> <span className="text-[#FF7B72]">=</span> <span className="text-[#FF7B72]">new</span> <span className="text-[#79C0FF]">WalnutClient</span><span className="text-[#E6EDF3]">({'{'}</span>
+                    <span className="text-[#FF7B72]">const</span>{" "}
+                    <span className="text-[#E6EDF3]">client</span>{" "}
+                    <span className="text-[#FF7B72]">=</span>{" "}
+                    <span className="text-[#FF7B72]">new</span>{" "}
+                    <span className="text-[#79C0FF]">CendraClient</span>
+                    <span className="text-[#E6EDF3]">({"{"}</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">7</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    7
+                  </span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">connection</span><span className="text-[#FF7B72]">:</span> <span className="text-[#FF7B72]">new</span> <span className="text-[#79C0FF]">Connection</span><span className="text-[#E6EDF3]">(</span><span className="text-[#7EE787]">&quot;https://api.mainnet-beta.solana.com&quot;</span><span className="text-[#E6EDF3]">),</span>
+                    <span className="text-[#E6EDF3]">connection</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#FF7B72]">new</span>{" "}
+                    <span className="text-[#79C0FF]">Connection</span>
+                    <span className="text-[#E6EDF3]">(</span>
+                    <span className="text-[#7EE787]">
+                      &quot;https://api.mainnet-beta.solana.com&quot;
+                    </span>
+                    <span className="text-[#E6EDF3]">),</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">8</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    8
+                  </span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">programId</span><span className="text-[#FF7B72]">:</span> <span className="text-[#FF7B72]">new</span> <span className="text-[#79C0FF]">PublicKey</span><span className="text-[#E6EDF3]">(</span><span className="text-[#7EE787]">&quot;5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea&quot;</span><span className="text-[#E6EDF3]">),</span>
+                    <span className="text-[#E6EDF3]">programId</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#FF7B72]">new</span>{" "}
+                    <span className="text-[#79C0FF]">PublicKey</span>
+                    <span className="text-[#E6EDF3]">(</span>
+                    <span className="text-[#7EE787]">
+                      &quot;5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea&quot;
+                    </span>
+                    <span className="text-[#E6EDF3]">),</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">9</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    9
+                  </span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">clusterOffset</span><span className="text-[#FF7B72]">:</span> <span className="text-[#79C0FF]">2026</span><span className="text-[#E6EDF3]">,</span>
+                    <span className="text-[#E6EDF3]">clusterOffset</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#79C0FF]">2026</span>
+                    <span className="text-[#E6EDF3]">,</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">10</span>
-                  <span className="table-cell"><span className="text-[#E6EDF3]">{'}'});</span></span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    10
+                  </span>
+                  <span className="table-cell">
+                    <span className="text-[#E6EDF3]">{"}"});</span>
+                  </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">11</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    11
+                  </span>
                   <span className="table-cell text-transparent">&nbsp;</span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">12</span>
-                  <span className="table-cell text-[#6B7280]">// Supply 1,000 USDC confidentially into the lending pool</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    12
+                  </span>
+                  <span className="table-cell text-[#6B7280]">
+                    // Supply 1,000 USDC confidentially into the lending pool
+                  </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">13</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    13
+                  </span>
                   <span className="table-cell">
-                    <span className="text-[#FF7B72]">const</span> <span className="text-[#E6EDF3]">{'{'} txSignature {'}'}</span> <span className="text-[#FF7B72]">=</span> <span className="text-[#FF7B72]">await</span> <span className="text-[#E6EDF3]">client</span><span className="text-[#E6EDF3]">.</span><span className="text-[#D2A8FF]">supplyConfidential</span><span className="text-[#E6EDF3]">({'{'}</span>
+                    <span className="text-[#FF7B72]">const</span>{" "}
+                    <span className="text-[#E6EDF3]">
+                      {"{"} txSignature {"}"}
+                    </span>{" "}
+                    <span className="text-[#FF7B72]">=</span>{" "}
+                    <span className="text-[#FF7B72]">await</span>{" "}
+                    <span className="text-[#E6EDF3]">client</span>
+                    <span className="text-[#E6EDF3]">.</span>
+                    <span className="text-[#D2A8FF]">supplyConfidential</span>
+                    <span className="text-[#E6EDF3]">({"{"}</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">14</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    14
+                  </span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">amount</span><span className="text-[#FF7B72]">:</span> <span className="text-[#79C0FF]">1_000_000_000n</span><span className="text-[#E6EDF3]">,</span> <span className="text-[#6B7280]">// Encrypted onchain via Arcium MPC</span>
+                    <span className="text-[#E6EDF3]">amount</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#79C0FF]">1_000_000_000n</span>
+                    <span className="text-[#E6EDF3]">,</span>{" "}
+                    <span className="text-[#6B7280]">
+                      // Encrypted onchain via Arcium MPC
+                    </span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">15</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    15
+                  </span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#E6EDF3]">userKeypair</span><span className="text-[#FF7B72]">:</span> <span className="text-[#E6EDF3]">wallet</span><span className="text-[#E6EDF3]">,</span>
+                    <span className="text-[#E6EDF3]">userKeypair</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#E6EDF3]">wallet</span>
+                    <span className="text-[#E6EDF3]">,</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">16</span>
-                  <span className="table-cell"><span className="text-[#E6EDF3]">{'}'});</span></span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    16
+                  </span>
+                  <span className="table-cell">
+                    <span className="text-[#E6EDF3]">{"}"});</span>
+                  </span>
                 </div>
               </div>
             ) : (
               <div className="table w-full">
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px] w-8">1</span>
-                  <span className="table-cell text-[#6B7280]">// On-chain confidential state transition with Arcium MPC</span>
-                </div>
-                <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">2</span>
-                  <span className="table-cell">
-                    <span className="text-[#FF7B72]">use</span> <span className="text-[#E6EDF3]">anchor_lang::prelude::*;</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px] w-8">
+                    1
+                  </span>
+                  <span className="table-cell text-[#6B7280]">
+                    // On-chain confidential state transition with Arcium MPC
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">3</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    2
+                  </span>
                   <span className="table-cell">
-                    <span className="text-[#FF7B72]">use</span> <span className="text-[#E6EDF3]">walnut::state::{'{'}</span><span className="text-[#79C0FF]">LendingPool</span><span className="text-[#E6EDF3]">,</span> <span className="text-[#79C0FF]">Position</span><span className="text-[#E6EDF3]">{'}'};</span>
+                    <span className="text-[#FF7B72]">use</span>{" "}
+                    <span className="text-[#E6EDF3]">
+                      anchor_lang::prelude::*;
+                    </span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">4</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    3
+                  </span>
+                  <span className="table-cell">
+                    <span className="text-[#FF7B72]">use</span>{" "}
+                    <span className="text-[#E6EDF3]">cendra::state::{"{"}</span>
+                    <span className="text-[#79C0FF]">LendingPool</span>
+                    <span className="text-[#E6EDF3]">,</span>{" "}
+                    <span className="text-[#79C0FF]">Position</span>
+                    <span className="text-[#E6EDF3]">{"}"};</span>
+                  </span>
+                </div>
+                <div className="table-row">
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    4
+                  </span>
                   <span className="table-cell text-transparent">&nbsp;</span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">5</span>
-                  <span className="table-cell"><span className="text-[#FF7B72]">#[program]</span></span>
-                </div>
-                <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">6</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    5
+                  </span>
                   <span className="table-cell">
-                    <span className="text-[#FF7B72]">pub mod</span> <span className="text-[#79C0FF]">walnut</span> <span className="text-[#E6EDF3]">{'{'}</span>
+                    <span className="text-[#FF7B72]">#[program]</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">7</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    6
+                  </span>
+                  <span className="table-cell">
+                    <span className="text-[#FF7B72]">pub mod</span>{" "}
+                    <span className="text-[#79C0FF]">cendra</span>{" "}
+                    <span className="text-[#E6EDF3]">{"{"}</span>
+                  </span>
+                </div>
+                <div className="table-row">
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    7
+                  </span>
                   <span className="table-cell pl-4">
-                    <span className="text-[#FF7B72]">pub fn</span> <span className="text-[#D2A8FF]">supply_confidential</span><span className="text-[#E6EDF3]">(</span><span className="text-[#E6EDF3]">ctx</span><span className="text-[#FF7B72]">:</span> <span className="text-[#79C0FF]">Context</span><span className="text-[#E6EDF3]">&lt;</span><span className="text-[#79C0FF]">Supply</span><span className="text-[#E6EDF3]">&gt;,</span> <span className="text-[#E6EDF3]">amount</span><span className="text-[#FF7B72]">:</span> <span className="text-[#79C0FF]">Enc</span><span className="text-[#E6EDF3]">&lt;</span><span className="text-[#79C0FF]">Mxe</span><span className="text-[#E6EDF3]">&gt;)</span> <span className="text-[#FF7B72]">-&gt;</span> <span className="text-[#79C0FF]">Result</span><span className="text-[#E6EDF3]">&lt;()&gt; {'{'}</span>
+                    <span className="text-[#FF7B72]">pub fn</span>{" "}
+                    <span className="text-[#D2A8FF]">supply_confidential</span>
+                    <span className="text-[#E6EDF3]">(</span>
+                    <span className="text-[#E6EDF3]">ctx</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#79C0FF]">Context</span>
+                    <span className="text-[#E6EDF3]">&lt;</span>
+                    <span className="text-[#79C0FF]">Supply</span>
+                    <span className="text-[#E6EDF3]">&gt;,</span>{" "}
+                    <span className="text-[#E6EDF3]">amount</span>
+                    <span className="text-[#FF7B72]">:</span>{" "}
+                    <span className="text-[#79C0FF]">Enc</span>
+                    <span className="text-[#E6EDF3]">&lt;</span>
+                    <span className="text-[#79C0FF]">Mxe</span>
+                    <span className="text-[#E6EDF3]">&gt;)</span>{" "}
+                    <span className="text-[#FF7B72]">-&gt;</span>{" "}
+                    <span className="text-[#79C0FF]">Result</span>
+                    <span className="text-[#E6EDF3]">&lt;()&gt; {"{"}</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">8</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    8
+                  </span>
                   <span className="table-cell pl-8 text-[#6B7280]">
-                    // Applies encrypted balance update in ciphertext via Arcium MPC
+                    // Applies encrypted balance update in ciphertext via Arcium
+                    MPC
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">9</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    9
+                  </span>
                   <span className="table-cell pl-8">
-                    <span className="text-[#E6EDF3]">ctx.accounts.pool.</span><span className="text-[#D2A8FF]">apply_lend_op</span><span className="text-[#E6EDF3]">(amount)?;</span>
+                    <span className="text-[#E6EDF3]">ctx.accounts.pool.</span>
+                    <span className="text-[#D2A8FF]">apply_lend_op</span>
+                    <span className="text-[#E6EDF3]">(amount)?;</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">10</span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    10
+                  </span>
                   <span className="table-cell pl-8">
-                    <span className="text-[#79C0FF]">Ok</span><span className="text-[#E6EDF3]">(())</span>
+                    <span className="text-[#79C0FF]">Ok</span>
+                    <span className="text-[#E6EDF3]">(())</span>
                   </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">11</span>
-                  <span className="table-cell pl-4"><span className="text-[#E6EDF3]">{'}'}</span></span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    11
+                  </span>
+                  <span className="table-cell pl-4">
+                    <span className="text-[#E6EDF3]">{"}"}</span>
+                  </span>
                 </div>
                 <div className="table-row">
-                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">12</span>
-                  <span className="table-cell"><span className="text-[#E6EDF3]">{'}'}</span></span>
+                  <span className="table-cell pr-4 sm:pr-6 text-right select-none text-[#555] font-mono text-[12px]">
+                    12
+                  </span>
+                  <span className="table-cell">
+                    <span className="text-[#E6EDF3]">{"}"}</span>
+                  </span>
                 </div>
               </div>
             )}
