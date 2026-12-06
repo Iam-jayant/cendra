@@ -32,36 +32,62 @@ html {
   scrollbar-color: #e2e2e5 #F5F3EF;
 }
 
-/* Dedicated modern app typography matching reference */
+/*
+ * App typography. Inter with its single-storey a and slashed-zero-free digits
+ * (cv11, ss01), kerned, and with tabular figures wherever amounts line up.
+ */
 .font-app-sans {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
+  font-feature-settings: "cv11", "ss01", "calt";
+  font-optical-sizing: auto;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Amounts: tabular, tight, medium weight. */
+.figure {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "cv11", "ss01", "tnum";
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 /*
- * Walnut design tokens (Task 15.1).
+ * Cendra design tokens (Task 15.1).
  *
- * The palette is the neutral Walnut brand (ink, bone, stone, sand); sand (#D8D4CB) is the
+ * The palette is the neutral Cendra brand (ink, bone, stone, sand); sand (#D8D4CB) is the
  * primary accent, with black/#111111 text on white/#F5F3EF backgrounds. The
  * type scale, spacing rhythm, radii, and motion are a styling baseline modeled
  * on zama.org's structure; only styling is reused — all copy, the logo, and
- * imagery are Walnut's own. The same values are documented in
- * docs/design-tokens.md. Tailwind v4 reads these `@theme` variables and
- * generates the matching utilities (bg-walnut-blue, text-walnut-black, etc.).
+ * imagery are Cendra's own. The same values are documented in
+ * this file. Tailwind v4 reads these `@theme` variables and
+ * generates the matching utilities (bg-cendra-blue, text-cendra-black, etc.).
  */
 @theme {
   /* ---- Palette (neutral: ink, bone, stone, sand) ---- */
-  --color-walnut-yellow: #D8D4CB;
-  --color-walnut-yellow-hover: #CBC6BB;
-  --color-walnut-yellow-light: #F5F3EF;
-  --color-walnut-blue: #D8D4CB;
-  --color-walnut-blue-hover: #CBC6BB;
-  --color-walnut-blue-light: #F5F3EF;
-  --color-walnut-black: #000000;
-  --color-walnut-ink: #2d2d2d;
-  --color-walnut-mist: #F1EFEA;
-  --color-walnut-bone: #F5F3EF;
-  --color-walnut-stone: #8C8880;
-  --color-walnut-white: #ffffff;
+  --color-cendra-yellow: #D8D4CB;
+  --color-cendra-yellow-hover: #CBC6BB;
+  --color-cendra-yellow-light: #F5F3EF;
+  --color-cendra-blue: #D8D4CB;
+  --color-cendra-blue-hover: #CBC6BB;
+  --color-cendra-blue-light: #F5F3EF;
+  --color-cendra-black: #000000;
+  --color-cendra-ink: #2d2d2d;
+  --color-cendra-mist: #F1EFEA;
+  --color-cendra-bone: #F5F3EF;
+  --color-cendra-stone: #8C8880;
+  --color-cendra-white: #ffffff;
+
+  /* ---- App surfaces: the page, raised panels, quiet fills, hairlines ---- */
+  --color-page: #E9E6DF;
+  --color-surface: #F5F3EF;
+  --color-mist: #ECE9E2;
+  --color-line: #D8D4CB;
+  --color-ink: #111111;
+  --color-stone: #8C8880;
+  --color-sand: #D8D4CB;
 
   /* ---- Typefaces ---- */
   /* `--font-telegraf` is injected by next/font/local in app/layout.tsx. */
@@ -120,7 +146,7 @@ html {
 }
 
 /* Landing page motion (CSS only, no client JavaScript). */
-@keyframes walnut-rise {
+@keyframes cendra-rise {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -131,7 +157,7 @@ html {
   }
 }
 
-@keyframes walnut-scan {
+@keyframes cendra-scan {
   0%,
   100% {
     opacity: 0.35;
@@ -141,22 +167,113 @@ html {
   }
 }
 
-@keyframes walnut-marquee {
+@keyframes cendra-marquee {
   to {
     transform: translateX(-50%);
   }
 }
 
+/*
+ * Hero lights. Warm white only: the brand has no accent colour. Only transform
+ * and opacity animate, so the work stays on the compositor.
+ */
+.hero-beam {
+  position: absolute;
+  top: -45%;
+  width: 55%;
+  height: 125%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(244 238 226 / 0.2), rgb(216 212 203 / 0.07) 55%, transparent);
+  will-change: transform;
+}
+
+/* Phones: the beams are narrow here, so keep them faint behind the text. */
+@media (max-width: 639px) {
+  .hero-beam {
+    background: radial-gradient(closest-side, rgb(244 238 226 / 0.1), transparent);
+  }
+}
+
+.hero-beam-a {
+  left: -8%;
+  animation: cendra-beam-a 14s ease-in-out infinite alternate;
+}
+
+.hero-beam-b {
+  right: -8%;
+  animation: cendra-beam-b 18s ease-in-out infinite alternate;
+}
+
+@keyframes cendra-beam-a {
+  from {
+    transform: translate(-8%, 0) rotate(38deg) scaleX(0.55);
+    opacity: 0.65;
+  }
+  to {
+    transform: translate(42%, 10%) rotate(16deg) scaleX(0.75);
+    opacity: 1;
+  }
+}
+
+@keyframes cendra-beam-b {
+  from {
+    transform: translate(8%, 6%) rotate(-36deg) scaleX(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-40%, -2%) rotate(-14deg) scaleX(0.45);
+    opacity: 0.55;
+  }
+}
+
+/* Follows the pointer. The layer is panel-sized, so a percentage translate
+   moves the light by that share of the panel. */
+.hero-spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at 50% 50%, rgb(255 250 240 / 0.11), transparent 70%);
+  transform: translate(calc(var(--px, 0) * 100%), calc(var(--py, 0) * 100%));
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+/* A lit floor under the mark, so it reads as standing in space. */
+.hero-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(900px, 130%);
+  height: 260px;
+  transform: translate(-50%, 50%);
+  background: radial-gradient(closest-side, rgb(244 238 226 / 0.24), transparent);
+  animation: cendra-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes cendra-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The mark holds a fixed backward lean for depth. It never moves. */
+.hero-mark {
+  transform: perspective(700px) rotateX(12deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 18px rgb(244 238 226 / 0.22));
+}
+
 .animate-rise {
-  animation: walnut-rise 0.8s var(--ease-out-expo) both;
+  animation: cendra-rise 0.8s var(--ease-out-expo) both;
 }
 
 .animate-scan {
-  animation: walnut-scan 2.4s ease-in-out infinite;
+  animation: cendra-scan 2.4s ease-in-out infinite;
 }
 
 .animate-marquee {
-  animation: walnut-marquee 28s linear infinite;
+  animation: cendra-marquee 28s linear infinite;
 }
 
 @keyframes devtools-slide {

@@ -33,18 +33,31 @@ const telegraf = localFont({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
+/*
+ * Inter drives the app screens. It is a variable font, so every weight from 400
+ * to 700 is real (Telegraf has no semibold). Served from this origin like
+ * Telegraf, so no font request leaves the site while a Viewing Key is unlocked.
+ */
+const inter = localFont({
+  src: "./fonts/Inter-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
 export const metadata: Metadata = {
-  title: "Walnut - Private lending on Solana",
+  title: "Cendra - Private lending on Solana",
   description:
-    "Walnut is private lending on Solana powered by Arcium MPC. Balances, collateral and debt are encrypted, and only you can decrypt them with your Viewing Key.",
+    "Cendra is private lending on Solana powered by Arcium MPC. Balances, collateral and debt are encrypted, and only you can decrypt them with your Viewing Key.",
   openGraph: {
-    title: "Walnut - Private lending on Solana",
+    title: "Cendra - Private lending on Solana",
     description: "Private lending on Solana, powered by Arcium MPC.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Walnut - Private lending on Solana",
+    title: "Cendra - Private lending on Solana",
     description: "Private lending on Solana, powered by Arcium MPC.",
     images: ["/og-image.png"],
   },
@@ -60,9 +73,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={telegraf.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${telegraf.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <body
-        className="bg-[#F5F3EF] font-sans text-walnut-black antialiased"
+        className="bg-[#F5F3EF] font-sans text-cendra-black antialiased"
         suppressHydrationWarning
       >
         {children}
@@ -70,7 +87,9 @@ export default function RootLayout({
             for the project in the Vercel dashboard. The script is served from
             this site, so no third party sees visitors. */}
         <Script id="vercel-analytics" strategy="afterInteractive">
-          {"window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };"}
+          {
+            "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };"
+          }
         </Script>
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
