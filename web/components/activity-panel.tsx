@@ -2,7 +2,7 @@
 
 import { explorerTx } from "../lib/config.ts";
 import type { Stage } from "../lib/ops.ts";
-import { useWalnut } from "./walnut-provider.tsx";
+import { useCendra } from "./cendra-provider.tsx";
 
 const STAGE_CONFIG: Record<
   Stage,
@@ -14,7 +14,7 @@ const STAGE_CONFIG: Record<
 > = {
   signing: {
     label: "Signing",
-    badgeClass: "bg-gray-100 text-gray-700 border border-gray-200/60",
+    badgeClass: "bg-gray-100 text-ink/80 border border-gray-200/60",
     live: true,
   },
   submitted: {
@@ -24,7 +24,7 @@ const STAGE_CONFIG: Record<
   },
   computing: {
     label: "Computing (MPC)",
-    badgeClass: "bg-[#F1EFEA] text-[#2B2926] border border-[#D8D4CB]",
+    badgeClass: "bg-mist text-ink border border-[#D8D4CB]",
     live: true,
   },
   applied: {
@@ -34,7 +34,7 @@ const STAGE_CONFIG: Record<
   },
   rejected: {
     label: "Refused (MPC)",
-    badgeClass: "bg-[#F1EFEA] text-[#3A3732] border border-[#D8D4CB]",
+    badgeClass: "bg-mist text-ink/70 border border-[#D8D4CB]",
     live: false,
   },
   failed: {
@@ -59,33 +59,30 @@ function formatTimestamp(ms?: number): string {
 }
 
 export function ActivityPanel() {
-  const { activity, clearActivity } = useWalnut();
+  const { activity, clearActivity } = useCendra();
 
   return (
-    <div className="rounded-2xl bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] p-6 md:p-8 font-app-sans text-left">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-black/[0.04] mb-6">
+    <div className="rounded-3xl bg-surface p-5 sm:p-6 font-app-sans text-left">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-1 mb-5">
         <div>
-          <h2 className="text-[20px] font-semibold text-black tracking-tight">
-            Activity History
+          <h2 className="text-[18px] font-medium tracking-[-0.02em] text-ink">
+            Activity
           </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
-            Real-time onchain transactions and Arcium MPC operations
-          </p>
         </div>
         {activity.length > 0 && (
           <button
             type="button"
             onClick={clearActivity}
-            className="text-xs font-medium text-gray-500 hover:text-red-600 transition px-2.5 py-1 rounded-lg border border-black/[0.06] hover:border-red-200 hover:bg-red-50/50 cursor-pointer"
+            className="text-xs font-medium text-ink/55 hover:text-red-600 transition px-2.5 py-1 rounded-lg border border-black/[0.06] hover:border-red-200 hover:bg-red-50/50 cursor-pointer"
           >
-            Clear History
+            Clear
           </button>
         )}
       </div>
 
       {activity.length === 0 ? (
         <div className="py-12 flex flex-col items-center justify-center text-center">
-          <div className="h-12 w-12 rounded-2xl bg-[#F4F5F7] text-gray-400 flex items-center justify-center mb-3">
+          <div className="h-12 w-12 rounded-2xl bg-mist text-ink/45 flex items-center justify-center mb-3">
             <svg
               className="w-6 h-6"
               viewBox="0 0 24 24"
@@ -99,9 +96,9 @@ export function ActivityPanel() {
               <polyline points="12 6 12 12 16 14" />
             </svg>
           </div>
-          <h3 className="text-sm font-semibold text-gray-800">No activity yet</h3>
-          <p className="text-xs text-gray-400 max-w-sm mt-1">
-            Operations such as shield deposits, private borrows, and repayments will appear here with live onchain status.
+          <h3 className="text-sm font-medium text-ink">No activity yet</h3>
+          <p className="text-xs text-ink/45 mt-1">
+            Your operations will appear here.
           </p>
         </div>
       ) : (
@@ -109,22 +106,19 @@ export function ActivityPanel() {
           {activity.map((item) => {
             const config = STAGE_CONFIG[item.stage] ?? STAGE_CONFIG.signing;
             return (
-              <li
-                key={item.id}
-                className="rounded-xl bg-[#F4F5F7] border border-black/[0.03] p-4.5 hover:border-black/10 transition"
-              >
+              <li key={item.id} className="rounded-2xl bg-mist p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-sm font-bold text-gray-900 tracking-tight">
+                    <span className="text-sm font-bold text-ink tracking-tight">
                       {item.label}
                     </span>
-                    <span className="text-[11px] text-gray-400 font-normal">
+                    <span className="text-[11px] text-ink/45 font-normal">
                       · {formatTimestamp(item.startedAt)}
                     </span>
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${config.badgeClass}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${config.badgeClass}`}
                   >
                     {config.live && (
                       <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
@@ -134,7 +128,7 @@ export function ActivityPanel() {
                 </div>
 
                 {item.detail !== undefined ? (
-                  <p className="mt-2 text-xs text-gray-600 leading-relaxed break-words">
+                  <p className="mt-2 text-xs text-ink/65 leading-relaxed break-words">
                     {item.detail}
                   </p>
                 ) : null}
@@ -147,11 +141,11 @@ export function ActivityPanel() {
                         href={explorerTx(link.signature)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-black underline underline-offset-2 hover:opacity-75 transition"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-ink underline underline-offset-2 hover:opacity-75 transition"
                       >
                         <span>{link.label}</span>
                         <svg
-                          className="w-3 h-3 text-gray-500"
+                          className="w-3 h-3 text-ink/55"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"

@@ -82,12 +82,12 @@ export function TokenMenu({
             setOpen(true);
           }
         }}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-1.5 shadow-2xs transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        className="flex cursor-pointer items-center gap-2 rounded-2xl border border-black/[0.06] bg-white px-3 py-1.5 shadow-2xs transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       >
         <TokenLogo symbol={current.symbol} size={24} />
-        <span className="text-sm font-semibold text-gray-900">{current.symbol}</span>
+        <span className="text-sm font-medium text-ink">{current.symbol}</span>
         <svg
-          className={`h-3.5 w-3.5 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 text-ink/45 transition-transform ${open ? "rotate-180" : ""}`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -103,7 +103,7 @@ export function TokenMenu({
           id={listId}
           role="listbox"
           aria-label="Choose a token"
-          className="absolute right-0 top-full z-30 mt-2 w-[250px] overflow-hidden rounded-xl border border-black/[0.08] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.25)]"
+          className="absolute right-0 top-full z-30 mt-2 w-[250px] overflow-hidden rounded-2xl border border-black/[0.08] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.25)]"
           onKeyDown={(event) => {
             const index = items.current.findIndex(
               (el) => el === document.activeElement,
@@ -143,21 +143,21 @@ export function TokenMenu({
               >
                 <TokenLogo symbol={option.symbol} size={28} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-gray-900">
+                  <span className="block text-sm font-medium text-ink">
                     {option.symbol}
                   </span>
-                  <span className="block truncate text-[11px] text-gray-500">
+                  <span className="block truncate text-[11px] text-ink/55">
                     {option.name}
                   </span>
                 </span>
                 {option.detail !== undefined ? (
-                  <span className="text-[12px] tabular-nums text-gray-600">
+                  <span className="text-[12px] tabular-nums text-ink/65">
                     {option.detail}
                   </span>
                 ) : null}
                 {active ? (
                   <svg
-                    className="h-4 w-4 text-gray-900"
+                    className="h-4 w-4 text-ink"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"

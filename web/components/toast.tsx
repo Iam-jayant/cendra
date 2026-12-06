@@ -12,12 +12,7 @@ import React, {
 import { explorerTx } from "../lib/config.ts";
 
 export type ToastType =
-  | "success"
-  | "error"
-  | "warn"
-  | "info"
-  | "pending"
-  | "cancelled";
+  "success" | "error" | "warn" | "info" | "pending" | "cancelled";
 
 export interface ToastItem {
   id: string;
@@ -31,7 +26,9 @@ export interface ToastItem {
 
 interface ToastContextValue {
   toasts: ToastItem[];
-  showToast: (toast: Omit<ToastItem, "id" | "timestamp"> & { id?: string | undefined }) => string;
+  showToast: (
+    toast: Omit<ToastItem, "id" | "timestamp"> & { id?: string | undefined },
+  ) => string;
   updateToast: (id: string, toast: Partial<ToastItem>) => void;
   dismissToast: (id: string) => void;
   clearToasts: () => void;
@@ -50,7 +47,9 @@ export function useToast(): ToastContextValue {
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const idCounter = useRef(0);
-  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(
+    new Map(),
+  );
 
   const dismissToast = useCallback((id: string) => {
     const timer = timersRef.current.get(id);
@@ -76,7 +75,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 
   const showToast = useCallback(
-    (toast: Omit<ToastItem, "id" | "timestamp"> & { id?: string | undefined }): string => {
+    (
+      toast: Omit<ToastItem, "id" | "timestamp"> & { id?: string | undefined },
+    ): string => {
       const id = toast.id ?? `toast-${++idCounter.current}-${Date.now()}`;
       const item: ToastItem = {
         ...toast,
@@ -163,7 +164,11 @@ function ToastContainer({
       }}
     >
       {toasts.map((toast) => (
-        <ToastCard key={toast.id} toast={toast} onDismiss={() => onDismiss(toast.id)} />
+        <ToastCard
+          key={toast.id}
+          toast={toast}
+          onDismiss={() => onDismiss(toast.id)}
+        />
       ))}
     </div>
   );
@@ -179,62 +184,103 @@ function ToastCard({
   const { type, title, message, signature } = toast;
 
   let borderColor = "border-black/[0.08]";
-  let iconBg = "bg-gray-100 text-gray-700";
+  let iconBg = "bg-gray-100 text-ink/80";
   let icon = null;
 
   if (type === "success") {
-    borderColor = "border-emerald-300/80 bg-white shadow-[0_8px_30px_rgba(16,185,129,0.12)]";
+    borderColor =
+      "border-emerald-300/80 bg-white shadow-[0_8px_30px_rgba(16,185,129,0.12)]";
     iconBg = "bg-emerald-100 text-emerald-700";
     icon = (
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polyline points="20 6 9 17 4 12" />
       </svg>
     );
   } else if (type === "error") {
-    borderColor = "border-red-300/80 bg-white shadow-[0_8px_30px_rgba(239,68,68,0.12)]";
+    borderColor =
+      "border-red-300/80 bg-white shadow-[0_8px_30px_rgba(239,68,68,0.12)]";
     iconBg = "bg-red-100 text-red-700";
     icon = (
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <circle cx="12" cy="12" r="10" />
         <line x1="12" y1="8" x2="12" y2="12" />
         <line x1="12" y1="16" x2="12.01" y2="16" />
       </svg>
     );
   } else if (type === "cancelled" || type === "warn") {
-    borderColor = "border-[#D8D4CB] bg-white shadow-[0_8px_30px_rgba(17,17,17,0.04)]";
-    iconBg = "bg-[#EAE7E0] text-[#2B2926]";
+    borderColor =
+      "border-[#D8D4CB] bg-white shadow-[0_8px_30px_rgba(17,17,17,0.04)]";
+    iconBg = "bg-[#EAE7E0] text-ink";
     icon = (
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <circle cx="12" cy="12" r="10" />
         <line x1="15" y1="9" x2="9" y2="15" />
         <line x1="9" y1="9" x2="15" y2="15" />
       </svg>
     );
   } else if (type === "pending") {
-    borderColor = "border-black/[0.1] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.08)]";
+    borderColor =
+      "border-black/[0.1] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.08)]";
     iconBg = "bg-[#111111] text-white";
     icon = (
       <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+        <circle
+          className="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          strokeWidth="3"
+        />
+        <path
+          className="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+        />
       </svg>
     );
   }
 
   return (
     <div
-      className={`pointer-events-auto rounded-xl border p-4 transition-all duration-200 ${borderColor}`}
+      className={`pointer-events-auto rounded-2xl border p-4 transition-all duration-200 ${borderColor}`}
     >
       <div className="flex items-start gap-3">
-        <div className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}>
+        <div
+          className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}
+        >
           {icon}
         </div>
         <div className="flex-1 min-w-0 pr-1">
-          <h4 className="text-[13px] font-semibold text-gray-900 leading-tight">
+          <h4 className="text-[13px] font-medium text-ink leading-tight">
             {title}
           </h4>
           {message && (
-            <p className="text-[12px] text-gray-500 mt-1 leading-snug break-words">
+            <p className="text-[12px] text-ink/55 mt-1 leading-snug break-words">
               {message}
             </p>
           )}
@@ -243,10 +289,16 @@ function ToastCard({
               href={explorerTx(signature)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-black underline underline-offset-2 hover:opacity-75 transition"
+              className="inline-flex items-center gap-1.5 mt-2 text-[11px] font-medium text-ink underline underline-offset-2 hover:opacity-75 transition"
             >
               <span>View on Solana Explorer</span>
-              <svg className="w-3 h-3 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                className="w-3 h-3 text-ink/55"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                 <polyline points="15 3 21 3 21 9" />
                 <line x1="10" y1="14" x2="21" y2="3" />
@@ -257,10 +309,16 @@ function ToastCard({
         <button
           type="button"
           onClick={onDismiss}
-          className="text-gray-400 hover:text-gray-700 transition p-1 -mr-1 -mt-1 rounded-md cursor-pointer"
+          className="text-ink/45 hover:text-ink/80 transition p-1 -mr-1 -mt-1 rounded-md cursor-pointer"
           aria-label="Dismiss notification"
         >
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            className="w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>

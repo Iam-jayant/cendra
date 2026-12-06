@@ -6,11 +6,11 @@ import { formatUnits, parseUnits, toInputString } from "../lib/format.ts";
 import type { HealthResult } from "../lib/ops.ts";
 import { TokenIcon } from "./action-panel.tsx";
 import { LockIcon, Spinner } from "./ui.tsx";
-import { useWalnut } from "./walnut-provider.tsx";
+import { useCendra } from "./cendra-provider.tsx";
 
 /** Health check and liquidation of any borrower's private account. */
 export function LiquidationsPanel() {
-  const w = useWalnut();
+  const w = useCendra();
   const {
     lending,
     lendingChecked,
@@ -54,16 +54,20 @@ export function LiquidationsPanel() {
 
   if (lending === null) {
     return (
-      <div className="rounded-2xl bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] p-6 md:p-8 font-app-sans text-left">
-        <h2 className="text-[20px] font-semibold text-black tracking-tight">Liquidations</h2>
+      <div className="rounded-3xl bg-surface p-5 sm:p-6 font-app-sans text-left">
+        <h2 className="text-[18px] font-medium tracking-[-0.02em] text-ink">
+          Liquidations
+        </h2>
         {!lendingChecked ? (
-          <p className="flex items-center gap-2 text-xs text-gray-500 py-6">
+          <p className="flex items-center gap-2 text-xs text-ink/55 py-6">
             <Spinner /> Loading the lending market...
           </p>
         ) : (
-          <div className="mt-4 rounded-xl bg-blue-50 border border-blue-200/60 p-4">
-            <p className="font-semibold text-sm text-blue-900">Lending market is being initialized</p>
-            <p className="mt-1 text-xs text-blue-700">
+          <div className="mt-4 rounded-2xl bg-mist p-4">
+            <p className="font-medium text-[14px] text-ink">
+              Lending market is being initialized
+            </p>
+            <p className="mt-1 text-[13px] text-ink/60">
               Health checks and liquidations open together with the market.
             </p>
           </div>
@@ -105,40 +109,43 @@ export function LiquidationsPanel() {
     }
   };
 
-  const thresholdPercent = protocol ? `${Number(protocol.liquidationThresholdBps) / 100}%` : "80%";
-  const closeFactorPercent = protocol ? `${Number(protocol.closeFactorBps) / 100}%` : "50%";
-  const bonusPercent = protocol ? `${Number(protocol.liquidationBonusBps) / 100}%` : "5%";
+  const thresholdPercent = protocol
+    ? `${Number(protocol.liquidationThresholdBps) / 100}%`
+    : "80%";
+  const closeFactorPercent = protocol
+    ? `${Number(protocol.closeFactorBps) / 100}%`
+    : "50%";
+  const bonusPercent = protocol
+    ? `${Number(protocol.liquidationBonusBps) / 100}%`
+    : "5%";
 
   return (
-    <div className="rounded-2xl bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] p-6 md:p-8 font-app-sans text-left space-y-6">
+    <div className="rounded-3xl bg-surface p-5 sm:p-6 font-app-sans text-left space-y-6">
       {/* 1. Header with Title and Subtitle */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-black/[0.04]">
         <div>
-          <h2 className="text-[20px] font-semibold text-black tracking-tight flex items-center gap-2.5">
+          <h2 className="text-[18px] font-medium tracking-[-0.02em] text-ink flex items-center gap-2.5">
             <span>Liquidations</span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-medium border border-emerald-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Arcium MPC Verified
+              Verified by MPC
             </span>
           </h2>
-          <p className="text-[13px] text-gray-500 mt-0.5">
-            Decentralized liquidation checks and confidential solvency enforcement verified by Arcium MPC
-          </p>
         </div>
       </div>
 
       {/* Unlock Viewing Key Banner if balances are encrypted */}
       {privateMode && !unlocked && (
-        <div className="relative overflow-hidden rounded-2xl bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ring-1 ring-black/[0.04] before:absolute before:inset-0 before:bg-linear-to-b before:from-white/50 before:to-transparent before:pointer-events-none">
-          <div className="flex items-center gap-3.5 relative z-10">
-            <div className="h-10 w-10 rounded-xl bg-black/[0.06] backdrop-blur-md text-black/70 flex items-center justify-center shrink-0 border border-[#D8D4CB] shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-ink p-5 text-white">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand text-ink">
               <LockIcon />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-gray-900 tracking-tight">
+              <h3 className="text-[15px] font-medium text-white">
                 Private balances are locked
               </h3>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-[13px] text-white/65 mt-0.5">
                 Unlock your viewing key to liquidate using your shielded USDC.
               </p>
             </div>
@@ -146,7 +153,7 @@ export function LiquidationsPanel() {
           <button
             type="button"
             onClick={() => void unlock()}
-            className="relative z-10 inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#2B2B2B] px-5 py-2.5 font-semibold text-xs text-white shadow-[0_2px_12px_rgba(0,0,0,0.18)] transition active:scale-[0.99] shrink-0 cursor-pointer"
+            className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-sand px-5 text-[13px] font-medium text-ink transition-colors hover:bg-white"
           >
             <LockIcon /> Unlock private balances
           </button>
@@ -155,23 +162,24 @@ export function LiquidationsPanel() {
 
       {/* Pending Liquidation Notice */}
       {w.pendingLiquidation !== null && (
-        <div className="rounded-xl bg-[#F1EFEA] border border-[#D8D4CB] p-4">
+        <div className="rounded-2xl bg-sand/60 p-4">
           <div className="flex items-start gap-3">
-            <div className="h-6 w-6 rounded-full bg-[#E2DED5] text-[#2B2926] flex items-center justify-center shrink-0 text-xs font-bold">
+            <div className="h-6 w-6 rounded-full bg-ink text-white flex items-center justify-center shrink-0 text-xs font-bold">
               !
             </div>
             <div className="flex-1">
-              <p className="font-semibold text-xs text-[#2B2926]">
+              <p className="font-medium text-[13px] text-ink">
                 A liquidation is currently processing
               </p>
-              <p className="mt-0.5 text-xs text-[#3A3732]">
-                If the operation does not conclude before the lock timeout, release it to reclaim your repaid USDC.
+              <p className="mt-0.5 text-[13px] text-ink/65">
+                If the operation does not conclude before the lock timeout,
+                release it to reclaim your repaid USDC.
               </p>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void w.abandonLiquidation()}
-                className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-medium transition cursor-pointer disabled:opacity-40"
+                className="mt-3 inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-ink hover:bg-[#2B2B2B] text-white text-[13px] font-medium transition cursor-pointer disabled:opacity-40"
               >
                 {busy ? <Spinner /> : null} Release liquidation
               </button>
@@ -182,55 +190,52 @@ export function LiquidationsPanel() {
 
       {/* Protocol Parameters Micro-cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl bg-[#F4F5F7] p-3.5 border border-black/[0.03]">
-          <span className="text-[11px] font-medium text-gray-500 uppercase tracking-wider block">
-            Liquidation Threshold
+        <div className="rounded-2xl bg-mist p-3.5 ">
+          <span className="text-[11px] font-medium text-ink/55 block">
+            Liquidation threshold
           </span>
-          <span className="text-lg font-semibold text-gray-900 mt-0.5 block">
+          <span className="text-lg font-medium text-ink mt-0.5 block">
             {thresholdPercent}
           </span>
-          <p className="text-[11px] text-gray-500 mt-1 leading-snug">
-            Positions with collateral ratio below this threshold become liquidatable.
-          </p>
         </div>
 
-        <div className="rounded-xl bg-[#F4F5F7] p-3.5 border border-black/[0.03]">
-          <span className="text-[11px] font-medium text-gray-500 uppercase tracking-wider block">
-            Close Factor
+        <div className="rounded-2xl bg-mist p-3.5 ">
+          <span className="text-[11px] font-medium text-ink/55 block">
+            Close factor
           </span>
-          <span className="text-lg font-semibold text-gray-900 mt-0.5 block">
+          <span className="text-lg font-medium text-ink mt-0.5 block">
             {closeFactorPercent}
           </span>
-          <p className="text-[11px] text-gray-500 mt-1 leading-snug">
-            Maximum share of outstanding debt that one liquidation may repay.
-          </p>
         </div>
 
-        <div className="rounded-xl bg-[#F4F5F7] p-3.5 border border-black/[0.03]">
-          <span className="text-[11px] font-medium text-gray-500 uppercase tracking-wider block">
-            Liquidation Bonus
+        <div className="rounded-2xl bg-mist p-3.5 ">
+          <span className="text-[11px] font-medium text-ink/55 block">
+            Liquidation bonus
           </span>
-          <span className="text-lg font-semibold text-emerald-700 mt-0.5 block">
+          <span className="text-lg font-medium text-emerald-700 mt-0.5 block">
             +{bonusPercent}
           </span>
-          <p className="text-[11px] text-gray-500 mt-1 leading-snug">
-            Reward bonus paid in SOL collateral over the repaid USDC value.
-          </p>
         </div>
       </div>
 
       {/* Step 1: Health Check Box */}
-      <div className="rounded-xl bg-[#F4F5F7] p-5 border border-black/[0.02]">
+      <div className="rounded-2xl bg-mist p-5 ">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
-            1. Inspect Borrower Solvency
+          <span className="text-xs font-medium text-ink/80">
+            1. Check the borrower
           </span>
           <button
             type="button"
             onClick={() => void handlePaste()}
-            className="text-[11px] font-medium text-gray-600 hover:text-black transition px-2 py-0.5 rounded-md bg-white border border-black/[0.06] cursor-pointer flex items-center gap-1 shadow-2xs"
+            className="text-[11px] font-medium text-ink/65 hover:text-ink transition px-2 py-0.5 rounded-md bg-white border border-black/[0.06] cursor-pointer flex items-center gap-1 shadow-2xs"
           >
-            <svg className="w-3 h-3 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-3 h-3 text-ink/55"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
               <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
             </svg>
@@ -238,8 +243,8 @@ export function LiquidationsPanel() {
           </button>
         </div>
 
-        <p className="text-xs text-gray-500 mb-3 leading-relaxed">
-          The Arcium MPC network computes whether the position is below its liquidation threshold without revealing the borrower’s underlying collateral or debt balances.
+        <p className="text-xs text-ink/55 mb-3">
+          Checked in MPC: no balances are revealed.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -249,14 +254,14 @@ export function LiquidationsPanel() {
             autoComplete="off"
             spellCheck={false}
             placeholder="Borrower wallet address (e.g. 7xKX...)"
-            className="flex-1 bg-white rounded-xl px-3.5 py-2.5 text-xs font-mono text-gray-900 border border-black/[0.06] focus:border-black/30 outline-none transition placeholder:text-gray-400 placeholder:font-sans"
+            className="flex-1 bg-white rounded-2xl px-3.5 py-2.5 text-xs font-mono text-ink border border-black/[0.06] focus:border-black/30 outline-none transition placeholder:text-ink/45 placeholder:font-sans"
           />
 
           <button
             type="button"
             disabled={address === "" || blocked || checkingHealth}
             onClick={() => void runCheck()}
-            className="rounded-xl bg-black hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2.5 transition active:scale-[0.99] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shrink-0 shadow-xs"
+            className="rounded-full bg-ink hover:bg-[#2B2B2B] text-white text-[13px] font-medium px-5 h-10 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shrink-0 shadow-xs"
           >
             {checkingHealth || (busy && health === null) ? <Spinner /> : null}
             Check Health
@@ -267,18 +272,20 @@ export function LiquidationsPanel() {
         {shown !== null && (
           <div className="mt-3.5 pt-3 border-t border-black/[0.04]">
             {shown.unhealthy === true ? (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-semibold border border-red-200/80">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-red-50 text-red-700 text-xs font-medium border border-red-200/80">
                 <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                <span>Below liquidation threshold (Eligible for liquidation)</span>
+                <span>
+                  Below liquidation threshold (Eligible for liquidation)
+                </span>
               </div>
             ) : shown.unhealthy === false ? (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200/80">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200/80">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 <span>Healthy (Position is safely collateralized)</span>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F1EFEA] text-[#3A3732] text-xs font-semibold border border-[#D8D4CB]">
-                <span className="h-2 w-2 rounded-full bg-[#F1EFEA]0" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-mist text-ink/70 text-xs font-medium border border-[#D8D4CB]">
+                <span className="h-2 w-2 rounded-full bg-mist0" />
                 <span>Health check inconclusive or account not found</span>
               </div>
             )}
@@ -287,10 +294,10 @@ export function LiquidationsPanel() {
       </div>
 
       {/* Step 2: Liquidation Execution Box */}
-      <div className="rounded-xl bg-[#F4F5F7] p-5 border border-black/[0.02]">
+      <div className="rounded-2xl bg-mist p-5 ">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
-            2. Repay Debt & Seize Collateral
+          <span className="text-xs font-medium text-ink/80">
+            2. Repay and seize collateral
           </span>
         </div>
 
@@ -301,13 +308,13 @@ export function LiquidationsPanel() {
             placeholder="0"
             value={amountText}
             onChange={(e) => setAmountText(e.target.value)}
-            className="min-w-0 flex-1 bg-transparent text-3xl md:text-4xl font-normal text-gray-900 outline-none placeholder:text-gray-400"
+            className="min-w-0 flex-1 bg-transparent figure text-[30px] sm:text-[34px] text-ink outline-none placeholder:text-ink/25"
             aria-label="Repay amount in USDC"
           />
 
-          <div className="bg-white border border-black/[0.06] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs shrink-0">
+          <div className="bg-white rounded-full pl-2 pr-3.5 py-1.5 flex items-center gap-2 shrink-0">
             <TokenIcon symbol={privateMode ? "cUSDC" : "USDC"} />
-            <span className="text-sm font-semibold text-gray-900">
+            <span className="text-sm font-medium text-ink">
               {privateMode ? "cUSDC" : "USDC"}
             </span>
           </div>
@@ -315,9 +322,9 @@ export function LiquidationsPanel() {
 
         {/* Balance row with 50% & Max quick-fill buttons */}
         <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-black/[0.04]">
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-ink/55">
             Your {privateMode ? "shielded" : "available"} USDC:{" "}
-            <span className="font-medium text-gray-800">
+            <span className="font-medium text-ink">
               {free === null
                 ? privateMode
                   ? "locked"
@@ -334,7 +341,7 @@ export function LiquidationsPanel() {
                 free !== null &&
                 setAmountText(toInputString(free / 2n, USDC_DECIMALS))
               }
-              className="rounded-md bg-black/[0.04] hover:bg-black/[0.08] text-gray-700 text-[11px] font-medium px-2 py-0.5 transition cursor-pointer disabled:opacity-30"
+              className="rounded-full bg-white hover:bg-line text-ink text-[12px] font-medium px-3 py-1 transition cursor-pointer disabled:opacity-30"
             >
               50%
             </button>
@@ -345,7 +352,7 @@ export function LiquidationsPanel() {
                 free !== null &&
                 setAmountText(toInputString(free, USDC_DECIMALS))
               }
-              className="rounded-md bg-black/[0.04] hover:bg-black/[0.08] text-gray-700 text-[11px] font-medium px-2 py-0.5 transition cursor-pointer disabled:opacity-30"
+              className="rounded-full bg-white hover:bg-line text-ink text-[12px] font-medium px-3 py-1 transition cursor-pointer disabled:opacity-30"
             >
               Max
             </button>
@@ -354,28 +361,28 @@ export function LiquidationsPanel() {
 
         {/* Estimated Seized SOL Calculation */}
         {seize !== null && amountValid && (
-          <div className="mt-3.5 p-3.5 rounded-xl bg-white border border-black/[0.06] flex items-center justify-between gap-3 shadow-2xs">
+          <div className="mt-3.5 p-3.5 rounded-2xl bg-white border border-black/[0.06] flex items-center justify-between gap-3 shadow-2xs">
             <div>
-              <span className="text-xs font-semibold text-gray-900 block">
-                Estimated Collateral Seized
+              <span className="text-xs font-medium text-ink block">
+                Collateral you receive
               </span>
-              <span className="text-[11px] text-gray-500 mt-0.5 block">
-                Includes +{bonusPercent} liquidation bonus at current oracle price
+              <span className="text-[11px] text-ink/55 mt-0.5 block">
+                Includes the +{bonusPercent} bonus
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-base font-semibold text-emerald-700">
+              <span className="text-base font-medium text-emerald-700">
                 {formatUnits(seize, SOL_DECIMALS)}
               </span>
               <TokenIcon symbol="SOL" />
-              <span className="text-xs font-semibold text-gray-900">SOL</span>
+              <span className="text-xs font-medium text-ink">SOL</span>
             </div>
           </div>
         )}
 
         {/* Over shielded balance warning */}
         {overFree && (
-          <p className="mt-3 rounded-xl bg-red-50 px-3.5 py-2 text-xs text-red-700 border border-red-200/60">
+          <p className="mt-3 rounded-2xl bg-red-50 px-3.5 py-2 text-xs text-red-700 border border-red-200/60">
             {free === null
               ? "Unlock private balances to liquidate with shielded USDC."
               : "This amount is more than your shielded USDC balance."}
@@ -383,17 +390,16 @@ export function LiquidationsPanel() {
         )}
 
         {/* Privacy Note */}
-        <div className="mt-3 text-xs text-gray-400 leading-relaxed">
+        <div className="mt-3 text-xs text-ink/45 leading-relaxed">
           {privateMode ? (
-            <p className="flex items-center gap-1.5 text-gray-500">
+            <p className="flex items-center gap-1.5 text-ink/55">
               <LockIcon />
-              <span>
-                Your repayment and the seized collateral move inside encrypted confidential positions; no amounts are exposed on the public Solana ledger.
-              </span>
+              <span>Amounts stay encrypted.</span>
             </p>
           ) : (
             <p>
-              Your USDC is transferred with the transaction and returned if the liquidation is refused. Amounts are visible onchain until private mode is enabled.
+              Your USDC is returned if the liquidation is refused. Amounts are
+              public onchain.
             </p>
           )}
         </div>
@@ -416,23 +422,23 @@ export function LiquidationsPanel() {
                   .liquidate(address, amount ?? 0n)
                   .then(() => setAmountText(""))
           }
-          className={`w-full py-3.5 rounded-xl font-semibold text-sm transition active:scale-[0.99] mt-4 flex items-center justify-center gap-2 ${
+          className={`w-full h-12 rounded-full font-medium text-[15px] transition-colors mt-4 flex items-center justify-center gap-2 ${
             address === "" ||
             !amountValid ||
             blocked ||
             (privateMode && (free === null || overFree))
-              ? "bg-[#EEF0F2] text-[#9EA3A8] cursor-not-allowed"
-              : "bg-[#111111] hover:bg-[#2B2B2B] text-white shadow-xs cursor-pointer"
+              ? "bg-mist text-ink/35 cursor-not-allowed"
+              : "bg-ink hover:bg-[#2B2B2B] text-white cursor-pointer"
           }`}
         >
           {busy ? <Spinner /> : null}
           {address === ""
             ? "Enter borrower wallet address"
             : !amountValid
-            ? "Enter an amount to repay"
-            : overFree
-            ? "Insufficient shielded USDC"
-            : "Liquidate Position"}
+              ? "Enter an amount to repay"
+              : overFree
+                ? "Insufficient shielded USDC"
+                : "Liquidate"}
         </button>
       </div>
     </div>

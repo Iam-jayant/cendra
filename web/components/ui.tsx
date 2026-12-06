@@ -10,9 +10,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section
-      className={`rounded-card bg-walnut-white p-6 shadow-[0_1px_0_rgba(0,0,0,0.04)] ring-1 ring-black/5 ${className}`}
-    >
+    <section className={`rounded-3xl bg-surface p-5 sm:p-6 ${className}`}>
       {children}
     </section>
   );
@@ -27,7 +25,9 @@ export function CardTitle({
 }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="text-h3 font-[800] tracking-tight">{children}</h2>
+      <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">
+        {children}
+      </h2>
       {right}
     </div>
   );
@@ -37,10 +37,10 @@ type Variant = "primary" | "dark" | "ghost";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-walnut-black text-white hover:bg-walnut-ink disabled:bg-walnut-mist disabled:text-walnut-ink/40",
-  dark: "bg-walnut-black text-walnut-white hover:bg-walnut-ink disabled:bg-walnut-mist disabled:text-walnut-ink/40",
+    "bg-cendra-black text-white hover:bg-cendra-ink disabled:bg-cendra-mist disabled:text-cendra-ink/40",
+  dark: "bg-cendra-black text-cendra-white hover:bg-cendra-ink disabled:bg-cendra-mist disabled:text-cendra-ink/40",
   ghost:
-    "bg-transparent text-walnut-black ring-1 ring-black/15 hover:bg-walnut-mist disabled:text-walnut-ink/40",
+    "bg-transparent text-cendra-black ring-1 ring-black/15 hover:bg-cendra-mist disabled:text-cendra-ink/40",
 };
 
 export function Button({
@@ -51,7 +51,7 @@ export function Button({
   return (
     <button
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-small font-[800] transition duration-150 disabled:cursor-not-allowed ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 h-11 rounded-full px-6 text-[14px] font-medium transition-colors duration-150 disabled:cursor-not-allowed ${VARIANTS[variant]} ${className}`}
     />
   );
 }
@@ -64,15 +64,15 @@ export function Badge({
   tone?: "neutral" | "dark" | "good" | "warn" | "bad";
 }) {
   const tones = {
-    neutral: "bg-walnut-mist text-walnut-ink",
-    dark: "bg-walnut-black text-walnut-bone",
+    neutral: "bg-cendra-mist text-cendra-ink",
+    dark: "bg-cendra-black text-cendra-bone",
     good: "bg-emerald-100 text-emerald-800",
-    warn: "bg-[#EAE7E0] text-[#2B2926]",
+    warn: "bg-sand text-ink",
     bad: "bg-red-100 text-red-800",
   } as const;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-caption font-[800] ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${tones[tone]}`}
     >
       {children}
     </span>
@@ -118,13 +118,13 @@ export function Notice({
   children: ReactNode;
 }) {
   const tones = {
-    warn: "bg-[#F1EFEA] text-[#2B2926] ring-[#D8D4CB]",
+    warn: "bg-sand/60 text-ink ring-transparent",
     bad: "bg-red-50 text-red-800 ring-red-200",
-    info: "bg-walnut-mist text-walnut-ink ring-black/5",
+    info: "bg-cendra-mist text-cendra-ink ring-black/5",
   } as const;
   return (
     <div
-      className={`rounded-2xl px-4 py-3 text-small ring-1 ${tones[tone]}`}
+      className={`rounded-2xl px-4 py-3 text-[14px] ring-1 ${tones[tone]}`}
       role={tone === "bad" ? "alert" : "status"}
     >
       {children}

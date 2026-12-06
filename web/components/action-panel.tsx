@@ -11,21 +11,16 @@ import {
   repayBurn,
   supplySharesFor,
   withdrawSupplyBurn,
-} from "@walnut/sdk";
+} from "@cendra/sdk";
 import { useState, type ReactNode } from "react";
 import { SOL_DECIMALS, SOL_FEE_RESERVE, USDC_DECIMALS } from "../lib/config.ts";
 import { formatUnits, parseUnits, toInputString } from "../lib/format.ts";
 import { indexesAt, positionValues } from "../lib/lend.ts";
 import { borrowMetrics, maxRemovableCollateral } from "../lib/metrics.ts";
 import type { Asset } from "../lib/ops.ts";
-import {
-  Badge,
-  LockIcon,
-  Notice,
-  Spinner,
-} from "./ui.tsx";
+import { Notice, Spinner } from "./ui.tsx";
 import { useNowSeconds } from "./use-now.ts";
-import { useWalnut } from "./walnut-provider.tsx";
+import { useCendra } from "./cendra-provider.tsx";
 import { TokenLogo } from "./token-logo.tsx";
 import { TokenMenu, type TokenOption } from "./token-menu.tsx";
 
@@ -78,11 +73,10 @@ interface AmountFormProps {
   onSubmit: (amount: bigint) => Promise<boolean | void>;
 }
 
-const PUBLIC_AMOUNT_NOTE =
-  "Amounts are visible on chain for this action until private mode is enabled.";
+const PUBLIC_AMOUNT_NOTE = "This amount is public onchain.";
 
 function AmountForm(props: AmountFormProps) {
-  const { busy, unlocked, stuck } = useWalnut();
+  const { busy, unlocked, stuck } = useCendra();
   const [text, setText] = useState("");
   const amount = parseUnits(text, props.decimals);
   const valid = amount !== null && amount > 0n;
@@ -100,8 +94,8 @@ function AmountForm(props: AmountFormProps) {
           maximumFractionDigits: 4,
         })
       : valid
-      ? text
-      : "0";
+        ? text
+        : "0";
 
   return (
     <form
@@ -115,9 +109,11 @@ function AmountForm(props: AmountFormProps) {
       }}
     >
       {/* 1. Top Input Box ("You shield" / "You deposit" / "You borrow" etc.) */}
-      <div className="rounded-xl bg-[#F4F5F7] p-4.5 border border-black/[0.02] focus-within:bg-[#EEF0F3] transition">
+      <div className="rounded-2xl bg-mist p-4 sm:p-5 focus-within:bg-[#E4E0D8] transition">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-xs font-medium text-gray-500">{props.inputLabel}</span>
+          <span className="text-xs font-medium text-ink/55">
+            {props.inputLabel}
+          </span>
         </div>
         <div className="flex items-center justify-between gap-3">
           <input
@@ -126,7 +122,7 @@ function AmountForm(props: AmountFormProps) {
             placeholder="0"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="min-w-0 flex-1 bg-transparent text-3xl md:text-4xl font-normal text-gray-900 outline-none placeholder:text-gray-400"
+            className="min-w-0 flex-1 bg-transparent figure text-[30px] sm:text-[34px] text-ink outline-none placeholder:text-ink/25"
             aria-label={`Amount in ${props.inputSymbol}`}
           />
           {props.tokenMenu ? (
@@ -136,16 +132,18 @@ function AmountForm(props: AmountFormProps) {
               onSelect={props.tokenMenu.onSelect}
             />
           ) : (
-            <div className="bg-white border border-black/[0.06] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs shrink-0">
+            <div className="bg-white rounded-full pl-2 pr-3.5 py-1.5 flex items-center gap-2 shrink-0">
               <TokenIcon symbol={props.inputSymbol} />
-              <span className="text-sm font-semibold text-gray-900">{props.inputSymbol}</span>
+              <span className="text-sm font-medium text-ink">
+                {props.inputSymbol}
+              </span>
             </div>
           )}
         </div>
         <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-black/[0.04]">
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-ink/55">
             {props.maxLabel}:{" "}
-            <span className="font-medium text-gray-800">
+            <span className="font-medium text-ink">
               {props.max === null
                 ? "locked"
                 : `${formatUnits(props.max, props.decimals)} ${props.inputSymbol}`}
@@ -159,7 +157,7 @@ function AmountForm(props: AmountFormProps) {
                 props.max !== null &&
                 setText(toInputString(props.max / 2n, props.decimals))
               }
-              className="rounded-md bg-black/[0.04] hover:bg-black/[0.08] text-gray-700 text-[11px] font-medium px-2 py-0.5 transition cursor-pointer disabled:opacity-30"
+              className="rounded-full bg-white hover:bg-line text-ink text-[12px] font-medium px-3 py-1 transition cursor-pointer disabled:opacity-30"
             >
               50%
             </button>
@@ -170,7 +168,7 @@ function AmountForm(props: AmountFormProps) {
                 props.max !== null &&
                 setText(toInputString(props.max, props.decimals))
               }
-              className="rounded-md bg-black/[0.04] hover:bg-black/[0.08] text-gray-700 text-[11px] font-medium px-2 py-0.5 transition cursor-pointer disabled:opacity-30"
+              className="rounded-full bg-white hover:bg-line text-ink text-[12px] font-medium px-3 py-1 transition cursor-pointer disabled:opacity-30"
             >
               Max
             </button>
@@ -179,27 +177,22 @@ function AmountForm(props: AmountFormProps) {
       </div>
 
       {/* 2. Output Box ("You receive" / Outcome) */}
-      <div className="rounded-xl bg-[#F4F5F7] p-4.5 border border-black/[0.02]">
+      <div className="rounded-2xl bg-mist p-4 sm:p-5">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-xs font-medium text-gray-500">{props.outputLabel}</span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Encrypted
+          <span className="text-xs font-medium text-ink/55">
+            {props.outputLabel}
           </span>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <div className="text-3xl md:text-4xl font-normal text-gray-900 truncate">
+          <div className="figure text-[30px] sm:text-[34px] text-ink truncate">
             {outputValue}
           </div>
-          <div className="bg-white border border-black/[0.06] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs shrink-0">
+          <div className="bg-white rounded-full pl-2 pr-3.5 py-1.5 flex items-center gap-2 shrink-0">
             <TokenIcon symbol={props.outputSymbol} />
-            <span className="text-sm font-semibold text-gray-900">{props.outputSymbol}</span>
+            <span className="text-sm font-medium text-ink">
+              {props.outputSymbol}
+            </span>
           </div>
-        </div>
-        <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-black/[0.04]">
-          <span className="text-[11px] text-gray-400">
-            1:1 confidential conversion · Verified onchain by Arcium MPC
-          </span>
         </div>
       </div>
 
@@ -208,44 +201,33 @@ function AmountForm(props: AmountFormProps) {
         <p className="text-xs text-red-600 px-1">Enter a valid amount.</p>
       ) : null}
       {warning !== null ? (
-        <p className="rounded-xl bg-[#F1EFEA] px-3.5 py-2 text-xs text-[#2B2926] border border-[#D8D4CB]">
+        <p className="rounded-2xl bg-sand/60 px-4 py-3 text-[13px] text-ink">
           {warning}
           {props.strict === true ? "" : " You can still submit it."}
         </p>
       ) : null}
-      {props.mode === "private" ? (
-        <p className="px-1">
-          <Badge tone="dark">
-            <LockIcon /> Amount encrypted
-          </Badge>
-        </p>
-      ) : null}
       {props.mode === "public" ? (
-        <p className="text-xs text-gray-400 px-1">{PUBLIC_AMOUNT_NOTE}</p>
+        <p className="text-xs text-ink/45 px-1">{PUBLIC_AMOUNT_NOTE}</p>
       ) : null}
       {props.note !== undefined ? (
-        <p className="text-xs text-gray-400 leading-relaxed px-1">{props.note}</p>
+        <p className="text-xs text-ink/45 leading-relaxed px-1">{props.note}</p>
       ) : null}
       {blocked !== null ? (
-        <p className="text-xs text-gray-500 px-1">{blocked}</p>
+        <p className="text-xs text-ink/55 px-1">{blocked}</p>
       ) : null}
 
       {/* 3. Action CTA Button */}
       <button
         type="submit"
         disabled={!valid || blocked !== null || busy}
-        className={`w-full py-3.5 rounded-xl font-semibold text-sm transition active:scale-[0.99] mt-3 flex items-center justify-center gap-2 ${
+        className={`w-full h-12 rounded-full font-medium text-[15px] transition-colors mt-4 flex items-center justify-center gap-2 ${
           !valid || blocked !== null || busy
-            ? "bg-[#EEF0F2] text-[#9EA3A8] cursor-not-allowed"
-            : "bg-[#111111] hover:bg-[#2B2B2B] text-white shadow-xs cursor-pointer"
+            ? "bg-mist text-ink/35 cursor-not-allowed"
+            : "bg-ink hover:bg-[#2B2B2B] text-white cursor-pointer"
         }`}
       >
         {busy ? <Spinner /> : null}
-        {blocked !== null
-          ? blocked
-          : !valid
-          ? "Enter an amount"
-          : props.cta}
+        {blocked !== null ? blocked : !valid ? "Enter an amount" : props.cta}
       </button>
     </form>
   );
@@ -274,7 +256,7 @@ export function ActionPanel({
   initialTab?: Tab;
   title?: string;
 } = {}) {
-  const w = useWalnut();
+  const w = useCendra();
   const now = useNowSeconds();
   const [internalTab, setInternalTab] = useState<Tab>(
     initialTab ?? (allowedTabs && allowedTabs[0] ? allowedTabs[0] : "deposit"),
@@ -335,16 +317,15 @@ export function ActionPanel({
   let body: ReactNode;
   if (LENDING_TABS.has(tab) && lending === null) {
     body = !lendingChecked ? (
-      <p className="flex items-center gap-2 text-xs text-gray-500 py-6">
+      <p className="flex items-center gap-2 text-xs text-ink/55 py-6">
         <Spinner /> Loading lending market...
       </p>
     ) : (
       <Notice tone="info">
-        <p className="font-semibold text-sm">Lending market is being initialized</p>
-        <p className="mt-1 text-xs">
-          Supplying, borrowing and collateral management open as soon as the
-          market is live. Deposits and withdrawals work now.
+        <p className="font-medium text-sm">
+          The lending market is being set up
         </p>
+        <p className="mt-1 text-xs">Deposits and withdrawals work now.</p>
       </Notice>
     );
   } else if (tab === "deposit") {
@@ -377,20 +358,26 @@ export function ActionPanel({
               id: "sol",
               symbol: "SOL",
               name: "Solana",
-              detail: walletBalances === null ? undefined : formatUnits(walletBalances.sol, SOL_DECIMALS),
+              detail:
+                walletBalances === null
+                  ? undefined
+                  : formatUnits(walletBalances.sol, SOL_DECIMALS),
             },
             {
               id: "usdc",
               symbol: "USDC",
               name: "USD Coin",
-              detail: walletBalances === null ? undefined : formatUnits(walletBalances.usdc, USDC_DECIMALS),
+              detail:
+                walletBalances === null
+                  ? undefined
+                  : formatUnits(walletBalances.usdc, USDC_DECIMALS),
             },
           ],
         }}
         note={
           isSol
-            ? "SOL is wrapped automatically in the same transaction. The deposit amount becomes private once the MPC network credits it."
-            : "The deposit amount is public in the transfer; your resulting balance stays private."
+            ? "SOL is wrapped automatically."
+            : "The deposit is public; your balance stays private."
         }
         needsUnlock={false}
         warning={(a) =>
@@ -425,20 +412,26 @@ export function ActionPanel({
               id: "sol",
               symbol: "cSOL",
               name: "Confidential SOL",
-              detail: balances === null ? "Locked" : formatUnits(balances.freeSol, SOL_DECIMALS),
+              detail:
+                balances === null
+                  ? "Locked"
+                  : formatUnits(balances.freeSol, SOL_DECIMALS),
             },
             {
               id: "usdc",
               symbol: "cUSDC",
               name: "Confidential USDC",
-              detail: balances === null ? "Locked" : formatUnits(balances.freeUsdc, USDC_DECIMALS),
+              detail:
+                balances === null
+                  ? "Locked"
+                  : formatUnits(balances.freeUsdc, USDC_DECIMALS),
             },
           ],
         }}
         note={
           isSol
-            ? "Withdrawing SOL takes two wallet confirmations: the private withdrawal, then unwrapping to native SOL."
-            : "A USDC token account is created in your wallet first if you do not have one."
+            ? "Two confirmations: withdraw, then unwrap to SOL."
+            : "A USDC account is created in your wallet if needed."
         }
         needsUnlock
         warning={(a) =>
@@ -460,14 +453,12 @@ export function ActionPanel({
     body = (
       <>
         {/* Sub-switcher for Collateral: Add vs Remove */}
-        <div className="grid grid-cols-2 p-1 bg-[#F1F3F5] rounded-xl mb-4">
+        <div className="grid grid-cols-2 gap-1 rounded-full bg-mist p-1 mb-5">
           <button
             type="button"
             onClick={() => setCollateralMode("add")}
-            className={`py-2 text-xs md:text-sm font-semibold rounded-lg transition cursor-pointer text-center ${
-              add
-                ? "bg-white text-black shadow-xs"
-                : "text-gray-500 hover:text-black"
+            className={`h-10 rounded-full text-[13px] font-medium transition-colors cursor-pointer text-center ${
+              add ? "bg-ink text-white" : "text-ink/60 hover:text-ink"
             }`}
           >
             Add Collateral
@@ -475,10 +466,8 @@ export function ActionPanel({
           <button
             type="button"
             onClick={() => setCollateralMode("remove")}
-            className={`py-2 text-xs md:text-sm font-semibold rounded-lg transition cursor-pointer text-center ${
-              !add
-                ? "bg-white text-black shadow-xs"
-                : "text-gray-500 hover:text-black"
+            className={`h-10 rounded-full text-[13px] font-medium transition-colors cursor-pointer text-center ${
+              !add ? "bg-ink text-white" : "text-ink/60 hover:text-ink"
             }`}
           >
             Remove Collateral
@@ -557,7 +546,7 @@ export function ActionPanel({
         cta="Borrow USDC"
         mode={mode}
         strict={privateMode}
-        note="Borrowed USDC lands in your shielded balance, and interest accrues on it continuously. Withdraw it to your wallet from the Withdraw tab."
+        note="Borrowed USDC lands in your shielded balance. Withdraw it to your wallet from Withdraw."
         needsUnlock
         warning={(a) =>
           !privateMode && a > liquidity
@@ -593,7 +582,7 @@ export function ActionPanel({
         cta="Repay USDC"
         mode={mode}
         strict={privateMode}
-        note="Repayment is paid from your shielded USDC and includes the interest accrued so far. Deposit USDC first if you need more."
+        note="Paid from your shielded USDC, including accrued interest."
         needsUnlock
         warning={(a) =>
           check(
@@ -628,7 +617,7 @@ export function ActionPanel({
         cta="Supply USDC"
         mode={mode}
         strict={privateMode}
-        note="Supplied USDC earns interest from borrowers. Your supplied balance stays private. Deposit USDC first if you need more."
+        note="Earns interest from borrowers. Your balance stays private."
         needsUnlock
         warning={(a) =>
           check(LendOp.Supply, a, "This is more than your shielded USDC.")
@@ -660,7 +649,7 @@ export function ActionPanel({
         cta="Withdraw supply"
         mode={mode}
         strict={privateMode}
-        note="Your supply plus the interest it earned returns to your shielded USDC. Withdraw it to your wallet from the Withdraw tab."
+        note="Returns to your shielded USDC with the interest earned."
         needsUnlock
         warning={(a) =>
           !privateMode && a > liquidity
@@ -690,22 +679,22 @@ export function ActionPanel({
     : TABS;
 
   return (
-    <div className="rounded-2xl bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] p-6 md:p-7 max-w-[480px] w-full mx-auto font-app-sans text-left">
+    <div className="rounded-3xl bg-surface p-5 sm:p-6 max-w-[480px] w-full mx-auto font-app-sans text-left">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-gray-900 tracking-tight">{title}</h2>
+        <h2 className="text-[18px] font-medium tracking-[-0.02em] text-ink">
+          {title}
+        </h2>
       </div>
 
       {tabsToRender.length > 1 && (
-        <div className="grid grid-cols-2 p-1 bg-[#F1F3F5] rounded-xl mb-4">
+        <div className="grid grid-cols-2 gap-1 rounded-full bg-mist p-1 mb-5">
           {tabsToRender.map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`py-2 text-xs md:text-sm font-semibold rounded-lg transition cursor-pointer text-center ${
-                tab === key
-                  ? "bg-white text-black shadow-xs"
-                  : "text-gray-500 hover:text-black"
+              className={`h-10 rounded-full text-[13px] font-medium transition-colors cursor-pointer text-center ${
+                tab === key ? "bg-ink text-white" : "text-ink/60 hover:text-ink"
               }`}
             >
               {label}
