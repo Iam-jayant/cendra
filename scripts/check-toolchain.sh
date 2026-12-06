@@ -164,7 +164,7 @@ require_crate() {
   fi
 }
 for c in anchor-lang arcium-client arcium-macros arcium-anchor; do
-  require_crate programs/walnut/Cargo.toml "$c"
+  require_crate programs/cendra/Cargo.toml "$c"
 done
 require_crate encrypted-ixs/Cargo.toml arcis
 
@@ -201,6 +201,17 @@ const env = process.env;
 const out = [];
 const row = (label, expected, actual) =>
   out.push([label, expected, actual === undefined ? "" : String(actual)].join("\t"));
+// engines may be ranges (Vercel needs that), as long as the pinned version satisfies them.
+const atLeast = (want, spec) => {
+  if (spec === want) return true;
+  const m = /^>=\s*(\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(spec || "");
+  if (!m) return false;
+  const a = want.split(".").map(Number);
+  const b = [m[1], m[2] || 0, m[3] || 0].map(Number);
+  for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return a[i] > b[i];
+  return true;
+};
+const engine = (want, spec) => (atLeast(want, spec) ? want : spec);
 const wantFor = (name) =>
   name.startsWith("@arcium-hq/") ? env.WANT_ARCIUM
   : name.startsWith("@anchor-lang/") ? env.WANT_ANCHOR
@@ -215,8 +226,8 @@ for (const file of process.argv.slice(2)) {
   }
   if (file === "package.json") {
     row("package.json packageManager", `pnpm@${env.WANT_PNPM}`, pkg.packageManager);
-    row("package.json engines.node", env.WANT_NODE, pkg.engines && pkg.engines.node);
-    row("package.json engines.pnpm", env.WANT_PNPM, pkg.engines && pkg.engines.pnpm);
+    row("package.json engines.node", env.WANT_NODE, pkg.engines && engine(env.WANT_NODE, pkg.engines.node));
+    row("package.json engines.pnpm", env.WANT_PNPM, pkg.engines && engine(env.WANT_PNPM, pkg.engines.pnpm));
     row("package.json dependencies @arcium-hq/client", env.WANT_ARCIUM,
       pkg.dependencies && pkg.dependencies["@arcium-hq/client"]);
     row("package.json dependencies @anchor-lang/core", env.WANT_ANCHOR,

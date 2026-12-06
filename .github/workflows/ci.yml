@@ -1,4 +1,4 @@
-# Walnut-Solana CI (Task 1.3, Requirement 1.4 and 1.5).
+# Cendra-Solana CI (Task 1.3, Requirement 1.4 and 1.5).
 #
 # Every tool version comes from toolchain.versions through
 # scripts/ci/read-versions.sh. Do not hard-code toolchain versions here.
@@ -9,7 +9,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2]
   pull_request:
   schedule:
     # Daily: catches new advisories and expiring exceptions without a code change.

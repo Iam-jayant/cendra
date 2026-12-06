@@ -15,6 +15,7 @@ export default defineConfig(
       "**/out/",
       "**/coverage/",
       "target/",
+      "Claude outputs/",
       "build/",
       ".anchor/",
       "test-ledger/",

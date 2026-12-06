@@ -106,17 +106,17 @@ owner = "Iam-jayant"
 added = "2026-11-15"
 expires = "2027-01-15"
 
-# picomatch 2.3.2 and 4.0.7 have a ReDoS advisory with no patched release yet
-# (every published version up to 4.0.7 is affected). Both copies are
-# dev-only: 2.3.2 comes from mocha's chokidar file watcher and 4.0.7 from
-# typescript-eslint's tinyglobby. Neither is bundled into the SDK, keeper, or
-# Web App, and both only match patterns written in this repository.
+# curve25519-dalek 4.1.3 comes from the Solana and Anchor crates (exact pins). The
+# bug is in the AVX-512 backend only, which is built only on nightly Rust with
+# AVX-512 hardware selected at run time. Cendra builds on stable Rust, and its
+# program runs as BPF, where that backend does not exist. The patched release
+# (>= 5.1.0) is a major version the Solana crates do not accept yet.
 
 [[exception]]
-id = "GHSA-fc5q-39xc-vjpf"
-ecosystem = "npm"
-package = "picomatch"
-reason = "Dev-only ReDoS with no patched release: reached through mocha's chokidar watcher and typescript-eslint's tinyglobby, which only match glob patterns from this repository's own configuration, never untrusted input. Not shipped in the SDK, keeper, or Web App. Remove when a patched picomatch is published and the toolchain picks it up."
+id = "RUSTSEC-2026-0620"
+ecosystem = "cargo"
+package = "curve25519-dalek"
+reason = "Affects only the AVX-512 backend, which needs nightly Rust and AVX-512 hardware. Cendra builds on stable Rust and its program runs as BPF, so the code path is never built. Patched release 5.1.0 is not accepted by the pinned Solana crates; remove when they allow it."
 owner = "Iam-jayant"
-added = "2026-11-17"
-expires = "2027-01-15"
+added = "2026-12-06"
+expires = "2027-03-04"

@@ -93,3 +93,6 @@ HANDOVER_CONTEXT.md
 find-keypairs.py
 band-keeper.mjs
 list-ixs.mjs
+
+# Local tooling
+.claude/

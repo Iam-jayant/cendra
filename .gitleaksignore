@@ -6,3 +6,36 @@
 # allowlisted by fingerprint instead of rewriting pushed history.
 565d75a2570df3375162abbbd4cc0b1beeb700ab:packages/sdk/test/network-profile.test.ts:generic-api-key:19
 565d75a2570df3375162abbbd4cc0b1beeb700ab:packages/sdk/test/network-profile.test.ts:generic-api-key:20
+# Historical findings: an RPC provider API key that was committed in early debug
+# scripts (commit 78cb06d) and a summary file (commit 6865fca). Those files are
+# long gone from the tree, but gitleaks scans the whole history, so each finding
+# is allowlisted by fingerprint instead of rewriting pushed history.
+# The key itself must be revoked at the provider; this list only stops CI from
+# reporting the same old findings again.
+6865fca6a4f896ca5b764447b1b8c36bfcda1e79:FIX_SUMMARY.md:generic-api-key:80
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-5qyybr.sh:generic-api-key:9
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-idl-account.sh:generic-api-key:14
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-program.sh:generic-api-key:9
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-signpda-onchain.sh:generic-api-key:12
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:check-signpda-onchain.sh:generic-api-key:9
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-idl-address.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-manual.sh:generic-api-key:23
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-manual.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-manual2.sh:generic-api-key:23
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-manual2.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-manual3.sh:generic-api-key:23
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-manual3.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-private.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-program.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-program2.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-program3.sh:generic-api-key:22
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-program3.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-program4.sh:generic-api-key:19
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-update-band.sh:generic-api-key:22
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:debug-update-band.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:packages/sdk/debug-manual2.mts:generic-api-key:12
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:packages/sdk/debug-manual3.mts:generic-api-key:12
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:run-init-mxe.sh:generic-api-key:7
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:test-minimal-program.mts:generic-api-key:8
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:test-mxe-key.mts:generic-api-key:12
+78cb06d96ffcd90edfd00cad54887c94bc6f4f6d:test-program.mts:generic-api-key:11
