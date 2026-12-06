@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   Connection,
   Keypair,
-  PublicKey,
   ComputeBudgetProgram,
   Transaction,
 } from "@solana/web3.js";
@@ -12,9 +11,9 @@ import {
   derivePoolStatePda,
   derivePoolCounterPda,
   deriveIntentPda,
-} from "@walnut/sdk";
+} from "@cendra/sdk";
 import bs58 from "bs58";
-import walnutIdl from "@/lib/idl/walnut.json";
+import cendraIdl from "@/lib/idl/cendra.json";
 import {
   fetchAccount,
   type MarketAccount,
@@ -30,27 +29,20 @@ import {
   rpcUrl,
 } from "@/lib/config";
 
-// Fallback dedicated keeper keypair (pubkey: 9FV3uQ7bEQgyMMt4rs6Hj23Kd6JCzE3hsQwiU2CFLPsK)
-const DEFAULT_KEEPER_BYTES = [
-  100, 186, 244, 1, 137, 116, 40, 52, 70, 182, 255, 167, 236, 109, 243, 239,
-  203, 112, 107, 212, 227, 206, 12, 113, 124, 249, 193, 17, 74, 207, 115, 36,
-  122, 147, 87, 209, 132, 4, 147, 23, 92, 203, 94, 218, 170, 155, 51, 88, 116,
-  133, 87, 241, 7, 82, 60, 245, 230, 231, 232, 13, 44, 188, 52, 246,
-];
-
+// The keeper pays for band refreshes. Its key comes from the server environment
+// only (BAND_KEEPER_KEY: a JSON byte array or a base58 string) and is never
+// stored in the code.
 function getKeeperKeypair(): Keypair {
-  const envKey = process.env.BAND_KEEPER_KEY || process.env.DEPLOYER_KEY;
-  if (envKey) {
-    try {
-      if (envKey.startsWith("[")) {
-        return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(envKey)));
-      }
-      return Keypair.fromSecretKey(bs58.decode(envKey));
-    } catch (e) {
-      console.warn("Failed to parse BAND_KEEPER_KEY env, using default keeper:", e);
+  const envKey = process.env.BAND_KEEPER_KEY;
+  if (!envKey) throw new Error("BAND_KEEPER_KEY is not set.");
+  try {
+    if (envKey.startsWith("[")) {
+      return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(envKey)));
     }
+    return Keypair.fromSecretKey(bs58.decode(envKey));
+  } catch {
+    throw new Error("BAND_KEEPER_KEY is not a valid secret key.");
   }
-  return Keypair.fromSecretKey(Uint8Array.from(DEFAULT_KEEPER_BYTES));
 }
 
 // This route is public (the app calls it with ?force=1) and every refresh
@@ -94,11 +86,14 @@ async function handleRefresh(req: NextRequest) {
         return txs;
       },
     };
+    // The wallet only needs to sign with the keeper key.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const provider = new AnchorProvider(connection, dummyWallet as any, {
       commitment: "confirmed",
     });
 
-    const idlCopy = { ...walnutIdl, address: PROGRAM_ID.toBase58() };
+    const idlCopy = { ...cendraIdl, address: PROGRAM_ID.toBase58() };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const program = new Program(idlCopy as any, provider);
 
     const marketAcc = await fetchAccount<MarketAccount>(
@@ -203,12 +198,12 @@ async function handleRefresh(req: NextRequest) {
       observedSlotBefore: observedSlot,
       keeper: keeper.publicKey.toBase58(),
     });
-  } catch (err: any) {
+  } catch (err) {
     console.error("[Band Refresh API] Error:", err);
     return NextResponse.json(
       {
         success: false,
-        error: err.message || String(err),
+        error: err instanceof Error ? err.message : String(err),
       },
       { status: 500 },
     );
