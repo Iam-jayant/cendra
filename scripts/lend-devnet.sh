@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Walnut-Lend: one resumable devnet deployment (walnut-lend task 6.1).
+# Cendra-Lend: one resumable devnet deployment (cendra-lend task 6.1).
 #
 # Run from WSL:  bash scripts/lend-devnet.sh 2>&1 | tee ~/lend.log
 #
@@ -33,7 +33,7 @@ ID=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea
 CLUSTER=456
 KP="${KP:-$HOME/.config/solana/walnut-deployer.json}"
 BUF="$HOME/.config/solana/walnut-buffer.json"
-SO=target/deploy/walnut.so
+SO=target/deploy/cendra.so
 STATE=artifacts/lend-deploy-state.json
 DUMP=artifacts/.lend-dump.so
 RPC="$(solana config get | awk '/RPC URL/ {print $3}')"
@@ -169,7 +169,7 @@ program_matches_local() {
 helper() {
   (
     cd packages/sdk || exit 1
-    ANCHOR_PROVIDER_URL="$RPC" ANCHOR_WALLET="$KP" WALNUT_BENCH_CLUSTER_OFFSET="$CLUSTER" \
+    ANCHOR_PROVIDER_URL="$RPC" ANCHOR_WALLET="$KP" CENDRA_BENCH_CLUSTER_OFFSET="$CLUSTER" \
       node scripts/lend-deploy.ts "$@" 2>&1 | f
     exit "${PIPESTATUS[0]}"
   )
@@ -262,7 +262,7 @@ else
 
   deployed=0
   for i in 1 2 3; do
-    solana program deploy --program-id target/deploy/walnut-keypair.json --buffer "$BUF" \
+    solana program deploy --program-id target/deploy/cendra-keypair.json --buffer "$BUF" \
       --upgrade-authority "$KP" --use-rpc --with-compute-unit-price 50000 2>&1 | f | tail -3
     if program_matches_local; then deployed=1; break; fi
     echo "  deploy attempt $i not confirmed, retrying"; sleep 5

@@ -63,11 +63,11 @@ cp Cargo.toml Cargo.lock rust-toolchain.toml "$WORK/"
 cp -R programs "$WORK/"
 cp -R encrypted-ixs/Cargo.toml encrypted-ixs/src "$WORK/encrypted-ixs/"
 ln -s "$ROOT/build" "$WORK/build"
-sed -i 's/^crate-type = .*/crate-type = ["cdylib"]/' "$WORK/programs/walnut/Cargo.toml"
+sed -i 's/^crate-type = .*/crate-type = ["cdylib"]/' "$WORK/programs/cendra/Cargo.toml"
 
 LOG="$ROOT/$OUT/program-build.log"
 if ! (
-  cd "$WORK/programs/walnut"
+  cd "$WORK/programs/cendra"
   CARGO_TARGET_DIR="$WORK/target" CARGO_PROFILE_RELEASE_OPT_LEVEL=z \
     RUSTC_BOOTSTRAP=1 RUSTFLAGS="$FLAGS" \
     cargo build-sbf --no-default-features --features "$FEATURES" -- --locked -v
@@ -75,7 +75,7 @@ if ! (
   tail -40 "$LOG" >&2
   fail "program build failed; full log: $LOG"
 fi
-grep -E 'Running .*--crate-name walnut ' "$LOG" | grep -q -- '-C lto=fat' ||
+grep -E 'Running .*--crate-name cendra ' "$LOG" | grep -q -- '-C lto=fat' ||
   fail "link-time optimization was not applied; see $LOG"
 # The compiler exits 0 on a stack overflow, which corrupts memory at runtime.
 if grep -qE 'Stack offset|overwrites values in the frame' "$LOG"; then
@@ -83,26 +83,26 @@ if grep -qE 'Stack offset|overwrites values in the frame' "$LOG"; then
     cut -c1-240 | sort -u | head -20 >&2
   fail "stack frame over the SBF limit; do not deploy this build. Log: $LOG"
 fi
-cp "$WORK/target/deploy/walnut.so" "$OUT/walnut.so"
+cp "$WORK/target/deploy/cendra.so" "$OUT/cendra.so"
 mkdir -p "$TARGET/deploy"
-cp "$OUT/walnut.so" "$TARGET/deploy/walnut.so"
+cp "$OUT/cendra.so" "$TARGET/deploy/cendra.so"
 rm -rf "$WORK"
 
 echo "== IDL =="
-anchor idl build -p walnut -o "$OUT/walnut.full.json"
-node scripts/filter-idl.mjs "$OUT/walnut.full.json" "$OUT/walnut.json"
-rm "$OUT/walnut.full.json"
+anchor idl build -p cendra -o "$OUT/cendra.full.json"
+node scripts/filter-idl.mjs "$OUT/cendra.full.json" "$OUT/cendra.json"
+rm "$OUT/cendra.full.json"
 
 for c in "${CIRCUITS[@]}"; do cp "build/$c.arcis" "$OUT/circuits/"; done
 (cd "$OUT/circuits" && sha256sum ./*.arcis >SHA256SUMS)
 
-bytes=$(stat -c %s "$OUT/walnut.so")
+bytes=$(stat -c %s "$OUT/cendra.so")
 echo "== done =="
-echo "program: $OUT/walnut.so ($bytes bytes)"
+echo "program: $OUT/cendra.so ($bytes bytes)"
 # The program data account holds the program plus a 45-byte loader header.
 echo "mainnet program rent:"
 solana rent "$((bytes + 45))" -um || echo "(mainnet RPC unreachable)"
 echo "circuits to publish: $OUT/circuits/"
-echo "deploy scripts need the slim IDL: WALNUT_IDL=$OUT/walnut.json"
-echo "NOTE: $TARGET/deploy/walnut.so is now the mainnet build. Run 'arcium build'"
+echo "deploy scripts need the slim IDL: CENDRA_IDL=$OUT/cendra.json"
+echo "NOTE: $TARGET/deploy/cendra.so is now the mainnet build. Run 'arcium build'"
 echo "again before any devnet or localnet work."

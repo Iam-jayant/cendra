@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Walnut-Diffn: reclaim unused circuit rent, upgrade the devnet program, run the private loan demo.
+# Cendra-Diffn: reclaim unused circuit rent, upgrade the devnet program, run the private loan demo.
 # Run from WSL:  bash scripts/diffn-devnet.sh 2>&1 | tee ~/diffn.log
 set -uo pipefail
 export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"
@@ -44,18 +44,18 @@ for b in $(solana program show --buffers 2>/dev/null | awk 'NR>2 && $1 ~ /^[1-9A
   echo "closing stray buffer $b"; solana program close "$b" --recipient "$(solana address)" 2>&1 | f
 done
 cur=$(solana program show $ID | awk '/Data Length/ {print $3}')
-so=$(stat -c %s target/deploy/walnut.so)
+so=$(stat -c %s target/deploy/cendra.so)
 if [ "$so" -gt "$cur" ]; then
   solana program extend $ID $(( so - cur + 20000 )) 2>&1 | f
 fi
 [ -f "$BUF" ] || solana-keygen new --no-bip39-passphrase -s -o "$BUF" > /dev/null
 for i in 1 2 3 4 5 6; do
-  solana program write-buffer target/deploy/walnut.so --buffer "$BUF" --use-rpc \
+  solana program write-buffer target/deploy/cendra.so --buffer "$BUF" --use-rpc \
     --with-compute-unit-price 50000 --max-sign-attempts 500 2>&1 | f | tail -2
   solana program show "$(solana address -k "$BUF")" > /dev/null 2>&1 && break
   echo "write-buffer attempt $i incomplete, retrying"; sleep 5
 done
-solana program deploy --program-id target/deploy/walnut-keypair.json --buffer "$BUF" \
+solana program deploy --program-id target/deploy/cendra-keypair.json --buffer "$BUF" \
   --upgrade-authority "$KP" --use-rpc --with-compute-unit-price 50000 2>&1 | f | tail -3
 solana program show $ID | grep -E "Data Length|Last Deployed"
 echo "balance after upgrade: $(solana balance)"
@@ -63,7 +63,7 @@ echo "balance after upgrade: $(solana balance)"
 echo "== 3. private loan demo =="
 export ANCHOR_PROVIDER_URL="$RPC"
 export ANCHOR_WALLET="$KP"
-export WALNUT_BENCH_CLUSTER_OFFSET=456
-pnpm --filter @walnut/sdk demo:loan 2>&1 | f
+export CENDRA_BENCH_CLUSTER_OFFSET=456
+pnpm --filter @cendra/sdk demo:loan 2>&1 | f
 echo "demo exit: ${PIPESTATUS[0]}"
 echo "final balance: $(solana balance)"

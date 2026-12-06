@@ -1,4 +1,4 @@
-# Walnut-Solana coordinated toolchain: single source of truth.
+# Cendra-Solana coordinated toolchain: single source of truth.
 #
 # Every other pin in the repository must match these values:
 #   rust-toolchain.toml        channel

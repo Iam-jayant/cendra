@@ -12,7 +12,7 @@ if (input === undefined || output === undefined) {
 }
 
 const source = readFileSync(
-  new URL("../programs/walnut/src/lib.rs", import.meta.url),
+  new URL("../programs/cendra/src/lib.rs", import.meta.url),
   "utf8",
 );
 // Each gated instruction: the cfg line, its docs and attributes, then `pub fn`.

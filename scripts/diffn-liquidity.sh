@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Walnut-Diffn: mint test USDC straight into the market USDC vault so borrowers
+# Cendra-Diffn: mint test USDC straight into the market USDC vault so borrowers
 # have liquidity to draw on.
 #
 # Run from WSL with the deployer keypair (the test USDC mint authority):
