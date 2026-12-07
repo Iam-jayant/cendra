@@ -346,7 +346,7 @@ sequenceDiagram
 
 More diagrams (operation lifecycle, callback decisions, intent states, Viewing Key flow, account map, interest flow): [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md).
 
-All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/MATHS.md`](docs/MATHS.md) (formulas and worked examples), [`docs/PRIVACY_MODEL.md`](docs/PRIVACY_MODEL.md), [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) and the decision records in [`docs/adr/`](docs/adr).
+All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/MATHS.md`](docs/MATHS.md) (formulas and worked examples), [`docs/PRIVACY_MODEL.md`](docs/PRIVACY_MODEL.md) and [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
 
 ---
 
@@ -476,7 +476,7 @@ pnpm audit:deps           # dependency advisories (cargo audit + pnpm audit)
 ├── scripts/                   # Toolchain checks, deploy and test harnesses
 ├── config/networks/           # Public network profiles
 ├── brand/                     # Logo, colours, X and social assets, usage rules
-├── docs/                      # Specs, architecture, privacy and threat models, runbooks, ADRs (index: docs/README.md)
+├── docs/                      # Architecture, privacy and threat models, runbooks (index: docs/README.md)
 └── security/                  # Advisory exceptions
 ```
 
