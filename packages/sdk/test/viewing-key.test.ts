@@ -22,7 +22,7 @@ import {
   WALLET_SIGNATURE_BYTES,
 } from "../src/index.ts";
 
-const PROGRAM = "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea";
+const PROGRAM = "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn";
 const POSITION = "11111111111111111111111111111111";
 const toHex = (bytes: Uint8Array): string => Buffer.from(bytes).toString("hex");
 
@@ -55,7 +55,7 @@ test("message matches the golden vectors", () => {
   };
   assert.equal(
     viewingKeyMessage({ ...base, epoch: 0 }),
-    "cendra viewing key v1 | program=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea | network=mainnet | position=11111111111111111111111111111111 | epoch=0",
+    "cendra viewing key v1 | program=AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn | network=mainnet | position=11111111111111111111111111111111 | epoch=0",
   );
   assert.equal(
     viewingKeyMessage({
@@ -64,7 +64,7 @@ test("message matches the golden vectors", () => {
       positionPda: new PublicKey(POSITION),
       epoch: 18446744073709551615n,
     }),
-    "cendra viewing key v1 | program=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea | network=mainnet-beta | position=11111111111111111111111111111111 | epoch=18446744073709551615",
+    "cendra viewing key v1 | program=AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn | network=mainnet-beta | position=11111111111111111111111111111111 | epoch=18446744073709551615",
   );
   assert.equal(
     new TextDecoder().decode(viewingKeyMessageBytes({ ...base, epoch: 7n })),

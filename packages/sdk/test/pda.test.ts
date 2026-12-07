@@ -23,7 +23,7 @@ import {
   u64ToLeBytes,
 } from "../src/index.ts";
 
-const PROGRAM = new PublicKey("5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea");
+const PROGRAM = new PublicKey("AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn");
 const owner = (byte: number): PublicKey =>
   new PublicKey(new Uint8Array(32).fill(byte));
 

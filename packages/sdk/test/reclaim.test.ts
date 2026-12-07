@@ -29,7 +29,7 @@ import {
 const payer = Keypair.generate();
 const stranger = Keypair.generate();
 const MXE_PROGRAM = new PublicKey(
-  "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
+  "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn",
 );
 const CLUSTER = 456;
 const OFFSET = 0x0102030405060708n;

@@ -12,7 +12,7 @@ import {
   WSOL_MINT,
 } from "../src/index.ts";
 
-const CENDRA = "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea";
+const CENDRA = "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn";
 // Arbitrary valid addresses derived at runtime, so no high-entropy literal sits in the repo.
 const KEY_A = new PublicKey(new Uint8Array(32).fill(1)).toBase58();
 const KEY_B = new PublicKey(new Uint8Array(32).fill(2)).toBase58();
