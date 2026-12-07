@@ -9,7 +9,7 @@
 #                                         reuse build/*.arcis and *.hash
 #
 # The program embeds each circuit's SHA-256, so publish the files from the same
-# run that produced the program. See docs/MAINNET_DEPLOY.md.
+# run that produced the program.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"

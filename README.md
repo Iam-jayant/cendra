@@ -440,7 +440,7 @@ pnpm check:toolchain   # verify pinned versions
 pnpm build             # arcium build
 ```
 
-**Deployment and SDK flows:** follow the [deployment guide](docs/MAINNET_DEPLOY.md), then:
+**Deployment and SDK flows:**
 
 ```bash
 scripts/build-mainnet.sh                    # size-optimized mainnet program + off-chain circuits
