@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet_·_Live-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea)
+[![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet_·_Live-14F195?logo=solana&logoColor=black)](https://explorer.solana.com/address/AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn)
 [![Arcium MPC](https://img.shields.io/badge/Arcium_MPC-v0.16.0-FFD208?logoColor=black)](https://arcium.com)
 [![Anchor Framework](https://img.shields.io/badge/Anchor-v1.0.2-black)](https://anchor-lang.com)
 [![TypeScript SDK](https://img.shields.io/badge/%40cendra%2Fsdk-TypeScript-blue?logo=typescript)](packages/sdk)
@@ -172,7 +172,7 @@ Status on Solana Mainnet:
 
 | Entity                    | Solana Mainnet                                                                                                                                   |
 | :------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Cendra program**        | [`5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`](https://explorer.solana.com/address/5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea)                 |
+| **Cendra program**        | [`AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn`](https://explorer.solana.com/address/AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn)                 |
 | **Lending market**        | [`Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr`](https://explorer.solana.com/address/Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr)               |
 | **USDC mint**             | [`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`](https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) (native USDC) |
 | **Wrapped SOL mint**      | `So11111111111111111111111111111111111111112`                                                                                                    |
