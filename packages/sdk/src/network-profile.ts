@@ -5,28 +5,24 @@
 // a secret. The validator is hand-rolled (no new dependencies) and reports
 // every problem it finds, not just the first.
 //
-// Fields: the ones config/networks/devnet.json already carries (network,
-// solanaCluster, rpc, arcium.clusterOffset, program.cendra, plus free-text
-// description and note fields) and the ones Requirement 14.2 adds (Arcium
-// program id, mints, vaults, Pyth feeds, commitment, mainnet confirmation
-// policy). The added fields are optional for localnet and devnet until the
-// market is initialized (Task 4) and required for mainnet.
+// Fields: network, solanaCluster, rpc, arcium.clusterOffset and program.cendra,
+// plus free-text description and note fields, and (Requirement 14.2) the Arcium
+// program id, mints, vaults, Pyth feeds, commitment and mainnet confirmation
+// policy. The added fields are optional on localnet and required on mainnet.
 //
-// Cluster offsets: devnet 456, mainnet 2026. A profile
-// with the other network's offset is rejected, because a wrong offset points
-// every cluster PDA at the wrong cluster. Localnet accepts any u32 offset
-// since the local cluster offset is chosen by the test harness.
+// Mainnet uses Arcium cluster offset 2026. Another offset is rejected, because
+// it points every cluster PDA at the wrong cluster. Localnet accepts any u32
+// offset since the local cluster offset is chosen by the test harness.
 
 import { getArciumProgramId } from "@arcium-hq/client";
 import { PublicKey } from "@solana/web3.js";
 
-export type NetworkName = "localnet" | "devnet" | "mainnet";
-export type SolanaClusterName = "localnet" | "devnet" | "mainnet-beta";
+export type NetworkName = "localnet" | "mainnet";
+export type SolanaClusterName = "localnet" | "mainnet-beta";
 export type CommitmentName = "processed" | "confirmed" | "finalized";
 
-/** The Arcium cluster offset each public network must use. */
+/** The Arcium cluster offset mainnet must use. */
 export const EXPECTED_CLUSTER_OFFSET = {
-  devnet: 456,
   mainnet: 2026,
 } as const;
 
@@ -37,7 +33,6 @@ export const MAINNET_USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 
 const SOLANA_CLUSTER_FOR: Record<NetworkName, SolanaClusterName> = {
   localnet: "localnet",
-  devnet: "devnet",
   mainnet: "mainnet-beta",
 };
 
@@ -138,7 +133,7 @@ export class NetworkProfileError extends Error {
 
 type Json = Record<string, unknown>;
 
-const NETWORKS: readonly NetworkName[] = ["localnet", "devnet", "mainnet"];
+const NETWORKS: readonly NetworkName[] = ["localnet", "mainnet"];
 const COMMITMENTS: readonly CommitmentName[] = [
   "processed",
   "confirmed",
@@ -279,18 +274,12 @@ function checkRpcUrl(
     const host = url.hostname.toLowerCase();
     const has = (word: string): boolean =>
       new RegExp(`(^|[.-])${word}([.-]|$)`).test(host);
-    if (network === "mainnet" && (has("devnet") || has("testnet"))) {
+    // A public test cluster host, such as one named after its test network.
+    if (network === "mainnet" && has("(dev|test)net")) {
       c.add(
         path,
         "RPC_NETWORK_MISMATCH",
         `${path} points at ${host}, not mainnet`,
-      );
-    }
-    if (network === "devnet" && (has("mainnet") || has("mainnet-beta"))) {
-      c.add(
-        path,
-        "RPC_NETWORK_MISMATCH",
-        `${path} points at ${host}, not devnet`,
       );
     }
   }
@@ -456,20 +445,12 @@ export function validateNetworkProfile(
       );
     } else {
       clusterOffset = raw;
-      if (network === "devnet" || network === "mainnet") {
-        const expected = EXPECTED_CLUSTER_OFFSET[network];
-        if (raw !== expected) {
-          const other = network === "devnet" ? "mainnet" : "devnet";
-          const hint =
-            raw === EXPECTED_CLUSTER_OFFSET[other]
-              ? ` (${raw} is the ${other} offset)`
-              : "";
-          c.add(
-            "arcium.clusterOffset",
-            "CLUSTER_OFFSET_MISMATCH",
-            `${network} must use cluster offset ${expected}, got ${raw}${hint}`,
-          );
-        }
+      if (network === "mainnet" && raw !== EXPECTED_CLUSTER_OFFSET.mainnet) {
+        c.add(
+          "arcium.clusterOffset",
+          "CLUSTER_OFFSET_MISMATCH",
+          `mainnet must use cluster offset ${EXPECTED_CLUSTER_OFFSET.mainnet}, got ${raw}`,
+        );
       }
     }
     arciumProgramId = c.pubkey(arcium, "programId", "arcium.programId", false);

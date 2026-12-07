@@ -22,7 +22,7 @@
     "check:advisories": "node scripts/advisories.mjs check",
     "audit:deps": "bash scripts/audit.sh",
     "build": "arcium build",
-    "build:web": "pnpm --filter @cendra/sdk build && pnpm --filter @cendra/web build",
+    "build:web": "pnpm --filter @cendrahq/sdk build && pnpm --filter @cendra/web build",
     "build:ts": "pnpm -r --if-present build",
     "test": "arcium test",
     "test:ts": "pnpm -r --if-present test",

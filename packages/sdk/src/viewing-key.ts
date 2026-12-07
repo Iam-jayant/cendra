@@ -5,7 +5,7 @@
 // signature over a domain-separated message that binds the program, the
 // network, the Position PDA, and the key epoch:
 //
-//   walnut-solana viewing key v1 | program=<ID> | network=<NET> | position=<PDA> | epoch=<EPOCH>
+//   cendra viewing key v1 | program=<ID> | network=<NET> | position=<PDA> | epoch=<EPOCH>
 //
 // The wallet signature is turned into the x25519 secret with HKDF-SHA-256
 // (RFC 5869; salt = the message domain, info = a fixed label, 32 bytes out).
@@ -30,10 +30,9 @@ import { createSession, decryptOutput } from "./encryption.ts";
 import { x25519 } from "@arcium-hq/client";
 
 /** First line of every Viewing Key message (also the HKDF salt). */
-export const VIEWING_KEY_MESSAGE_DOMAIN = "walnut-solana viewing key v1";
+export const VIEWING_KEY_MESSAGE_DOMAIN = "cendra viewing key v1";
 /** HKDF info label of the x25519 secret. */
-export const VIEWING_KEY_KDF_INFO =
-  "walnut-solana viewing key v1 x25519 secret";
+export const VIEWING_KEY_KDF_INFO = "cendra viewing key v1 x25519 secret";
 /** Ed25519 signature length in bytes. */
 export const WALLET_SIGNATURE_BYTES = 64;
 /** x25519 secret and public key length in bytes. */
@@ -64,7 +63,7 @@ export class ViewingKeyDecryptError extends Error {
 export interface ViewingKeyMessageParams {
   /** The Cendra program id. */
   programId: PublicKey | string;
-  /** A lowercase network name from the Network Profile, such as `devnet`. */
+  /** A lowercase network name from the Network Profile, such as `mainnet`. */
   network: string;
   /** The Position PDA. */
   positionPda: PublicKey | string;
@@ -96,7 +95,7 @@ function epochOf(epoch: bigint | number): bigint {
 
 /**
  * The exact text the wallet signs:
- * `walnut-solana viewing key v1 | program=<ID> | network=<NET> | position=<PDA> | epoch=<EPOCH>`.
+ * `cendra viewing key v1 | program=<ID> | network=<NET> | position=<PDA> | epoch=<EPOCH>`.
  *
  * Fields are separated by ` | `. Public keys are canonical base58 and the epoch
  * is a decimal u64. The network must be a lowercase `[a-z0-9-]` name so no

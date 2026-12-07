@@ -1,8 +1,28 @@
 {
-  "name": "@cendra/sdk",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Typed client SDK for the Cendra-Solana program",
+  "name": "@cendrahq/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client SDK for Cendra, confidential lending on Solana with Arcium MPC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Iam-jayant/cendra.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://cendrahq.vercel.app",
+  "bugs": {
+    "url": "https://github.com/Iam-jayant/cendra/issues"
+  },
+  "keywords": [
+    "solana",
+    "lending",
+    "confidential",
+    "arcium",
+    "mpc",
+    "defi"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,6 +35,11 @@
   "files": [
     "dist"
   ],
+  "dependencies": {
+    "@anchor-lang/core": "1.0.2",
+    "@arcium-hq/client": "0.16.0",
+    "@solana/web3.js": "^1.95.4"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json && tsc -p tsconfig.tx-size.json && tsc -p tsconfig.bench.json",
@@ -23,14 +48,15 @@
     "bench": "node bench/run.ts",
     "bench:latency": "node bench/run.ts latency",
     "bench:contention": "node bench/run.ts contention",
-    "bench:init-devnet": "node bench/init.ts",
+    "bench:init": "node bench/init.ts",
     "demo:balance": "node demo/balance-demo.ts",
     "demo:loan": "node demo/loan-demo.ts",
     "demo:lend": "node demo/lend-e2e.ts",
     "demo:private": "node demo/private-e2e.ts",
     "demo:supply": "node demo/supply-demo.ts",
-    "demo:oracle": "node demo/oracle-devnet.ts",
+    "demo:oracle": "node demo/oracle-check.ts",
     "bench:selftest": "node --test bench/stats.test.ts",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "node -e \"require('fs').accessSync('dist/index.js')\""
   }
 }

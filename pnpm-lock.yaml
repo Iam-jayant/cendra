@@ -69,7 +69,17 @@ importers:
 
   packages/reference-model: {}
 
-  packages/sdk: {}
+  packages/sdk:
+    dependencies:
+      '@anchor-lang/core':
+        specifier: 1.0.2
+        version: 1.0.2(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)
+      '@arcium-hq/client':
+        specifier: 0.16.0
+        version: 0.16.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)
+      '@solana/web3.js':
+        specifier: ^1.95.4
+        version: 1.99.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)
 
   web:
     dependencies:
@@ -79,7 +89,7 @@ importers:
       '@arcium-hq/client':
         specifier: 0.16.0
         version: 0.16.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)
-      '@cendra/sdk':
+      '@cendrahq/sdk':
         specifier: workspace:*
         version: link:../packages/sdk
       '@noble/hashes':

@@ -4,7 +4,7 @@
 // anything, because building an instruction needs only the Arcium IDL. The
 // live effect of either instruction (rent returned, fee returned) needs a
 // cluster and is not tested here; it is covered by tests/failure-matrix.ts
-// (items 12 and 13) and the devnet runs.
+// (items 12 and 13) and the cluster runs.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

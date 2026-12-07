@@ -41,7 +41,7 @@ async function keyFor(
 ): Promise<ViewingKeyMaterial> {
   const message = viewingKeyMessageBytes({
     programId: options.program ?? PROGRAM,
-    network: options.network ?? "devnet",
+    network: options.network ?? "mainnet",
     positionPda: options.position ?? POSITION,
     epoch: options.epoch ?? 0,
   });
@@ -194,7 +194,7 @@ test("a session unlocked from the right wallet signature reads; one from another
   const message = (epoch: number) =>
     viewingKeyMessageBytes({
       programId: PROGRAM,
-      network: "devnet",
+      network: "mainnet",
       positionPda: POSITION,
       epoch,
     });

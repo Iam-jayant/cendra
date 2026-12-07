@@ -11,7 +11,7 @@
 // nonce the PROGRAM derives from the Position address and the unique Operation
 // Intent sequence (programs/cendra/src/state/nonce.rs):
 //
-//   n = u128_le(sha256("walnut:position-output-nonce:v1" | position | seq_le)
+//   n = u128_le(sha256("cendra:position-output-nonce:v1" | position | seq_le)
 //         [0..16]) & (2^127 - 1)
 //
 // The circuit output nonce is n + 1. The client never chooses it; this module
@@ -22,7 +22,7 @@ import { NonceLedger } from "./encryption.ts";
 import { u64ToLeBytes } from "./pda.ts";
 
 /** Domain separator of the derivation. */
-export const OUTPUT_NONCE_DOMAIN = "walnut:position-output-nonce:v1";
+export const OUTPUT_NONCE_DOMAIN = "cendra:position-output-nonce:v1";
 
 const MASK_127 = (1n << 127n) - 1n;
 

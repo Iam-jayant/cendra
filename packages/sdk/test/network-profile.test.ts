@@ -2,7 +2,6 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fileURLToPath } from "node:url";
 import { getArciumProgramId } from "@arcium-hq/client";
 import { PublicKey } from "@solana/web3.js";
 import {
@@ -13,9 +12,6 @@ import {
   WSOL_MINT,
 } from "../src/index.ts";
 
-const DEVNET_PATH = fileURLToPath(
-  new URL("../../../config/networks/devnet.json", import.meta.url),
-);
 const CENDRA = "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea";
 // Arbitrary valid addresses derived at runtime, so no high-entropy literal sits in the repo.
 const KEY_A = new PublicKey(new Uint8Array(32).fill(1)).toBase58();
@@ -23,12 +19,12 @@ const KEY_B = new PublicKey(new Uint8Array(32).fill(2)).toBase58();
 const FEED_SOL = "0x" + "ab".repeat(32);
 const FEED_USDC = "cd".repeat(32);
 
-function devnet(): Record<string, unknown> {
+function localnet(): Record<string, unknown> {
   return {
-    network: "devnet",
-    solanaCluster: "devnet",
-    rpc: { default: "https://api.devnet.solana.com" },
-    arcium: { clusterOffset: 456 },
+    network: "localnet",
+    solanaCluster: "localnet",
+    rpc: { default: "http://127.0.0.1:8899" },
+    arcium: { clusterOffset: 1 },
     program: { cendra: CENDRA },
   };
 }
@@ -53,23 +49,16 @@ function codes(input: unknown): string[] {
   return result.ok ? [] : result.issues.map((i) => `${i.path}:${i.code}`);
 }
 
-test("config/networks/devnet.json is a valid profile", async () => {
-  const profile = await loadNetworkProfile(DEVNET_PATH);
-  assert.equal(profile.network, "devnet");
-  assert.equal(profile.arcium.clusterOffset, 456);
-  assert.equal(profile.program.cendra, CENDRA);
-});
-
 test("a complete mainnet profile is valid", () => {
   const result = validateNetworkProfile(mainnet());
   assert.equal(result.ok, true);
 });
 
-test("a devnet profile may carry the optional fields", () => {
+test("a localnet profile may carry the optional fields", () => {
   const result = validateNetworkProfile({
-    ...devnet(),
+    ...localnet(),
     arcium: {
-      clusterOffset: 456,
+      clusterOffset: 1,
       programId: getArciumProgramId().toBase58(),
     },
     mints: { wsol: WSOL_MINT, usdc: KEY_A },
@@ -79,32 +68,22 @@ test("a devnet profile may carry the optional fields", () => {
   assert.equal(result.ok, true);
 });
 
-test("rejects mainnet with the devnet offset and devnet with the mainnet offset", () => {
-  const wrongMainnet = { ...mainnet(), arcium: { clusterOffset: 456 } };
-  assert.deepEqual(codes(wrongMainnet), [
-    "arcium.clusterOffset:CLUSTER_OFFSET_MISMATCH",
-  ]);
-  const wrongDevnet = { ...devnet(), arcium: { clusterOffset: 2026 } };
-  assert.deepEqual(codes(wrongDevnet), [
+test("rejects mainnet with another cluster offset", () => {
+  const wrong = { ...mainnet(), arcium: { clusterOffset: 1 } };
+  assert.deepEqual(codes(wrong), [
     "arcium.clusterOffset:CLUSTER_OFFSET_MISMATCH",
   ]);
 });
 
 test("localnet accepts any u32 offset and http", () => {
-  const result = validateNetworkProfile({
-    network: "localnet",
-    solanaCluster: "localnet",
-    rpc: { default: "http://127.0.0.1:8899" },
-    arcium: { clusterOffset: 1 },
-    program: { cendra: CENDRA },
-  });
+  const result = validateNetworkProfile(localnet());
   assert.equal(result.ok, true);
 });
 
 test("reports every problem at once", () => {
   const found = codes({
     network: "testnet",
-    solanaCluster: "devnet",
+    solanaCluster: "localnet",
     rpc: { default: "ftp://example.com" },
     arcium: { clusterOffset: -1 },
     program: { cendra: "not-a-key" },
@@ -157,27 +136,23 @@ test("mainnet policy: no processed commitment, confirmation must be required, ca
   ]);
 });
 
-test("rejects http outside localnet and an RPC host of the wrong network", () => {
+test("rejects http outside localnet and a test cluster RPC on mainnet", () => {
   assert.deepEqual(
-    codes({ ...devnet(), rpc: { default: "http://api.devnet.solana.com" } }),
+    codes({
+      ...mainnet(),
+      rpc: { default: "http://api.mainnet-beta.solana.com" },
+    }),
     ["rpc.default:INSECURE_URL"],
   );
   assert.deepEqual(
-    codes({
-      ...devnet(),
-      rpc: { default: "https://api.mainnet-beta.solana.com" },
-    }),
-    ["rpc.default:RPC_NETWORK_MISMATCH"],
-  );
-  assert.deepEqual(
-    codes({ ...mainnet(), rpc: { default: "https://api.devnet.solana.com" } }),
+    codes({ ...mainnet(), rpc: { default: "https://api.testnet.solana.com" } }),
     ["rpc.default:RPC_NETWORK_MISMATCH"],
   );
 });
 
 test("an API key in the RPC URL is a warning that fails by default and tells users to use env", () => {
   const profile = {
-    ...devnet(),
+    ...localnet(),
     rpc: { default: "https://rpc.example.com/?api-key=SECRET123" },
   };
   const strict = validateNetworkProfile(profile);
@@ -194,20 +169,23 @@ test("an API key in the RPC URL is a warning that fails by default and tells use
   if (lenient.ok) assert.equal(lenient.warnings.length, 1);
   assert.deepEqual(
     codes({
-      ...devnet(),
+      ...localnet(),
       rpc: { default: "https://rpc.example.com/?apikey=x" },
     }),
     ["rpc.default:SECRET_IN_URL"],
   );
   assert.deepEqual(
-    codes({ ...devnet(), rpc: { default: "https://user:pw@rpc.example.com" } }),
+    codes({
+      ...localnet(),
+      rpc: { default: "https://user:pw@rpc.example.com" },
+    }),
     ["rpc.default:SECRET_IN_URL"],
   );
 });
 
 test("rejects secret-looking fields and base58 secret-key-sized values", () => {
   const found = codes({
-    ...devnet(),
+    ...localnet(),
     privateKey: "x",
     program: { cendra: CENDRA, note: "1".repeat(88) },
   });
@@ -218,14 +196,15 @@ test("rejects secret-looking fields and base58 secret-key-sized values", () => {
 });
 
 test("rejects a program id that is not an exact base58 public key", () => {
-  assert.deepEqual(codes({ ...devnet(), program: { cendra: CENDRA + "0" } }), [
-    "program.cendra:INVALID_PUBKEY",
-  ]);
+  assert.deepEqual(
+    codes({ ...localnet(), program: { cendra: CENDRA + "0" } }),
+    ["program.cendra:INVALID_PUBKEY"],
+  );
 });
 
 test("rejects a different Arcium program id and non-objects", () => {
   assert.deepEqual(
-    codes({ ...devnet(), arcium: { clusterOffset: 456, programId: KEY_A } }),
+    codes({ ...localnet(), arcium: { clusterOffset: 1, programId: KEY_A } }),
     ["arcium.programId:ARCIUM_PROGRAM_MISMATCH"],
   );
   assert.deepEqual(codes(null), [":NOT_AN_OBJECT"]);
@@ -239,7 +218,7 @@ test("loadNetworkProfile throws a typed error listing the issues", async () => {
   const tmp = await dir.mkdtemp(path.join(os.tmpdir(), "cendra-profile-"));
   const file = path.join(tmp, "bad.json");
   try {
-    await dir.writeFile(file, JSON.stringify({ network: "devnet" }));
+    await dir.writeFile(file, JSON.stringify({ network: "mainnet" }));
     await assert.rejects(loadNetworkProfile(file), (error: unknown) => {
       assert.ok(error instanceof NetworkProfileError);
       assert.ok(error.issues.length >= 4);

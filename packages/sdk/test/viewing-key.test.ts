@@ -39,7 +39,7 @@ async function fakeWalletSign(
   return digest;
 }
 
-const messageFor = (epoch: bigint | number, network = "devnet") =>
+const messageFor = (epoch: bigint | number, network = "mainnet") =>
   viewingKeyMessageBytes({
     programId: PROGRAM,
     network,
@@ -48,10 +48,14 @@ const messageFor = (epoch: bigint | number, network = "devnet") =>
   });
 
 test("message matches the golden vectors", () => {
-  const base = { programId: PROGRAM, network: "devnet", positionPda: POSITION };
+  const base = {
+    programId: PROGRAM,
+    network: "mainnet",
+    positionPda: POSITION,
+  };
   assert.equal(
     viewingKeyMessage({ ...base, epoch: 0 }),
-    "walnut-solana viewing key v1 | program=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea | network=devnet | position=11111111111111111111111111111111 | epoch=0",
+    "cendra viewing key v1 | program=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea | network=mainnet | position=11111111111111111111111111111111 | epoch=0",
   );
   assert.equal(
     viewingKeyMessage({
@@ -60,7 +64,7 @@ test("message matches the golden vectors", () => {
       positionPda: new PublicKey(POSITION),
       epoch: 18446744073709551615n,
     }),
-    "walnut-solana viewing key v1 | program=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea | network=mainnet-beta | position=11111111111111111111111111111111 | epoch=18446744073709551615",
+    "cendra viewing key v1 | program=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea | network=mainnet-beta | position=11111111111111111111111111111111 | epoch=18446744073709551615",
   );
   assert.equal(
     new TextDecoder().decode(viewingKeyMessageBytes({ ...base, epoch: 7n })),
@@ -69,7 +73,11 @@ test("message matches the golden vectors", () => {
 });
 
 test("message rejects malformed fields", () => {
-  const base = { programId: PROGRAM, network: "devnet", positionPda: POSITION };
+  const base = {
+    programId: PROGRAM,
+    network: "mainnet",
+    positionPda: POSITION,
+  };
   assert.throws(() => viewingKeyMessage({ ...base, epoch: -1 }), RangeError);
   assert.throws(() => viewingKeyMessage({ ...base, epoch: 1.5 }), RangeError);
   assert.throws(
@@ -99,7 +107,7 @@ test("derivation is deterministic and golden", async () => {
   assert.deepEqual(a.publicKey, x25519.getPublicKey(a.secret));
   assert.equal(
     toHex(a.publicKey),
-    "9059185a67964d63cdcf481b570deebcc9baac7fbf9e570a41ba8b8f8b182a7c",
+    "bc4fbb829076930c3a46b7c612f49b064c60721e9cb20c2deb92e8983f615375",
   );
   await assert.rejects(deriveViewingKey(new Uint8Array(63)), RangeError);
 });
@@ -119,7 +127,7 @@ test("the epoch, position, network, and program change the key", async () => {
     await keyOf(
       viewingKeyMessageBytes({
         programId: PROGRAM,
-        network: "devnet",
+        network: "mainnet",
         positionPda: PROGRAM,
         epoch: 0,
       }),

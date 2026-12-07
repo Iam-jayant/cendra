@@ -1,4 +1,4 @@
-// @cendra/sdk: Network Profile validation, PDA helpers, encryption helpers,
+// @cendrahq/sdk: Network Profile validation, PDA helpers, encryption helpers,
 // queue/callback tracking, typed outcomes, reclaim builders, and the
 // transaction-size check (Task 3.4), the output-nonce derivation and the wSOL
 // unwrap builder (Task 5.4), and Viewing Key derivation, local view, and

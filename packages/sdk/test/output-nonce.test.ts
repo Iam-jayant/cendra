@@ -19,19 +19,19 @@ const viewingKey = new Uint8Array(32).fill(0x33);
 test("derivation matches the Rust vectors", async () => {
   assert.equal(
     await deriveOutputNonceInput(position, 0),
-    0x763669ecad9ce051199b4389985c02ccn,
+    0x2e1c11d8a1311989e9c911c0bd3dc1c1n,
   );
   assert.equal(
     await deriveOutputNonceInput(position, 1n),
-    0x5e39c77fc4f24515e0f25a9d90214f9dn,
+    0x2d1b0bdf129d163fea9ae28079b4acf2n,
   );
   assert.equal(
     await deriveOutputNonceInput(position.toBytes(), 7),
-    0x08b16e4633c91b0d9b42baa8e2b81605n,
+    0x20a7e4f71a2fd8e0de395bcae5d4a757n,
   );
   assert.equal(
     await deriveOutputNonce(position, 0),
-    0x763669ecad9ce051199b4389985c02ccn + 1n,
+    0x2e1c11d8a1311989e9c911c0bd3dc1c1n + 1n,
   );
 });
 

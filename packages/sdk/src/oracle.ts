@@ -30,7 +30,7 @@
 
 import { PublicKey } from "@solana/web3.js";
 
-/** The Pyth Solana receiver program id (devnet and mainnet). */
+/** The Pyth Solana receiver program id. */
 export const PYTH_RECEIVER_PROGRAM_ID = new PublicKey(
   "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
 );
@@ -43,7 +43,7 @@ export const PRICE_UPDATE_V2_DISCRIMINATOR = Uint8Array.from([
 /** Allocated size of a `PriceUpdateV2` account. */
 export const PRICE_UPDATE_V2_LEN = 134;
 
-/** Pyth feed ids (hex, no 0x). Identical on devnet and mainnet. */
+/** Pyth feed ids (hex, no 0x). */
 export const PYTH_FEED_IDS = {
   "SOL/USD": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
   "USDC/USD":
