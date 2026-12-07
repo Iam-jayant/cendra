@@ -37,7 +37,7 @@ import {
   type LendOp,
   type PositionBalances,
   type ViewingKeyMaterial,
-} from "@cendra/sdk";
+} from "@cendrahq/sdk";
 import {
   ComputeBudgetProgram,
   SystemProgram,

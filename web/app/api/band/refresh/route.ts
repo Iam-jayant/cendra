@@ -11,7 +11,7 @@ import {
   derivePoolStatePda,
   derivePoolCounterPda,
   deriveIntentPda,
-} from "@cendra/sdk";
+} from "@cendrahq/sdk";
 import bs58 from "bs58";
 import cendraIdl from "@/lib/idl/cendra.json";
 import {

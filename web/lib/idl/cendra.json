@@ -17370,7 +17370,7 @@
           {
             "name": "max_price_age_seconds",
             "docs": [
-              "Maximum accepted price age (devnet: 86_400)."
+              "Maximum accepted price age, in seconds."
             ],
             "type": "u32"
           },

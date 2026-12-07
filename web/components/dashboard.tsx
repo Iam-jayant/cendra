@@ -1,7 +1,7 @@
 "use client";
 
 import { useWallet } from "@solana/wallet-adapter-react";
-import { bandEdgesBps, borrowRateBps, RATE_SOURCE_BAND } from "@cendra/sdk";
+import { bandEdgesBps, borrowRateBps, RATE_SOURCE_BAND } from "@cendrahq/sdk";
 import type { ReactNode } from "react";
 import { SOL_DECIMALS, USDC_DECIMALS } from "../lib/config.ts";
 import { formatUnits } from "../lib/format.ts";
@@ -118,8 +118,11 @@ function StatCard({
 }
 
 export function SetupCard() {
-  const { accountState, createAccount, busy, protocol, error } = useCendra();
+  const { accountState, createAccount, busy, protocol, protocolError, error } =
+    useCendra();
 
+  // Without a market there is no account to load; the Market card says so.
+  if (protocolError !== null) return null;
   if (accountState === "loading") {
     return (
       <div
@@ -648,21 +651,29 @@ const ENCRYPTED = (
 );
 
 export function MarketCard() {
-  const { protocol, lending, lendingChecked, refreshBand, busy } = useCendra();
+  const {
+    protocol,
+    protocolError,
+    lending,
+    lendingChecked,
+    refreshBand,
+    busy,
+  } = useCendra();
   const now = useNowSeconds();
 
   if (lending === null || protocol === null) {
     return (
       <section className={SURFACE}>
         <h2 className={TITLE}>Market</h2>
-        {lendingChecked && protocol !== null ? (
+        {protocolError !== null || (lendingChecked && protocol !== null) ? (
           <div className="mt-4 rounded-2xl bg-mist p-4">
             <p className="text-[14px] font-medium text-ink">
               The lending market is being set up
             </p>
             <p className="mt-1 text-[13px] text-ink/55">
-              Supplying and borrowing open as soon as it is ready. Deposits and
-              withdrawals work now.
+              {protocolError !== null
+                ? "Deposits, supplying and borrowing open as soon as it is ready."
+                : "Supplying and borrowing open as soon as it is ready. Deposits and withdrawals work now."}
             </p>
           </div>
         ) : (

@@ -11,7 +11,7 @@ import {
   repayBurn,
   supplySharesFor,
   withdrawSupplyBurn,
-} from "@cendra/sdk";
+} from "@cendrahq/sdk";
 import { useState, type ReactNode } from "react";
 import { SOL_DECIMALS, SOL_FEE_RESERVE, USDC_DECIMALS } from "../lib/config.ts";
 import { formatUnits, parseUnits, toInputString } from "../lib/format.ts";

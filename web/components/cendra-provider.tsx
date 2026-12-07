@@ -12,7 +12,7 @@ import {
   type PoolOp,
   type PositionBalances,
   type WalletEventSource,
-} from "@cendra/sdk";
+} from "@cendrahq/sdk";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey, type Connection, type Transaction } from "@solana/web3.js";
 import {
@@ -48,6 +48,7 @@ import {
   NETWORK,
   PROGRAM_ID,
   rpcUrl,
+  USDC_MINT,
   WSOL_MINT,
 } from "../lib/config.ts";
 import {
@@ -223,10 +224,7 @@ export function CendraProvider({ children }: { children: ReactNode }) {
       const key = publicKey
         ? `cendra_act_${publicKey.toBase58()}`
         : "cendra_act_guest";
-      // History saved under the project's previous name is still read.
-      const raw =
-        localStorage.getItem(key) ??
-        localStorage.getItem(key.replace("cendra_", "walnut_"));
+      const raw = localStorage.getItem(key);
       if (raw) {
         const items = JSON.parse(raw);
         if (Array.isArray(items)) {
@@ -262,7 +260,6 @@ export function CendraProvider({ children }: { children: ReactNode }) {
         ? `cendra_act_${publicKey.toBase58()}`
         : "cendra_act_guest";
       localStorage.removeItem(key);
-      localStorage.removeItem(key.replace("cendra_", "walnut_"));
     }
     showToast({
       type: "info",
@@ -381,11 +378,22 @@ export function CendraProvider({ children }: { children: ReactNode }) {
 
   // ---- reading
   const refresh = useCallback(async () => {
-    if (publicKey === null || protocol === null) return;
+    if (publicKey === null) return;
     setRefreshing(true);
     try {
       const owner = publicKey;
-      const wsolAddress = ataAddress(owner, WSOL_MINT);
+      // The public wallet balances do not depend on the lending market.
+      const [lamports, usdc, wsol] = await Promise.all([
+        chain.connection.getBalance(owner, "confirmed"),
+        tokenBalanceOf(chain.connection, ataAddress(owner, USDC_MINT)),
+        tokenBalanceOf(chain.connection, ataAddress(owner, WSOL_MINT)),
+      ]);
+      setWalletBalances({
+        sol: BigInt(lamports),
+        usdc: usdc ?? 0n,
+        wsol: wsol ?? 0n,
+      });
+      if (protocol === null) return;
       void Promise.all([
         loadLendingView(chain, protocol),
         detectPrivateMode(chain, protocol).catch(() => false),
@@ -396,24 +404,11 @@ export function CendraProvider({ children }: { children: ReactNode }) {
           setLendingChecked(true);
         })
         .catch(() => undefined);
-      const [position, lamports, usdc, wsol] = await Promise.all([
-        fetchAccount<PositionAccount>(
-          chain.program,
-          "position",
-          positionAddress(owner),
-        ),
-        chain.connection.getBalance(owner, "confirmed"),
-        tokenBalanceOf(
-          chain.connection,
-          ataAddress(owner, protocol.market.usdcMint),
-        ),
-        tokenBalanceOf(chain.connection, wsolAddress),
-      ]);
-      setWalletBalances({
-        sol: BigInt(lamports),
-        usdc: usdc ?? 0n,
-        wsol: wsol ?? 0n,
-      });
+      const position = await fetchAccount<PositionAccount>(
+        chain.program,
+        "position",
+        positionAddress(owner),
+      );
       positionRef.current = position;
       if (position === null) {
         setAccountState("none");

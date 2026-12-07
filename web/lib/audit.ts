@@ -10,7 +10,7 @@ import {
   hexToBytes,
   type DisclosedFields,
   type Disclosure,
-} from "@cendra/sdk";
+} from "@cendrahq/sdk";
 import { PublicKey, type Connection } from "@solana/web3.js";
 import bs58 from "bs58";
 import { PROGRAM_ID } from "./config.ts";

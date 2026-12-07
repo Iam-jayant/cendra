@@ -18,7 +18,7 @@ import {
   u64ToLeBytes,
   type LendingPool,
   type RateParams,
-} from "@cendra/sdk";
+} from "@cendrahq/sdk";
 import {
   Connection,
   PublicKey,

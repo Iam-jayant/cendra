@@ -1,8 +1,9 @@
 // Public configuration of the Cendra deployment. No secrets live here.
 import { PublicKey } from "@solana/web3.js";
 
-export const NETWORK = "devnet";
+export const NETWORK = "mainnet";
 export const NETWORK_LABEL = "Solana";
+// Program, market and keys below are updated after each deployment.
 export const PROGRAM_ID = new PublicKey(
   "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
 );
@@ -10,16 +11,17 @@ export const MARKET_ADDRESS = new PublicKey(
   "Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr",
 );
 export const USDC_MINT = new PublicKey(
-  "GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT",
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
 );
 export const WSOL_MINT = new PublicKey(
   "So11111111111111111111111111111111111111112",
 );
 /** Arcium cluster offset. */
-export const CLUSTER_OFFSET = 456;
+export const CLUSTER_OFFSET = 2026;
 
-export const DEFAULT_RPC_URL = "https://api.devnet.solana.com";
-export const FAUCET_URL = "https://faucet.solana.com";
+// Keyless and usable from a browser (api.mainnet-beta.solana.com refuses
+// browser requests). Set NEXT_PUBLIC_RPC_URL to your own provider in production.
+export const DEFAULT_RPC_URL = "https://solana-rpc.publicnode.com";
 export const SOL_DECIMALS = 9;
 export const USDC_DECIMALS = 6;
 /** Used when the Pyth price account cannot be read: 150 USDC per SOL. */
