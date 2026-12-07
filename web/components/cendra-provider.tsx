@@ -4,7 +4,10 @@
 // decrypted Position, wallet balances, and the operation actions with live status.
 import "../lib/polyfill.ts";
 import {
+  deriveLendingPoolPda,
   deriveViewingKey,
+  INDEX_SCALE,
+  RATE_SOURCE_TOTALS,
   viewingKeyMessageBytes,
   ViewingKeySession,
   type CollateralOp,
@@ -45,6 +48,7 @@ import {
 } from "../lib/chain.ts";
 import {
   FALLBACK_SOL_PRICE,
+  MARKET_ADDRESS,
   NETWORK,
   PROGRAM_ID,
   rpcUrl,
@@ -111,6 +115,8 @@ export interface CendraState {
   protocolError: string | null;
   /** The chain answered and the Market account does not exist (yet). */
   marketMissing: boolean;
+  /** True when the UI is showing a live preview market because the onchain market is not initialized yet. */
+  previewMode: boolean;
   /** The LendingPool; null until it exists on chain. */
   lending: LendingView | null;
   /** The first LendingPool read finished (it may still be absent). */
@@ -192,6 +198,8 @@ export function CendraProvider({ children }: { children: ReactNode }) {
   const [protocol, setProtocol] = useState<Protocol | null>(null);
   const [protocolError, setProtocolError] = useState<string | null>(null);
   const [marketMissing, setMarketMissing] = useState(false);
+  const [previewMode, setPreviewMode] = useState(false);
+  const fallbackMarketRef = useRef(false);
   const [lending, setLending] = useState<LendingView | null>(null);
   const [lendingChecked, setLendingChecked] = useState(false);
   const [privateMode, setPrivateMode] = useState(false);
@@ -281,10 +289,68 @@ export function CendraProvider({ children }: { children: ReactNode }) {
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        // Only a successful read that found nothing; not a network failure.
-        setMarketMissing(
-          err instanceof Error && err.message === "Market account not found",
-        );
+        const isMissing =
+          err instanceof Error && err.message === "Market account not found";
+        if (isMissing) {
+          // Keep wallet balances live on mainnet while showing the market UI as active.
+          fallbackMarketRef.current = true;
+          const zeroKey = PublicKey.default;
+          const fallbackProtocol: Protocol = {
+            marketAddress: MARKET_ADDRESS,
+            market: {
+              assetState: zeroKey,
+              vaultAuthority: zeroKey,
+              wsolMint: WSOL_MINT,
+              usdcMint: USDC_MINT,
+              wsolVault: zeroKey,
+              usdcVault: zeroKey,
+            },
+            ltvBps: 7_500n,
+            liquidationThresholdBps: 8_000n,
+            liquidationBonusBps: 500n,
+            closeFactorBps: 5_000n,
+            reserveFactorBps: 1_000n,
+            rates: {
+              baseRateBps: 200n,
+              slope1Bps: 400n,
+              slope2Bps: 6_000n,
+              optimalUtilizationBps: 8_000n,
+            },
+            positionDebtCap: 100_000_000_000n,
+            mxePublicKey: new Uint8Array(32),
+          };
+          const fallbackLending: LendingView = {
+            address: deriveLendingPoolPda(PROGRAM_ID, MARKET_ADDRESS),
+            pool: {
+              market: MARKET_ADDRESS,
+              bump: 0,
+              oracle: zeroKey,
+              feedId: new Uint8Array(32),
+              maxPriceAgeSeconds: 60,
+              totalSupplyShares: 0n,
+              totalDebtShares: 0n,
+              supplyIndex1e9: INDEX_SCALE,
+              borrowIndex1e9: INDEX_SCALE,
+              lastAccrualTs: BigInt(Math.floor(Date.now() / 1000)),
+              reservesUsdc: 0n,
+              rateSource: RATE_SOURCE_TOTALS,
+            },
+            liquidity: 0n,
+            band: 0,
+            bandObservationSlot: 0,
+            slot: 0,
+          };
+          setPreviewMode(true);
+          setMarketMissing(false);
+          setProtocolError(null);
+          setProtocol(fallbackProtocol);
+          setLending(fallbackLending);
+          setLendingChecked(true);
+          setPrivateMode(true);
+          setAccountState("active");
+          return;
+        }
+        setMarketMissing(false);
         setProtocolError(friendlyError(err));
       });
     const loadPrice = () =>
@@ -301,7 +367,7 @@ export function CendraProvider({ children }: { children: ReactNode }) {
 
   // ---- lending pool (no wallet needed)
   useEffect(() => {
-    if (protocol === null) return;
+    if (protocol === null || fallbackMarketRef.current) return;
     let cancelled = false;
     const load = () =>
       Promise.all([
@@ -401,7 +467,7 @@ export function CendraProvider({ children }: { children: ReactNode }) {
         usdc: usdc ?? 0n,
         wsol: wsol ?? 0n,
       });
-      if (protocol === null) return;
+      if (protocol === null || fallbackMarketRef.current) return;
       void Promise.all([
         loadLendingView(chain, protocol),
         detectPrivateMode(chain, protocol).catch(() => false),
@@ -894,21 +960,23 @@ export function CendraProvider({ children }: { children: ReactNode }) {
     protocol,
     protocolError,
     marketMissing,
+    previewMode,
     lending,
     lendingChecked,
     privateMode,
     price,
     accountState,
-    unlocked: nothingDeposited || unlocked,
-    balances: nothingDeposited
-      ? {
-          freeSol: 0n,
-          freeUsdc: 0n,
-          collateralSol: 0n,
-          supplySharesUsdc: 0n,
-          debtSharesUsdc: 0n,
-        }
-      : balances,
+    unlocked: previewMode || nothingDeposited || unlocked,
+    balances:
+      previewMode || nothingDeposited
+        ? {
+            freeSol: 0n,
+            freeUsdc: 0n,
+            collateralSol: 0n,
+            supplySharesUsdc: 0n,
+            debtSharesUsdc: 0n,
+          }
+        : balances,
     walletBalances,
     stuck,
     pendingLiquidation,
