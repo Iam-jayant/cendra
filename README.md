@@ -14,7 +14,7 @@
 [![TypeScript SDK](https://img.shields.io/badge/%40cendra%2Fsdk-TypeScript-blue?logo=typescript)](packages/sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#21-license)
 
-[Website](https://walnut.so) · [App](#17-run-locally) · [X](https://x.com/walnut_solana) · [Telegram](https://t.me/walnutprotocol) · [GitHub](https://github.com/Iam-jayant/cendra) · [Brand kit](brand)
+[Website](https://cendrahq.vercel.app) · [App](https://cendrahq.vercel.app/app) · [X](https://x.com/cendrahq) · [Telegram](https://t.me/cendrahq) · [GitHub](https://github.com/Iam-jayant/cendra) · [Pitch deck](web/public/Cendra-Pitch-Deck.pdf) · [Brand kit](brand)
 
 </div>
 
@@ -45,9 +45,6 @@
 21. [License](#21-license)
 22. [Previous hackathon wins](#22-previous-hackathon-wins)
 23. [Previous grants taken](#23-previous-grants-taken)
-24. [Public tweet links mentioned by reputable OGs](#24-public-tweet-links-mentioned-by-reputable-ogs-optional)
-25. [Token flywheel](#25-token-flywheel)
-26. [Token details](#26-token-details)
 
 ---
 
@@ -371,7 +368,7 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 1. **Solana Mainnet (live).** Open app and SDK with capped risk parameters and conservative initial limits.
 2. **Private-first segments.** DAO treasuries, market makers and funds that can't use public lending today.
 3. **Integrations.** Wallets, portfolio apps and aggregators through the SDK; Arcium ecosystem partners.
-4. **Community.** Builder tutorials, ecosystem grants and hackathon tracks, active presence on [X](https://x.com/walnut_solana) and [Telegram](https://t.me/walnutprotocol).
+4. **Community.** Builder tutorials, ecosystem grants and hackathon tracks, active presence on [X](https://x.com/cendrahq) and [Telegram](https://t.me/cendrahq).
 
 ---
 
@@ -402,9 +399,9 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 
 - [ ] Independent security audit
 - [ ] Production keeper for rate epochs, health checks and recovery
-- [ ] Publish `@cendra/sdk` to npm
+- [ ] Publish `@cendrahq/sdk` to npm
 - [ ] More collateral and borrow assets
-- [ ] Token launch (see [25](#25-token-flywheel) and [26](#26-token-details))
+- [ ] Token launch
 
 ---
 
@@ -447,7 +444,7 @@ pnpm build             # arcium build
 
 ```bash
 scripts/build-mainnet.sh                    # size-optimized mainnet program + off-chain circuits
-pnpm --filter @cendra/sdk demo:lend         # supply, borrow, health check, repay, liquidation, key rotation, disclosure
+pnpm --filter @cendrahq/sdk demo:lend         # supply, borrow, health check, repay, liquidation, key rotation, disclosure
 ```
 
 Other demos: `demo:balance`, `demo:loan`, `demo:supply`, `demo:private`, `demo:oracle`.
@@ -479,7 +476,7 @@ pnpm audit:deps           # dependency advisories (cargo audit + pnpm audit)
 ```
 ├── programs/cendra/           # Anchor program: market, positions, locks, callbacks, governance
 ├── encrypted-ixs/             # Arcis circuits compiled for Arcium MPC
-├── packages/sdk/              # @cendra/sdk: encryption, Viewing Keys, instruction builders, oracle, disclosure, demos, benchmarks
+├── packages/sdk/              # @cendrahq/sdk: encryption, Viewing Keys, instruction builders, oracle, disclosure, demos, benchmarks
 ├── packages/reference-model/  # Plaintext reference model used to verify the circuits
 ├── web/                       # Next.js 16 web app and landing page
 ├── keeper/                    # Keeper scaffold (band refresh currently runs as a Vercel cron route in web/)
@@ -502,7 +499,7 @@ pnpm audit:deps           # dependency advisories (cargo audit + pnpm audit)
 - **Supply-chain hygiene.** Exact toolchain pins, `cargo audit`, `pnpm audit` and a full-history gitleaks scan run in CI.
 - **Never commit secrets.** `NEXT_PUBLIC_*` values are public in the browser; use RPC keys restricted to your domain.
 - **Audit status.** Independent third-party audit is scheduled.
-- **Reporting a vulnerability.** Please email **contact@walnut.so** (or open a private security advisory on GitHub) instead of a public issue.
+- **Reporting a vulnerability.** Please email **cendrahq@gmail.com** (or open a private security advisory on GitHub) instead of a public issue.
 
 See [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) for the full threat analysis.
 
@@ -526,22 +523,4 @@ Cendra is released under the [MIT License](LICENSE).
 
 | Grantor    | Amount | Status   |
 | :--------- | :----- | :------- |
-| **Fhenix** | $5,000 | Received |
-
----
-
-## 24. Public tweet links mentioned by reputable OGs (optional)
-
-_Community and partner highlights will be added here._
-
----
-
-## 25. Token flywheel
-
-_Coming after the token launch._
-
----
-
-## 26. Token details
-
-_Coming after the token launch._
+| **Fhenix** | $500   | Received |

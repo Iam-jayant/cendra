@@ -30,7 +30,7 @@ This spec is for testing only. It deliberately skips hardening: no interest, no 
 
 ### Requirement 2: Reuse of deployed components
 
-**User Story:** As the demo operator, I want to reuse the existing devnet deployment, so that the demo runs within the remaining time and funds.
+**User Story:** As the demo operator, I want to reuse the existing test cluster deployment, so that the demo runs within the remaining time and funds.
 
 #### Acceptance Criteria
 
@@ -40,7 +40,7 @@ This spec is for testing only. It deliberately skips hardening: no interest, no 
 
 ### Requirement 3: Demo and test
 
-**User Story:** As a hackathon judge, I want one script that shows the full private loan flow on devnet, so that I can see it work end to end.
+**User Story:** As a hackathon judge, I want one script that shows the full private loan flow on test cluster, so that I can see it work end to end.
 
 #### Acceptance Criteria
 

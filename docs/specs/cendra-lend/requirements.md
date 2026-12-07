@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Cendra-Lend turns the working devnet private-lending product (`cendra-diffn`) into a lending market on Solana with Arcium MPC. It adds an on-chain Pyth price, enforced pause and caps, USDC supply and withdraw for lenders, interest through public indexes, health check and liquidation, Viewing Key rotation, selective disclosure to an auditor, and a landing page at "/" with the existing app moved to "/app". Per-position balances, collateral and debt stay encrypted. Operation amounts stay public. Baseline: program `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`, Arcium cluster 456, branch `v2`, `docs/DEVNET_LOAN_DEMO.md`.
+Cendra-Lend turns the working test cluster private-lending product (`cendra-diffn`) into a lending market on Solana with Arcium MPC. It adds an on-chain Pyth price, enforced pause and caps, USDC supply and withdraw for lenders, interest through public indexes, health check and liquidation, Viewing Key rotation, selective disclosure to an auditor, and a landing page at "/" with the existing app moved to "/app". Per-position balances, collateral and debt stay encrypted. Operation amounts stay public. Baseline: program `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea`, Arcium cluster 456, branch `v2`, an earlier guide.
 
 ## Glossary
 
@@ -35,7 +35,7 @@ Cendra-Lend turns the working devnet private-lending product (`cendra-diffn`) in
 
 1. WHEN a borrow or withdraw-collateral instruction is submitted, THE Program SHALL read the SOL/USD price from the Oracle account and pass it to the Circuit instead of a caller-supplied price.
 2. THE Program SHALL validate the Oracle price with validate_price, using the low bound (price minus confidence) for collateral valuation.
-3. THE Program SHALL apply a maximum price age that is configurable in the Market and set to a devnet-tolerant value.
+3. THE Program SHALL apply a maximum price age that is configurable in the Market and set to a tolerant value.
 4. IF the Oracle account is not the one configured in the Market, THEN THE Program SHALL reject the instruction.
 5. IF validate_price rejects the price, THEN THE Program SHALL reject the instruction and leave the Position unchanged.
 6. THE Program SHALL remove the caller-supplied price argument from the instructions.
@@ -136,7 +136,7 @@ Cendra-Lend turns the working devnet private-lending product (`cendra-diffn`) in
 2. THE Circuit SHALL stay within Arcium's CU limit, using position_op at 5.3e8 CU as the reference.
 3. THE Program SHALL add as few new circuits as the scope allows, reusing existing circuits where possible.
 4. THE Program SHALL keep the existing shield, unshield, deposit, withdraw, collateral, borrow and repay flows working.
-5. THE Program SHALL keep the program id, cluster 456 and branch `v2`, and ship as a single devnet deployment at the end.
+5. THE Program SHALL keep the program id, cluster 456 and branch `v2`, and ship as a single test cluster deployment at the end.
 6. THE Program SHALL leave amounts of supply, withdraw, borrow, repay and liquidation operations public.
 
 ### Requirement 10: Final verification
@@ -146,7 +146,7 @@ Cendra-Lend turns the working devnet private-lending product (`cendra-diffn`) in
 #### Acceptance Criteria
 
 1. THE project SHALL pass the build, lint and unit tests.
-2. WHEN the devnet end-to-end run executes, THE run SHALL perform supply, borrow, interest accrual, repay, withdraw supply, health check, liquidation, Viewing Key rotation and disclosure.
+2. WHEN the test cluster end-to-end run executes, THE run SHALL perform supply, borrow, interest accrual, repay, withdraw supply, health check, liquidation, Viewing Key rotation and disclosure.
 3. IF a step's decrypted or public values differ from the expected values, THEN THE run SHALL fail with a message naming the step.
 4. THE run SHALL show interest accrued to the lender as a Supply_Index increase and a larger USDC withdrawal than the supplied amount.
 5. THE run SHALL show a liquidation refused on a healthy Position.

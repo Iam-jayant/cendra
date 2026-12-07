@@ -61,7 +61,7 @@ This does not make mainnet free. Rent, transaction fees, Arcium computation fees
 - Formulaic encrypted partial liquidation, with Absorb and Recovery Claims for residual bad debt.
 - Owner-authorized selective disclosure to an auditor key.
 - Viewing Key rotation.
-- On-chain caps; devnet first; mainnet only as a capped beta after every gate.
+- On-chain caps; test cluster first; mainnet only as a capped beta after every gate.
 
 Everything else is deferred; see [ADR-0002](0002-deferred-features.md).
 

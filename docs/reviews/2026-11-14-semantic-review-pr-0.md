@@ -151,7 +151,7 @@ Maintain an on-chain debt-position index with resumable cursors, partition work 
 
 A prolonged cluster outage or failed key generation leaves users unable to unshield, repay, rescue collateral, or liquidate debt. Lock release restores account availability but cannot execute any encrypted transition, so it is not a funds-recovery mechanism.
 
-Configure and govern Recovery Peers at deployment, separate the MXE migration authority, and add a tested migration runbook with pause semantics, in-flight computation reconciliation, destination-cluster validation, and resume/abort rules. Arcium documents explicit MXE migration and temporary unavailability: [cluster migration](https://docs.arcium.com/developers/deployment#cluster-migration). Mainnet launch should require a devnet migration drill and a quantified recovery-time objective.
+Configure and govern Recovery Peers at deployment, separate the MXE migration authority, and add a tested migration runbook with pause semantics, in-flight computation reconciliation, destination-cluster validation, and resume/abort rules. Arcium documents explicit MXE migration and temporary unavailability: [cluster migration](https://docs.arcium.com/developers/deployment#cluster-migration). Mainnet launch should require a test cluster migration drill and a quantified recovery-time objective.
 
 </details>
 

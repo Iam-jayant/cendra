@@ -33,7 +33,7 @@ This reduced scope is a safety decision. It removes cross-asset debt, externally
 
 ### Non-negotiable launch policy
 
-1. Devnet is the first public deployment.
+1. Test cluster is the first public deployment.
 2. Mainnet deployment is forbidden until every Mainnet Gate in Requirement 16 passes.
 3. Mainnet starts as a capped beta. Supply, borrow, Position-count, and debt-Position-count caps SHALL be enforced on-chain.
 4. “Production-grade”, “audited”, “first on Solana”, “fully private”, “anonymous”, “FHE”, and “compliance-ready” SHALL NOT appear in public copy unless a dated evidence record supports the exact claim.
@@ -392,7 +392,7 @@ No financial instruction beyond a test counter may be implemented until this req
 16. THE landing page and docs SHALL follow the public-copy rules in the launch policy (no unsupported "production-grade", "audited", "first", "fully private", "anonymous", "FHE", or "compliance-ready" claims), SHALL describe the protocol as using Arcium MPC (not FHE), SHALL lay out correctly from 360 to 1,920 pixels wide, and SHALL meet the mobile Lighthouse targets.
 17. THE Web App SHALL render docs pages from the Markdown files in the Repository's `docs` folder.
 
-### Requirement 16: Devnet, mainnet, and operational gates
+### Requirement 16: Test cluster, mainnet, and operational gates
 
 **User Story:** As a project owner, I want deployment scripts and gated launch criteria, so that mainnet launches only after every safety gate has passed.
 
@@ -401,11 +401,11 @@ No financial instruction beyond a test counter may be implemented until this req
 
 1. Deployment scripts SHALL be idempotent and SHALL verify the program binary, program ID, Arcium cluster, computation definitions, mints, vaults, Pyth feeds, authorities, caps, and Network Profile.
 2. Scripts SHALL refuse mainnet without an explicit confirmation containing the expected program ID and release hash.
-3. Devnet tests SHALL execute every v1 action against the deployed program and web URL.
+3. Test cluster tests SHALL execute every v1 action against the deployed program and web URL.
 4. Mainnet SHALL use the identical reviewed code artifact as the final release candidate, with network-specific configuration and separately verified addresses.
 5. Mainnet launch requires all of the following:
    - Requirement 2 ADR passed;
-   - all CI and devnet end-to-end tests passed;
+   - all CI and test cluster end-to-end tests passed;
    - accounting reference model and differential tests passed;
    - adversarial callback, oracle, concurrency, and liquidation tests passed;
    - measured throughput supports the enforced caps and keeper SLA;

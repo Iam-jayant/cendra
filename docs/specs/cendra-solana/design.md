@@ -341,7 +341,7 @@ Flow:
 The client signs:
 
 ```text
-walnut-solana viewing key v1 |
+cendra viewing key v1 |
 program=<PROGRAM_ID> |
 network=<NETWORK> |
 position=<POSITION_PDA> |
@@ -753,7 +753,7 @@ Recovery actions are shown from on-chain Intent and Pending Shield state rather 
 Network Profiles contain only public configuration. RPC adapters support standard Solana JSON-RPC, so no paid provider is mandatory.
 
 - Localnet uses test-only fixtures.
-- Devnet uses real Arcium devnet, Pyth updates, and Circle devnet USDC.
+- Test cluster uses real Arcium test cluster, Pyth updates, and Circle test cluster USDC.
 - Mainnet uses verified production addresses and separately configured authorities and caps.
 
 Open-source software does not make mainnet operation free. Deployment, rent, Solana transactions, Arcium computations, keeper activity, audits, and liquidity remain real costs. The UI estimates user-paid fees before signing, and operations alert when keeper funds fall below threshold.
@@ -801,5 +801,5 @@ Every failure path preserves custody and moves no financial value.
 - Transaction serialization tests for every largest envelope.
 - Fault injection for RPC loss, callback failure, process restart, duplicate keeper, and cluster delay.
 - Economic simulations for price gaps, utilization shocks, supplier runs, liquidator scarcity, reserve depletion, and rounding dust.
-- Devnet soak testing before mainnet.
+- Test cluster soak testing before mainnet.
 - Independent program, circuit, and economic review after feature freeze.

@@ -2,14 +2,14 @@
 
 ## Overview
 
-Cendra-Lend extends the working devnet loan product (`cendra-diffn`) into a lending market. Per-position balances stay encrypted in `Enc<Shared, PositionSecret>`. Operation amounts, the pool totals and the interest indexes are public. Division never touches a secret: the Program computes every share amount, seize amount and index publicly, and the circuit only multiplies and compares.
+Cendra-Lend extends the working test cluster loan product (`cendra-diffn`) into a lending market. Per-position balances stay encrypted in `Enc<Shared, PositionSecret>`. Operation amounts, the pool totals and the interest indexes are public. Division never touches a secret: the Program computes every share amount, seize amount and index publicly, and the circuit only multiplies and compares.
 
 Two new circuits are added, because each circuit upload costs about 2 to 3.5 SOL:
 
 - `lend_op`: one circuit for all position-mutating lending ops (add or withdraw collateral, borrow, repay, supply, withdraw supply, health check, liquidate). It replaces `position_op`.
 - `disclose_position`: re-seals a field-masked copy of the Position to an auditor key.
 
-`rotate_position_key` already exists and is only registered on devnet and exposed in the App. Existing Positions need no migration: their `debt_shares_usdc` holds plain USDC debt, which equals shares at Borrow_Index 1.0 (`1e9` in the 9-decimal index scale).
+`rotate_position_key` already exists and is only registered on test cluster and exposed in the App. Existing Positions need no migration: their `debt_shares_usdc` holds plain USDC debt, which equals shares at Borrow_Index 1.0 (`1e9` in the 9-decimal index scale).
 
 The baseline is `docs/specs/cendra-diffn/design.md` and the code named there. Program id, cluster 456 and branch `v2` are unchanged.
 
@@ -144,7 +144,7 @@ Instructions:
 
 The caller-supplied `price` argument is removed (Requirement 1.6).
 
-Price. Each price-sensitive queue takes the Pyth `PriceUpdateV2` account. The Program checks `account == pool.oracle`, runs `validate_price` (`oracle/mod.rs`) with `PriceUse::Collateral`, using `price - conf` and `max_price_age_seconds` from the pool (24 h on devnet, since devnet Pyth can be stale), and normalizes to USDC base units per SOL (`price * 10^(expo + 6)`, with the existing `normalize_price`). A rejection returns an error before the Position is locked, so the Position is unchanged (Requirement 1.5).
+Price. Each price-sensitive queue takes the Pyth `PriceUpdateV2` account. The Program checks `account == pool.oracle`, runs `validate_price` (`oracle/mod.rs`) with `PriceUse::Collateral`, using `price - conf` and `max_price_age_seconds` from the pool (24 h on test cluster, since test cluster Pyth can be stale), and normalizes to USDC base units per SOL (`price * 10^(expo + 6)`, with the existing `normalize_price`). A rejection returns an error before the Position is locked, so the Position is unchanged (Requirement 1.5).
 
 Pause and caps. Pause categories come from `market/pause.rs` (`ensure_not_paused`, `ensure_action_allowed`). Supply checks `total_supply_value + amount <= caps.supply_cap_usdc`. Borrow checks `total_debt_value + amount <= caps.total_debt_cap_usdc` publicly and passes `caps.position_debt_cap_usdc` into the circuit as `position_debt_cap`. Add collateral and shield check the per-asset cap, which also bounds collateral to the 1e15 lamport product limit.
 
@@ -156,7 +156,7 @@ Liquidation. The Liquidator pays `repay_amount` USDC into the vault at queue tim
 - `src/lending-pool.ts`: `fetchLendingPool`, `projectIndexes(pool, now)`, `supplyApyBps`, `borrowAprBps`, `utilizationBps`, `accruedDebt(shares, index)`, `accruedSupply(shares, index)`.
 - `src/disclosure.ts`: `buildDiscloseInstruction`, `decryptDisclosure(disclosure, auditorSecret)`.
 - `src/pyth.ts` and `oracle.ts` (existing): used to pick the price account.
-- `demo/lend-e2e.ts`: the devnet end-to-end run.
+- `demo/lend-e2e.ts`: the test cluster end-to-end run.
 
 ### Web (`web/`)
 
@@ -177,7 +177,7 @@ pub struct LendingPool {
     pub bump: u8,
     pub oracle: Pubkey,              // Pyth SOL/USD price account
     pub feed_id: [u8; 32],
-    pub max_price_age_seconds: u32,  // devnet: 86_400
+    pub max_price_age_seconds: u32,  // test cluster: 86_400
     pub total_supply_shares: u128,
     pub total_debt_shares: u128,
     pub supply_index_1e9: u128,      // starts 1e9
@@ -288,7 +288,7 @@ For any sequence of applied lending ops, `total_debt_shares` equals the sum of b
 
 ## Deployment
 
-One upgrade at the end, run by the user from their terminal (agents cannot use the deployer keypair): `scripts/lend-devnet.sh`, one resumable command. Each step checks on-chain state first and is skipped when done; progress is recorded in `artifacts/lend-deploy-state.json`. Before each step that spends funds the script compares the balance with the step's cost plus a reserve and stops with a clear message when short, so a rerun continues.
+One upgrade at the end, run by the user from their terminal (agents cannot use the deployer keypair): `scripts/lend-mainnet.sh`, one resumable command. Each step checks on-chain state first and is skipped when done; progress is recorded in `artifacts/lend-deploy-state.json`. Before each step that spends funds the script compares the balance with the step's cost plus a reserve and stops with a clear message when short, so a rerun continues.
 
 Steps, in order:
 
@@ -316,12 +316,12 @@ The peak is the buffer plus the extend, so reclaiming first is required. Uploads
 
 ## Testing Strategy
 
-Per task: compile checks only (`cargo check`/`cargo test` for the touched crate, `arcium build` for circuit changes, `pnpm typecheck` for TypeScript). One full pass and one devnet end-to-end run at the end.
+Per task: compile checks only (`cargo check`/`cargo test` for the touched crate, `arcium build` for circuit changes, `pnpm typecheck` for TypeScript). One full pass and one test cluster end-to-end run at the end.
 
 - Unit tests (Rust): `lend_op_rules` for all eight ops including boundary at the LTV and liquidation thresholds and overflow edges; share maths and rounding direction; accrual; pause matrix; caps; price validation rejection paths; callback wiring and commitment.
 - SDK: `applyLendOp` matches shared golden vectors with the Rust mirror; index projection and APR/APY helpers.
-- Property tests (100+ iterations each, tag `Feature: cendra-lend, Property N: ...`), for the pure maths: Properties 1 to 6 and 11 in Rust with `proptest`, Properties 3, 4, 5 also in TypeScript with `fast-check` against the SDK helpers. Properties 7 and 8 run against the pure pause and cap functions. Properties 9 and 10 are covered by the devnet run and example tests (MPC cannot run 100 iterations).
+- Property tests (100+ iterations each, tag `Feature: cendra-lend, Property N: ...`), for the pure maths: Properties 1 to 6 and 11 in Rust with `proptest`, Properties 3, 4, 5 also in TypeScript with `fast-check` against the SDK helpers. Properties 7 and 8 run against the pure pause and cap functions. Properties 9 and 10 are covered by the test cluster run and example tests (MPC cannot run 100 iterations).
 - Circuit CU: record the `arcium build` weight for `lend_op` and `disclose_position`; target at most 1.5e9 CU for `lend_op`.
 - Web: component checks (landing has no "FHE", CTA links to `/app`, nav links use `/app`) with example tests; no property tests for UI.
 - Final pass: build, `cargo fmt`, `clippy`, unit tests, typecheck, lint.
-- Devnet end-to-end (`demo/lend-e2e.ts`): supply, borrow, interest accrual (Supply_Index rises), repay, withdraw supply (more USDC than supplied), health check, liquidation refused on a healthy Position, liquidation applied on an unhealthy one, Viewing Key rotation, disclosure and auditor decrypt. A mismatch fails with a message naming the step.
+- Test cluster end-to-end (`demo/lend-e2e.ts`): supply, borrow, interest accrual (Supply_Index rises), repay, withdraw supply (more USDC than supplied), health check, liquidation refused on a healthy Position, liquidation applied on an unhealthy one, Viewing Key rotation, disclosure and auditor decrypt. A mismatch fails with a message naming the step.

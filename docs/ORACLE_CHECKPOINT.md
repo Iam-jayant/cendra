@@ -1,7 +1,7 @@
 # Oracle checkpoint (Task 6.5)
 
 Status of the Pyth oracle core after Tasks 6.1 to 6.5: what is tested, how each
-requirement maps to a test, what the localnet fixture does, the real devnet
+requirement maps to a test, what the localnet fixture does, the real test cluster
 read, and what remains for Task 9.
 
 Authority: `programs/cendra/src/oracle/mod.rs` (`validate_price`). The TypeScript
@@ -79,24 +79,24 @@ The addresses are printed by the test. `Anchor.toml` is unchanged; wiring the
 accounts into `[[test.validator.account]]` is a Task 9 decision because it needs
 a stable publish time (the age bound is at most 300 s).
 
-## Real devnet update
+## Real test cluster update
 
-Script: `pnpm --filter @cendra/sdk demo:oracle` (`packages/sdk/demo/oracle-devnet.ts`).
+Script: `pnpm --filter @cendrahq/sdk demo:oracle` (`packages/sdk/demo/oracle-check.ts`).
 
 Finding: Hermes (`hermes.pyth.network`, including `hermes-beta`) now answers
 HTTP 401 without a Pyth API key, so a keyless signed-update fetch is not
 possible. The script instead reads the REAL `PriceUpdateV2` accounts Pyth's push
-oracle keeps on devnet (shard 0 sponsored feeds, PDAs of
+oracle keeps on test cluster (shard 0 sponsored feeds, PDAs of
 `pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT`), which are owned by the receiver
 program. If `HERMES_API_KEY` is set it also decodes and validates a signed
 Hermes accumulator update.
 
-Feed ids (same on devnet and mainnet, recorded in `packages/sdk/src/oracle.ts`):
+Feed ids (same on test cluster and mainnet, recorded in `packages/sdk/src/oracle.ts`):
 
 - SOL/USD `ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d`
 - USDC/USD `eaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a`
 
-Run of 2026-11-17 against public devnet (slot 523318815, cluster time
+Run of 2026-11-17 against public test cluster (slot 523318815, cluster time
 1794930463):
 
 | Feed     | Account                                        | Price       | Confidence           | Exponent | Age   | Strict (60 s) | Age-neutral                      |
@@ -106,17 +106,17 @@ Run of 2026-11-17 against public devnet (slot 523318815, cluster time
 
 Both accounts are owned by `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` with
 verification level Full and carry the configured feed ids. The strict run
-correctly rejects them: devnet sponsored feeds are pushed only every several
+correctly rejects them: test cluster sponsored feeds are pushed only every several
 minutes, so the 60 s default age bound fails closed, which is the intended
 behavior. The age-neutral run evaluates every other rule (owner, feed,
 confidence, positivity, exponent, normalization, spot-versus-EMA) as of the
-publish time and passes. The SOL price is whatever Pyth's devnet pusher
+publish time and passes. The SOL price is whatever Pyth's test cluster pusher
 publishes; it is not a market reference.
 
-Posting a fresh update to devnet is not done: it needs
+Posting a fresh update to test cluster is not done: it needs
 `@pythnetwork/pyth-solana-receiver` (a new dependency, not approved) and a
 Hermes API key. Once both exist, post with the deployer wallet
-(`~/.config/solana/walnut-deployer.json`) using the receiver SDK's
+(`~/.config/solana/cendra-deployer.json`) using the receiver SDK's
 `postPriceUpdate` flow, then rerun `demo:oracle` against the posted account.
 
 ## Open items for Task 9
@@ -134,4 +134,4 @@ Hermes API key. Once both exist, post with the deployer wallet
 - Decide how localnet loads the fixture accounts (`[[test.validator.account]]`
   with a fresh publish time) and add on-chain tests against them.
 - Obtain a Hermes API key and approve the receiver SDK dependency to post live
-  updates on devnet.
+  updates on test cluster.

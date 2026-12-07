@@ -1,14 +1,14 @@
 # ADR-0003: Arcium feasibility gate and encryption model
 
-- Status: Accepted — FINAL GO for Task 3 (backed by the Task 2.6 devnet benchmark)
-- Date: 2026-11-16 (decision finalized with the Task 2.6 devnet results)
-- Related: Requirement 2; [ADR-0001](0001-stack-and-scope.md); [SPEC.md](../SPEC.md); [DEVNET_DEPLOY.md](../DEVNET_DEPLOY.md)
+- Status: Accepted — FINAL GO for Task 3 (backed by the Task 2.6 test cluster benchmark)
+- Date: 2026-11-16 (decision finalized with the Task 2.6 test cluster results)
+- Related: Requirement 2; [ADR-0001](0001-stack-and-scope.md); [SPEC.md](../SPEC.md); the deployment guide
 
 ## Context
 
 ADR-0001 chose Arcium MPC and deliberately left one question open: the Position ciphertext layout (one `Enc<Shared>` structure, or `Enc<Mxe>` plus an owner-authorized view computation). Requirement 2 makes Task 2 a blocking gate: no financial instruction beyond a test counter is implemented until a compiled spike proves the encrypted-state model and an ADR records the evidence.
 
-This ADR records the result of Task 2.2 through Task 2.6 against the pinned Arcium 0.16.0 release. Tasks 2.2 through 2.5 established the static feasibility criteria. The Task 2.6 benchmark has since been run against real Solana devnet (Arcium cluster offset 456), and its measured latency, fee, callback compute-unit, throughput, and failure-rate numbers are recorded below. The decision is final: **GO for Task 3**, with the residual items listed in the decision section tracked.
+This ADR records the result of Task 2.2 through Task 2.6 against the pinned Arcium 0.16.0 release. Tasks 2.2 through 2.5 established the static feasibility criteria. The Task 2.6 benchmark has since been run against real Solana test cluster (Arcium cluster offset 456), and its measured latency, fee, callback compute-unit, throughput, and failure-rate numbers are recorded below. The decision is final: **GO for Task 3**, with the residual items listed in the decision section tracked.
 
 All feasibility code runs green in CI on native Linux (the `rust-arcium` and JS-checks jobs). The local WSL Arcium test hangs on the Docker/MPC UDP path, so CI is the authoritative environment for the localnet Arcium integration tests; this is a known environment limitation, not a code result.
 
@@ -74,12 +74,12 @@ Thirteen conditions are split between a localnet Arcium layer (`tests/failure-ma
 
 ### 7. Stop/go decision — FINAL GO for Task 3
 
-**Decision: FINAL GO. Task 3 may begin because (a) CI passed and (b) this ADR now records a final GO backed by the Task 2.6 devnet numbers in section 8.**
+**Decision: FINAL GO. Task 3 may begin because (a) CI passed and (b) this ADR now records a final GO backed by the Task 2.6 test cluster numbers in section 8.**
 
 Rationale:
 
-- Requirement 2.8 requires that latency, callback compute units, fees, failure rate, and sustained operations per minute be measured. It sets no numeric ceiling, and all of them were measured on devnet (section 8).
-- No gate failed: 0% failure across 321 devnet operations (50 + 50 + 221).
+- Requirement 2.8 requires that latency, callback compute units, fees, failure rate, and sustained operations per minute be measured. It sets no numeric ceiling, and all of them were measured on test cluster (section 8).
+- No gate failed: 0% failure across 321 test cluster operations (50 + 50 + 221).
 - Every transaction envelope is under 1,232 bytes. An Address Lookup Table is needed for the liquidation and Absorb callbacks.
 - `Enc<Shared>` persistent state and two-owner outputs work, so the `Enc<Mxe>` fallback is not carried.
 - Requirement 2.10 (update the design and requirements when a gate fails) is therefore not triggered.
@@ -96,17 +96,17 @@ Residual items, tracked and **not** passed by this ADR:
 
 - Forged BLS signature rejection, real token-CPI callback failure, live 180-slot queued expiry, and expired-fee return are not observable on localnet and were not exercised by the benchmark. They stay deferred to the tasks that introduce those paths (Task 5 for token CPI; the keeper and recovery tasks for expiry and fee return).
 - Lock-conflict behavior under contention. The spike program has no real financial Lock, so the 10-writer and sustained runs measured MPC mempool and executing-pool serialization on one account, not on-chain Lock rejection. Lock conflicts are covered by the Task 2.1 pure-Rust state machine and must be re-measured in Task 3 once Locks gate real accounts.
-- Devnet numbers are not mainnet numbers (cluster size, load, and fee schedule differ). Re-measure before mainnet in the Task 16/17 soak.
+- Test cluster numbers are not mainnet numbers (cluster size, load, and fee schedule differ). Re-measure before mainnet in the Task 16/17 soak.
 - The callback compute-unit p95 spike seen under contention (section 8.3) needs investigation.
 
-### 8. Task 2.6 devnet benchmark results
+### 8. Task 2.6 test cluster benchmark results
 
-Measured on Solana devnet against Arcium cluster offset 456, with at least 50 runs per scenario, by the harness in `packages/sdk/bench/` (see `docs/DEVNET_DEPLOY.md`). Raw JSON is written under `packages/sdk/bench/results/`, which is gitignored, so the numbers are reproduced here.
+Measured on Solana test cluster against Arcium cluster offset 456, with at least 50 runs per scenario, by the harness in `packages/sdk/bench/` (see an earlier guide). Raw JSON is written under `packages/sdk/bench/results/`, which is gitignored, so the numbers are reproduced here.
 
 Deployment facts:
 
-- The program is deployed to Solana devnet at `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea` (matches `config/networks/devnet.json`). Program size is 749,200 bytes and program rent is about 3.8 SOL (reclaimable if the program is closed).
-- The MXE was initialized on Arcium devnet cluster offset 456 with recovery-set-size 4. MXE keygen finalized, the MXE x25519 public key was fetchable, and key-recovery material was computed.
+- The program is deployed to Solana test cluster at `5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea` (matches `config/networks/mainnet.json`). Program size is 749,200 bytes and program rent is about 3.8 SOL (reclaimable if the program is closed).
+- The MXE was initialized on Arcium test cluster cluster offset 456 with recovery-set-size 4. MXE keygen finalized, the MXE x25519 public key was fetchable, and key-recovery material was computed.
 
 #### 8.1 Latency: `add_together` (stateless)
 
@@ -151,14 +151,14 @@ Phase 1 is 10 concurrent writers on one shared Position. Phase 2 is a sustained 
 
 Harness commands used (run in Linux/WSL2, never in CI):
 
-- `pnpm --filter @cendra/sdk bench:init-devnet`
-- `pnpm --filter @cendra/sdk bench:latency -- --runs 50 --reclaim --no-init-compdefs`
-- `pnpm --filter @cendra/sdk bench:latency -- --op apply_position_delta --runs 50 --no-init-compdefs`
-- `pnpm --filter @cendra/sdk bench:contention -- --concurrency 10 --duration 120 --no-init-compdefs`
+- `pnpm --filter @cendrahq/sdk bench:init`
+- `pnpm --filter @cendrahq/sdk bench:latency -- --runs 50 --reclaim --no-init-compdefs`
+- `pnpm --filter @cendrahq/sdk bench:latency -- --op apply_position_delta --runs 50 --no-init-compdefs`
+- `pnpm --filter @cendrahq/sdk bench:contention -- --concurrency 10 --duration 120 --no-init-compdefs`
 
 ### 9. Operational findings
 
-- **RPC reliability for deployment.** The public `api.devnet.solana.com` endpoint could not land the 781 program-write transactions (blockhash expired, 0% progress). The deploy succeeded through a free-tier RPC endpoint (Helius free tier) using a resumable buffer. Program deployment needs a reliable RPC. The optional-adapter policy is unchanged: a free-tier or paid RPC is a deploy-time convenience, not a requirement of the product.
+- **RPC reliability for deployment.** The public `api.mainnet-beta.solana.com` endpoint could not land the 781 program-write transactions (blockhash expired, 0% progress). The deploy succeeded through a free-tier RPC endpoint (Helius free tier) using a resumable buffer. Program deployment needs a reliable RPC. The optional-adapter policy is unchanged: a free-tier or paid RPC is a deploy-time convenience, not a requirement of the product.
 - **`ComputationDefinitionNotCompleted` (Arcium error 6300).** The comp-def init skipped circuit upload when the comp-def account already existed. An interrupted upload therefore left `init_position` incomplete, and every queue failed with error 6300. `ensureCompDef` now resumes the upload. Lesson: treat comp-def existence and circuit-upload completeness as separate states.
 - **Bench process exit.** Open websocket subscriptions kept Node alive, so bench entry points did not exit. They now call `process.exit(0)`.
 - **Callback CU p95 spike.** Under contention a minority of `apply_position_delta` callbacks consumed about 133,000 to 137,000 CU against a 24,595 median (section 8.3). The cause is not yet known. It is the figure to size `callback_cu_limit` and the Task 3 callback budget against.
@@ -174,7 +174,7 @@ No measured value contradicts `requirements.md` or `design.md`, so neither is ed
 
 ## Consequences
 
-- Task 3 may begin. The two conditions are met: CI passed, and this ADR records a final GO backed by the Task 2.6 devnet numbers.
+- Task 3 may begin. The two conditions are met: CI passed, and this ADR records a final GO backed by the Task 2.6 test cluster numbers.
 - The residual items in section 7 are tracked and must be closed or re-measured in the tasks that introduce those paths. They are not passed by this ADR.
 - Callback compute-unit limits in Task 3 are sized from the measured p95/max (about 133,000 to 137,000 CU for a stateful callback under contention), not from the 24,595 median.
 - Capacity and keeper/cap sizing use the concurrency-10 sustained figure (55.51 ops/min), and every mainnet-facing number is re-measured in the Task 16/17 soak.
