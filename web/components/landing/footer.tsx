@@ -13,6 +13,7 @@ import { PartnerLogo } from "./partner-logo.tsx";
 import { CendraLogo } from "../brand-logo.tsx";
 import { PROGRAM_ID } from "../../lib/config.ts";
 import { LINKS } from "./links.ts";
+import { STAKING_ENABLED } from "../../lib/staking.ts";
 
 const APP_HREF = "/app";
 
@@ -49,6 +50,12 @@ const PILLS: PillItem[] = [
     label: "Launch app",
     href: APP_HREF,
     glyph: "M5 12h14M13 6l6 6-6 6",
+    internal: true,
+  },
+  {
+    label: "Stake",
+    href: STAKING_ENABLED ? "/stake" : "",
+    glyph: "M6 11V7a6 6 0 0112 0v4M5 11h14v10H5z",
     internal: true,
   },
   {
