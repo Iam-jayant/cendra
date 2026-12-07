@@ -5,7 +5,7 @@ export const NETWORK = "mainnet";
 export const NETWORK_LABEL = "Solana";
 // Program, market and keys below are updated after each deployment.
 export const PROGRAM_ID = new PublicKey(
-  "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
+  "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn",
 );
 export const MARKET_ADDRESS = new PublicKey(
   "Du5ZWegZJj1RvpZ2GHVNgsy2MXAhiThpP3AHWRkJEEGr",

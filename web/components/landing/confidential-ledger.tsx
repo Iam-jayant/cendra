@@ -202,7 +202,7 @@ export function ConfidentialLedger() {
                     <span className="text-[10px] text-black/40 block">
                       From
                     </span>
-                    <span className="font-mono text-xs">5Eun..Tcje</span>
+                    <span className="font-mono text-xs">AWEG..akUn</span>
                   </div>
                   <div className="w-5 h-5 rounded-full bg-[#D8D4CB]/70 flex items-center justify-center">
                     <span className="text-[10px] text-black">›</span>

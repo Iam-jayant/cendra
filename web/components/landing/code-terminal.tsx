@@ -199,7 +199,7 @@ export function CodeTerminal() {
                     <span className="text-[#79C0FF]">PublicKey</span>
                     <span className="text-[#E6EDF3]">(</span>
                     <span className="text-[#7EE787]">
-                      &quot;5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea&quot;
+                      &quot;AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn&quot;
                     </span>
                     <span className="text-[#E6EDF3]">),</span>
                   </span>

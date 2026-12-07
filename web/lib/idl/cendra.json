@@ -1,5 +1,5 @@
 {
-  "address": "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
+  "address": "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn",
   "metadata": {
     "name": "cendra",
     "version": "0.1.0",
@@ -4489,7 +4489,7 @@
           "docs": [
             "loader state is parsed by `check_upgrade_authority`."
           ],
-          "address": "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea"
+          "address": "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn"
         },
         {
           "name": "program_data",
@@ -10812,7 +10812,7 @@
           "docs": [
             "loader state is parsed by `check_loader_upgrade_authority`."
           ],
-          "address": "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea"
+          "address": "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn"
         },
         {
           "name": "program_data",
