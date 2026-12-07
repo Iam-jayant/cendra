@@ -109,6 +109,8 @@ export interface CendraState {
   connection: Connection;
   protocol: Protocol | null;
   protocolError: string | null;
+  /** The chain answered and the Market account does not exist (yet). */
+  marketMissing: boolean;
   /** The LendingPool; null until it exists on chain. */
   lending: LendingView | null;
   /** The first LendingPool read finished (it may still be absent). */
@@ -189,6 +191,7 @@ export function CendraProvider({ children }: { children: ReactNode }) {
   );
   const [protocol, setProtocol] = useState<Protocol | null>(null);
   const [protocolError, setProtocolError] = useState<string | null>(null);
+  const [marketMissing, setMarketMissing] = useState(false);
   const [lending, setLending] = useState<LendingView | null>(null);
   const [lendingChecked, setLendingChecked] = useState(false);
   const [privateMode, setPrivateMode] = useState(false);
@@ -277,7 +280,12 @@ export function CendraProvider({ children }: { children: ReactNode }) {
         if (!cancelled) setProtocol(p);
       })
       .catch((err: unknown) => {
-        if (!cancelled) setProtocolError(friendlyError(err));
+        if (cancelled) return;
+        // Only a successful read that found nothing; not a network failure.
+        setMarketMissing(
+          err instanceof Error && err.message === "Market account not found",
+        );
+        setProtocolError(friendlyError(err));
       });
     const loadPrice = () =>
       fetchSolPrice(chain.connection).then((p) => {
@@ -692,7 +700,17 @@ export function CendraProvider({ children }: { children: ReactNode }) {
   const unlock = useCallback(async () => {
     setError(null);
     try {
-      if (publicKey === null || protocol === null) return;
+      if (publicKey === null) return;
+      if (protocol === null && !marketMissing) {
+        showToast({
+          id: "toast-unlock",
+          type: "error",
+          title: "Unlock Failed",
+          message: "Market data has not loaded. Try again in a moment.",
+          duration: 6000,
+        });
+        return;
+      }
       if (wallet.signMessage === undefined) {
         throw new Error(
           "This wallet cannot sign messages, so it cannot unlock private balances.",
@@ -705,11 +723,15 @@ export function CendraProvider({ children }: { children: ReactNode }) {
         message:
           "Please sign the zero-gas Viewing Key message in your wallet...",
       });
-      const position = await fetchAccount<PositionAccount>(
-        chain.program,
-        "position",
-        positionAddress(publicKey),
-      );
+      // Without a Market there can be no Position either.
+      const position =
+        protocol === null
+          ? null
+          : await fetchAccount<PositionAccount>(
+              chain.program,
+              "position",
+              positionAddress(publicKey),
+            );
       const epoch =
         position === null ? 0n : BigInt(position.viewingKeyEpoch.toString());
       const message = viewingKeyMessageBytes({
@@ -731,6 +753,16 @@ export function CendraProvider({ children }: { children: ReactNode }) {
         );
       }
       adoptSession(session);
+      if (protocol === null) {
+        // Nothing has ever been deposited, so every private value is zero.
+        setBalances({
+          freeSol: 0n,
+          freeUsdc: 0n,
+          collateralSol: 0n,
+          supplySharesUsdc: 0n,
+          debtSharesUsdc: 0n,
+        });
+      }
       await refresh();
       updateToast("toast-unlock", {
         type: "success",
@@ -765,6 +797,7 @@ export function CendraProvider({ children }: { children: ReactNode }) {
   }, [
     adoptSession,
     chain,
+    marketMissing,
     protocol,
     publicKey,
     refresh,
@@ -852,17 +885,30 @@ export function CendraProvider({ children }: { children: ReactNode }) {
     });
   }, [adoptSession, chain, track, wallet]);
 
+  // With no Market nothing can have been deposited, so a connected wallet's
+  // private values are known to be zero and there is nothing to unlock.
+  const nothingDeposited = marketMissing && publicKey !== null;
+
   const value: CendraState = {
     connection: chain.connection,
     protocol,
     protocolError,
+    marketMissing,
     lending,
     lendingChecked,
     privateMode,
     price,
     accountState,
-    unlocked,
-    balances,
+    unlocked: nothingDeposited || unlocked,
+    balances: nothingDeposited
+      ? {
+          freeSol: 0n,
+          freeUsdc: 0n,
+          collateralSol: 0n,
+          supplySharesUsdc: 0n,
+          debtSharesUsdc: 0n,
+        }
+      : balances,
     walletBalances,
     stuck,
     pendingLiquidation,

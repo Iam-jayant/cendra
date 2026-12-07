@@ -19,7 +19,7 @@ export function PrivacyPanel() {
   const [formError, setFormError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
-  const blocked = busy || stuck !== null || !unlocked;
+  const blocked = busy || stuck !== null || !unlocked || w.marketMissing;
   const mask = Array.from(selected).reduce((m, bit) => m | bit, 0);
 
   const toggle = (bit: number) => {

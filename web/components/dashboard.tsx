@@ -353,6 +353,7 @@ export function Overview({
     balances,
     price,
     protocol,
+    marketMissing,
     lending,
     walletBalances,
     refresh,
@@ -362,8 +363,13 @@ export function Overview({
   const idx = indexesAt(lending, protocol, now);
   const values = balances === null ? null : positionValues(balances, idx);
   const m =
-    balances !== null && protocol !== null && values !== null
-      ? borrowMetrics(balances, price.price, protocol.ltvBps, values.debt)
+    balances !== null && (protocol !== null || marketMissing) && values !== null
+      ? borrowMetrics(
+          balances,
+          price.price,
+          protocol?.ltvBps ?? 0n,
+          values.debt,
+        )
       : null;
   const health =
     m === null ? null : HEALTH_STYLE[healthOf(m.usedPercent, m.debt)];
@@ -453,6 +459,8 @@ export function Overview({
           <p className="mt-3 text-[14px] text-ink/65">
             {m === null ? (
               "Unlock to see your limit."
+            ) : marketMissing ? (
+              "Borrowing opens when the market is ready."
             ) : noCollateral ? (
               <>
                 Add SOL as collateral to borrow against it.{" "}

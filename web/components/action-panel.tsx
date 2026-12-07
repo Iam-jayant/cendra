@@ -76,13 +76,14 @@ interface AmountFormProps {
 const PUBLIC_AMOUNT_NOTE = "This amount is public onchain.";
 
 function AmountForm(props: AmountFormProps) {
-  const { busy, unlocked, stuck } = useCendra();
+  const { busy, unlocked, stuck, marketMissing } = useCendra();
   const [text, setText] = useState("");
   const amount = parseUnits(text, props.decimals);
   const valid = amount !== null && amount > 0n;
   const warning = valid ? props.warning(amount) : null;
   let blocked: string | null = null;
-  if (props.needsUnlock && !unlocked)
+  if (marketMissing) blocked = "Opens when the lending market is ready.";
+  else if (props.needsUnlock && !unlocked)
     blocked = "Unlock private balances to continue.";
   else if (props.strict === true && warning !== null) blocked = warning;
   else if (stuck !== null)
