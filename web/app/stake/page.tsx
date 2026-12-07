@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { StakePage } from "../../components/stake-page.tsx";
+import { notFound } from "next/navigation";
+import { StakeRoot } from "../../components/stake-root.tsx";
+import { STAKING_ENABLED } from "../../lib/staking.ts";
 
 export const metadata: Metadata = {
   title: "Stake | Cendra",
   description:
-    "Stake CENDRA to participate in protocol governance and earn protocol rewards.",
+    "Lock CENDRA for 30, 90 or 180 days and share in the revenue of the Cendra lending market.",
 };
 
 export default function Page() {
-  return <StakePage />;
+  if (!STAKING_ENABLED) notFound();
+  return <StakeRoot />;
 }
