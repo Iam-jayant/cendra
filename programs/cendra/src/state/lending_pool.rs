@@ -44,7 +44,7 @@ pub struct LendingPool {
     pub oracle: Pubkey,
     /// Pyth feed id.
     pub feed_id: [u8; 32],
-    /// Maximum accepted price age (devnet: 86_400).
+    /// Maximum accepted price age, in seconds.
     pub max_price_age_seconds: u32,
     /// Total supply shares.
     pub total_supply_shares: u128,

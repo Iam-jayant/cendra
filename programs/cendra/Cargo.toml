@@ -13,7 +13,7 @@ name = "cendra"
 [features]
 # `legacy` holds the spike circuits, the public-amount lending path, the
 # retired v1 supply flows and the per-circuit comp def initializers (replaced by
-# `init_comp_def`). Devnet, localnet, tests and CI build with it. The mainnet
+# `init_comp_def`). Localnet and tests build with it. The mainnet
 # build drops it (`--no-default-features`) and keeps only the confidential path.
 # See docs/MAINNET_DEPLOY.md.
 default = ["legacy"]

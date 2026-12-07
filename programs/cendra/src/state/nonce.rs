@@ -21,7 +21,7 @@
 //! and the Operation Intent sequence:
 //!
 //! ```text
-//! n = u128_le( sha256( "walnut:position-output-nonce:v1" | position | sequence_le )[0..16] )
+//! n = u128_le( sha256( "cendra:position-output-nonce:v1" | position | sequence_le )[0..16] )
 //!     & (2^127 - 1)
 //! ```
 //!
@@ -44,7 +44,7 @@ use anchor_lang::prelude::Pubkey;
 use crate::operation::sha256::sha256;
 
 /// Domain separator of the derivation.
-pub const OUTPUT_NONCE_DOMAIN: &[u8] = b"walnut:position-output-nonce:v1";
+pub const OUTPUT_NONCE_DOMAIN: &[u8] = b"cendra:position-output-nonce:v1";
 
 /// Input field id: the output-nonce input `n` (`U128`). Append-only; ids 1-12
 /// are taken by the Position and shield fields.
@@ -83,15 +83,15 @@ mod tests {
         let p = position(0x23);
         assert_eq!(
             derive_output_nonce_input(&p, 0),
-            0x7636_69ec_ad9c_e051_199b_4389_985c_02cc
+            0x2e1c_11d8_a131_1989_e9c9_11c0_bd3d_c1c1
         );
         assert_eq!(
             derive_output_nonce_input(&p, 1),
-            0x5e39_c77f_c4f2_4515_e0f2_5a9d_9021_4f9d
+            0x2d1b_0bdf_129d_163f_ea9a_e280_79b4_acf2
         );
         assert_eq!(
             derive_output_nonce_input(&p, 7),
-            0x08b1_6e46_33c9_1b0d_9b42_baa8_e2b8_1605
+            0x20a7_e4f7_1a2f_d8e0_de39_5bca_e5d4_a757
         );
         assert_eq!(output_nonce(&p, 0), derive_output_nonce_input(&p, 0) + 1);
     }

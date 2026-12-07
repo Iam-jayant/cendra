@@ -102,7 +102,7 @@ fn item02_static_failure_marks_failed() {
 /// with every Lock held, and timeout recovery (abandonment) is the only exit.
 ///
 /// A forged/garbled BLS signature cannot be produced on localnet, so the live
-/// `verify_output` rejection is a devnet observation (Task 2.6); the state-level
+/// `verify_output` rejection is a test cluster observation (Task 2.6); the state-level
 /// invariant is asserted here.
 #[test]
 fn item03_invalid_output_left_queued_then_recovers() {
@@ -151,7 +151,7 @@ fn item04_bad_callback_account_left_queued() {
 ///
 /// The live SPL-token CPI wiring arrives with the vaults in Task 5 (it needs an
 /// SPL token dependency not yet in the crate); the revert-leaves-nothing
-/// invariant is asserted here and noted for devnet in Task 2.6.
+/// invariant is asserted here and noted for the test cluster in Task 2.6.
 #[test]
 fn item05_failed_callback_cpi_left_queued() {
     let (intent, a, b) = queued_scenario(100, 200);

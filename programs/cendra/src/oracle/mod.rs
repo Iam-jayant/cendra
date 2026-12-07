@@ -38,7 +38,7 @@ use crate::math::{
 };
 use crate::operation::OperationKind;
 
-/// The Pyth Solana receiver program id (identical on devnet and mainnet). A
+/// The Pyth Solana receiver program id. A
 /// `PriceUpdateV2` account used by Cendra must be owned by this program.
 pub const PYTH_RECEIVER_PROGRAM_ID: Pubkey =
     Pubkey::from_str_const("rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ");
@@ -323,7 +323,7 @@ pub fn validate_price(
 }
 
 /// [`validate_price`] with an explicit maximum age (cendra-lend: the
-/// `LendingPool` carries a devnet-tolerant age above the governed 300 s
+/// `LendingPool` carries a tolerant age above the governed 300 s
 /// bound). Confidence and deviation bounds are still validated; only the age
 /// bound of [`OracleParams::validate`] is replaced by `max_age_seconds > 0`.
 pub fn validate_price_with_max_age(

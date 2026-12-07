@@ -64,10 +64,10 @@ const INIT_CIRCUIT = "init_position_state";
 const SHIELD_CIRCUIT = "shield_credit";
 const ROTATE_CIRCUIT = "rotate_position_key";
 const SOL_AMOUNT = 54_321_000n;
-const OUTPUT_NONCE_DOMAIN = "walnut:position-output-nonce:v1";
+const OUTPUT_NONCE_DOMAIN = "cendra:position-output-nonce:v1";
 // Mirrors packages/sdk/src/viewing-key.ts.
-const VIEWING_KEY_DOMAIN = "walnut-solana viewing key v1";
-const VIEWING_KEY_INFO = "walnut-solana viewing key v1 x25519 secret";
+const VIEWING_KEY_DOMAIN = "cendra viewing key v1";
+const VIEWING_KEY_INFO = "cendra viewing key v1 x25519 secret";
 
 describe("Cendra Task 5.5: Viewing Key rotation", () => {
   anchor.setProvider(anchor.AnchorProvider.env());

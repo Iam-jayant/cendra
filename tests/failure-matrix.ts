@@ -9,7 +9,7 @@
  *   1  Success callback (Applied) .............. localnet (this file) + Rust
  *   2  Circuit / static failure callback ....... localnet (OutputTooLarge) + Rust
  *   3  Invalid signed output (forged sig) ...... Rust (not forgeable on localnet;
- *                                                devnet observation in Task 2.6)
+ *                                                test cluster observation in Task 2.6)
  *   4  Callback custom-account failure ......... Rust (revert-leaves-nothing)
  *   5  Callback token CPI failure .............. Rust (SPL CPI lands in Task 5)
  *   6  Compute-unit exhaustion ................. localnet (this file) + Rust
@@ -269,7 +269,7 @@ describe("Cendra Task 2.4: failure matrix (localnet layer)", () => {
     // A mempool computation expires after 180 slots; forcing that on a fast
     // localnet is impractical, so this asserts the reclaim instruction is wired
     // with the pinned Arcium 0.16.0 IDL. The live fee return is observed on
-    // devnet in Task 2.6. (@arcium-hq/client exposes claimComputationRent as a
+    // test cluster in Task 2.6. (@arcium-hq/client exposes claimComputationRent as a
     // helper but not reclaimExpiredComputationFee, so it is built directly.)
     const arciumProgram = getArciumProgram(provider);
     const computationOffset = new anchor.BN(randomBytes(8), "hex");

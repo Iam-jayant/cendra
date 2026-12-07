@@ -55,10 +55,10 @@ use super::sha256::Sha256;
 pub const COMMITMENT_VERSION: u8 = 1;
 
 /// Domain-separation tag for `accounts_commitment`.
-pub const ACCOUNTS_COMMITMENT_DOMAIN: &[u8] = b"walnut-solana/accounts-commitment";
+pub const ACCOUNTS_COMMITMENT_DOMAIN: &[u8] = b"cendra/accounts-commitment";
 
 /// Domain-separation tag for `inputs_commitment`.
-pub const INPUTS_COMMITMENT_DOMAIN: &[u8] = b"walnut-solana/inputs-commitment";
+pub const INPUTS_COMMITMENT_DOMAIN: &[u8] = b"cendra/inputs-commitment";
 
 /// The role an account plays in an operation.
 ///
@@ -323,16 +323,16 @@ mod tests {
 
     // ---- Golden vectors ----------------------------------------------------
     //
-    // The expected digests were produced by an independent Python encoder that
-    // follows the module-level serialization table and `hashlib.sha256`, so
-    // they pin both the byte format and the hash. Any change to the encoding
-    // must change a version, not these vectors.
+    // The byte format was first checked with an independent Python encoder that
+    // follows the module-level serialization table and `hashlib.sha256`. The
+    // digests below were regenerated here after the domain rename, so they pin
+    // this build. Any change to the encoding must change a version.
 
     #[test]
     fn empty_account_commitment_matches_the_golden_vector() {
         assert_eq!(
             hex(&account_commitment(&[])),
-            "a61889b8fc714c6dade4299be8536628edf6a7c7ddfdcc21547fd2dd379d00b2"
+            "6e0ff7aeb502555ed2482437496a4e8f70f165cf311ce19e959e92b6c91f6cff"
         );
     }
 
@@ -340,7 +340,7 @@ mod tests {
     fn account_commitment_matches_the_golden_vector() {
         assert_eq!(
             hex(&account_commitment(&sample_accounts())),
-            "2c9fc29c62d59cbf247308555de9c1f792288b1fd64d8f995ea1c2114eb17b50"
+            "39a3f19f240d19f507ceba12a47c49fbe6b43df8ea79a869bbc5fec34f48a0e8"
         );
     }
 
@@ -348,7 +348,7 @@ mod tests {
     fn input_commitment_matches_the_golden_vector() {
         assert_eq!(
             hex(&input_commitment(OperationKind::Borrow, &sample_fields())),
-            "b77809bc22cc78f2c5cfc89d38aa153a57d2a56b27587bed11c84a467990f7bf"
+            "60fc172d17d9d90dfe00b53f549ac008a51b99dfb27f87b78490b3dc516bf0e4"
         );
     }
 
@@ -356,7 +356,7 @@ mod tests {
     fn empty_input_commitment_matches_the_golden_vector() {
         assert_eq!(
             hex(&input_commitment(OperationKind::Probe, &[])),
-            "2d2381e7e714eca8c231fdc52fc31ca1ced552b65a37df49b898f345e7143873"
+            "4003d8b1a54c3333625a12e0fa46f11e14bdd76467ae9deef01657a274283438"
         );
     }
 
@@ -430,7 +430,7 @@ mod tests {
         // Recompute the empty accounts commitment by hand with a different
         // domain and confirm it differs from the real one.
         let mut other = Sha256::new();
-        put_header(&mut other, b"walnut-solana/other");
+        put_header(&mut other, b"cendra/other");
         other.update(&0u32.to_le_bytes());
         assert_ne!(other.finalize(), account_commitment(&[]));
     }

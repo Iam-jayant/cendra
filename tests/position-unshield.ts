@@ -71,7 +71,7 @@ const USDC_SHIELD = 1_234_567n;
 const USDC_UNSHIELD = 1_000_000n;
 const SOL_SHIELD = 54_321_000n;
 const SOL_UNSHIELD = 20_000_000n;
-const OUTPUT_NONCE_DOMAIN = "walnut:position-output-nonce:v1";
+const OUTPUT_NONCE_DOMAIN = "cendra:position-output-nonce:v1";
 
 type Asset = { sol: Record<string, never> } | { usdc: Record<string, never> };
 type ParsedEvent = { name: string; data: Record<string, unknown> };

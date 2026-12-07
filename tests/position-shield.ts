@@ -63,7 +63,7 @@ const INIT_CIRCUIT = "init_position_state";
 const SHIELD_CIRCUIT = "shield_credit";
 const USDC_AMOUNT = 1_234_567n;
 const SOL_AMOUNT = 54_321_000n;
-const OUTPUT_NONCE_DOMAIN = "walnut:position-output-nonce:v1";
+const OUTPUT_NONCE_DOMAIN = "cendra:position-output-nonce:v1";
 
 type ParsedEvent = { name: string; data: Record<string, unknown> };
 

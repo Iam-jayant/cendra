@@ -177,7 +177,7 @@ macro_rules! circuit_source {
         Some(arcium_client::idl::arcium::types::CircuitSource::OffChain(
             arcium_client::idl::arcium::types::OffChainCircuitSource {
                 source: concat!(
-                    "https://github.com/Iam-jayant/walnut-solana/releases/download/circuits-v1/",
+                    "https://github.com/Iam-jayant/cendra/releases/download/circuits-v1/",
                     $name,
                     ".arcis"
                 )
