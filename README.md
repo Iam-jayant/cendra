@@ -395,14 +395,6 @@ All docs: [`docs/README.md`](docs/README.md). More detail: [`docs/ARCHITECTURE.m
 - [x] Solana Mainnet deployment
 - [x] CI: tests, property tests, lint, dependency audit, secret scan
 
-**Next**
-
-- [ ] Independent security audit
-- [ ] Production keeper for rate epochs, health checks and recovery
-- [ ] Publish `@cendrahq/sdk` to npm
-- [ ] More collateral and borrow assets
-- [ ] Token launch
-
 ---
 
 ## 16. Team
