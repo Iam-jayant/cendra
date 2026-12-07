@@ -2,15 +2,15 @@
 // An empty string omits the item from the footer until its URL is set.
 export const LINKS = {
   github: "https://github.com/Iam-jayant/cendra",
-  x: "https://x.com/walnut_solana",
-  telegram: "https://t.me/walnutprotocol",
+  x: "https://x.com/cendrahq",
+  telegram: "https://t.me/cendrahq",
   discord: "",
-  pitchDeck: "https://claude.ai/artifact/XxtoBxHVxryDaex3SMyzEY",
+  pitchDeck: "/Cendra-Pitch-Deck.pdf",
   demoVideo: "",
   litepaper: "/Cendra-Litepaper.pdf",
   docs: "https://github.com/Iam-jayant/cendra/tree/v2/docs",
   maths: "https://github.com/Iam-jayant/cendra/blob/v2/docs/MATHS.md",
   brandKit: "https://github.com/Iam-jayant/cendra/tree/v2/brand",
   ambassador: "",
-  email: "contact@walnut.so",
+  email: "cendrahq@gmail.com",
 } as const;

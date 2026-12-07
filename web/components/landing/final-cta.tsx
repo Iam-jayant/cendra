@@ -72,7 +72,7 @@ export function FinalCta() {
             </p>
             <div className="space-y-3">
               <a
-                href="mailto:contact@walnut.so"
+                href="mailto:cendrahq@gmail.com"
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
               >
                 <div>
@@ -80,13 +80,13 @@ export function FinalCta() {
                     Email Us
                   </div>
                   <div className="text-sm font-semibold text-black group-hover:text-black">
-                    contact@walnut.so
+                    cendrahq@gmail.com
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />
               </a>
               <a
-                href="https://t.me/walnutprotocol"
+                href="https://t.me/cendrahq"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-3.5 rounded-xl border border-black/[0.08] hover:border-[#D8D4CB] hover:bg-[#D8D4CB]/10 transition group"
@@ -96,7 +96,7 @@ export function FinalCta() {
                     Telegram Community
                   </div>
                   <div className="text-sm font-semibold text-black group-hover:text-black">
-                    @walnutprotocol
+                    @cendrahq
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black" />

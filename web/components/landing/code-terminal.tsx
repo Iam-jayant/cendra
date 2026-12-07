@@ -122,7 +122,7 @@ export function CodeTerminal() {
                     <span className="text-[#E6EDF3]">{"}"}</span>{" "}
                     <span className="text-[#FF7B72]">from</span>{" "}
                     <span className="text-[#7EE787]">
-                      &quot;@cendra/sdk&quot;
+                      &quot;@cendrahq/sdk&quot;
                     </span>
                     <span className="text-[#E6EDF3]">;</span>
                   </span>
