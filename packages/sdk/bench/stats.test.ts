@@ -1,9 +1,9 @@
 // Unit tests for the pure statistics helpers (Task 2.6 harness).
 //
-// These are devnet-free and use Node's built-in test runner, so they can be
+// These are mainnet-free and use Node's built-in test runner, so they can be
 // run locally with `pnpm bench:selftest` to sanity-check the math before
-// spending devnet SOL. They are intentionally NOT wired into any `test:*`
-// script, so CI (which has no devnet wallet) never needs them; CI only
+// spending mainnet SOL. They are intentionally NOT wired into any `test:*`
+// script, so CI (which has no mainnet wallet) never needs them; CI only
 // type-checks this file via tsconfig.bench.json.
 
 import { test } from "node:test";

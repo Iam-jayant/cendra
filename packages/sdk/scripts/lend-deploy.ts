@@ -1,4 +1,4 @@
-// Helper for scripts/lend-devnet.sh (cendra-lend task 6.1). Run from the repo
+// Helper for scripts/lend-mainnet.sh (cendra-lend task 6.1). Run from the repo
 // root by the shell script, with ANCHOR_PROVIDER_URL, ANCHOR_WALLET and
 // CENDRA_BENCH_CLUSTER_OFFSET set. Never prints the RPC URL or any key.
 //
@@ -44,7 +44,7 @@ const NEW_CIRCUITS: ReadonlyArray<readonly [circuit: string, init: string]> = [
   ["pool_band", "initPoolBandCompDef"],
 ];
 
-/** The balance circuits an upgraded devnet deployment already has. */
+/** The balance circuits an upgraded mainnet deployment already has. */
 const BASE_CIRCUITS: typeof NEW_CIRCUITS = [
   ["init_pool_state", "initPoolStateCompDef"],
   ["init_position_state", "initPositionStateCompDef"],

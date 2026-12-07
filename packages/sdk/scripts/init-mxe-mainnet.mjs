@@ -9,18 +9,23 @@ import { readFileSync } from "fs";
 import { homedir } from "os";
 
 async function main() {
+  if (process.env.CENDRA_MAINNET_CONFIRM !== "yes") {
+    throw new Error(
+      "This runs on mainnet and spends real SOL. Set CENDRA_MAINNET_CONFIRM=yes",
+    );
+  }
   console.log(
     "Initializing MXE for program 5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea...",
   );
-  console.log("Cluster offset: 456");
+  console.log("Cluster offset: 2026");
 
   // Create minimal provider since createContext will fail without MXE
-  const conn = new Connection("https://api.devnet.solana.com");
+  const conn = new Connection("https://api.mainnet-beta.solana.com");
   const kp = Keypair.fromSecretKey(
     Uint8Array.from(
       JSON.parse(
         readFileSync(
-          homedir() + "/.config/solana/walnut-deployer.json",
+          homedir() + "/.config/solana/cendra-deployer.json",
           "utf-8",
         ),
       ),
@@ -35,7 +40,7 @@ async function main() {
   const programId = new PublicKey(
     "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
   );
-  const clusterOffset = 456;
+  const clusterOffset = 2026;
 
   try {
     console.log("Step 1: initMxePart1...");

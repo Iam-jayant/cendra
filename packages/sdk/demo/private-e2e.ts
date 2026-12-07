@@ -1,12 +1,12 @@
-// Cendra private operations (ADR-0004): devnet end-to-end demo of the
+// Cendra private operations (ADR-0004): mainnet end-to-end demo of the
 // ENCRYPTED-AMOUNT instructions `pool_op`, `position_private` and
 // `liquidate_pool`.
 //
-// Run it AFTER the deployer ran `bash scripts/lend-devnet.sh` (program upgrade
+// Run it AFTER the deployer ran `bash scripts/lend-mainnet.sh` (program upgrade
 // with the private instructions, comp defs `pool_op`, `position_private` and
 // `liquidate_pool` finalized, Pool State active):
 //
-//   pnpm --filter @cendra/sdk demo:private
+//   pnpm --filter @cendrahq/sdk demo:private
 //
 // Steps (each one compares decrypted or public values with the expected
 // values and fails with a message that names the step):
@@ -30,11 +30,11 @@
 // the MXE and submits ciphertexts only. Balances are checked by decrypting the
 // Position with the Viewing Key.
 //
-// State lives under ~/.walnut-demo/devnet (override CENDRA_DEMO_DIR): the demo
+// State lives under ~/.cendra-demo/mainnet (override CENDRA_DEMO_DIR): the demo
 // owner (owner.json, shared with the other demos) and the third borrower
 // (private-third.json). RPC and wallet come from ANCHOR_PROVIDER_URL and
 // ANCHOR_WALLET like the other demos; the RPC URL and any api-key are never
-// printed. Output: artifacts/devnet-private-e2e.json.
+// printed. Output: artifacts/mainnet-private-e2e.json.
 
 import * as anchor from "../src/anchor-shim.ts";
 import { BN } from "../src/anchor-shim.ts";
@@ -102,7 +102,7 @@ import {
   type ViewingKeyMaterial,
 } from "../src/viewing-key.ts";
 
-const NETWORK = "devnet";
+const NETWORK = "mainnet";
 const TOKEN_PROGRAM_ID = new PublicKey(
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
 );
@@ -293,7 +293,7 @@ type AmountSpec =
 function stateDir(): string {
   return (
     process.env["CENDRA_DEMO_DIR"] ??
-    path.join(os.homedir(), ".walnut-demo", NETWORK)
+    path.join(os.homedir(), ".cendra-demo", NETWORK)
   );
 }
 function statusName(status: Json): string {
@@ -306,7 +306,7 @@ function usdc(base: bigint): string {
   return (Number(base) / 1e6).toFixed(6);
 }
 function explorer(signature: string): string {
-  return `https://explorer.solana.com/tx/${signature}?cluster=devnet`;
+  return `https://explorer.solana.com/tx/${signature}`;
 }
 function signMessage(keypair: Keypair, message: Uint8Array): Uint8Array {
   const prefix = Buffer.from("302e020100300506032b657004220420", "hex");
@@ -996,7 +996,7 @@ class PrivateE2E {
       this.ctx.connection.getAccountInfo(this.lendingPool, "confirmed"),
     );
     if (info === null) {
-      throw new Error("LendingPool missing: run scripts/lend-devnet.sh first");
+      throw new Error("LendingPool missing: run scripts/lend-mainnet.sh first");
     }
     return decodeLendingPool(info.data);
   }
@@ -1426,7 +1426,7 @@ class PrivateE2E {
       for (const name of ["poolOp", "positionPrivate", "liquidatePool"]) {
         this.method(name);
       }
-      const hint = "run scripts/lend-devnet.sh first";
+      const hint = "run scripts/lend-mainnet.sh first";
       const pool = await this.readPool();
       this.oracle = pool.oracle;
       const asset = await this.readAsset();
@@ -1852,7 +1852,7 @@ class PrivateE2E {
   writeArtifact(passed: boolean): string {
     const dir = path.join(this.ctx.repoRoot, "artifacts");
     fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, "devnet-private-e2e.json");
+    const file = path.join(dir, "mainnet-private-e2e.json");
     fs.writeFileSync(
       file,
       JSON.stringify(
@@ -1885,7 +1885,7 @@ class PrivateE2E {
 
   summary(): string {
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Cendra devnet private-operations end-to-end run ===");
+    log("\n=== Cendra mainnet private-operations end-to-end run ===");
     log(`program  ${this.programId.toBase58()}`);
     log(`pool     ${this.lendingPool.toBase58()}`);
     log("");
@@ -1907,7 +1907,7 @@ async function main(): Promise<void> {
   anchor.setProvider(ctx.provider);
   const demo = new PrivateE2E(ctx);
   log(
-    `Cendra devnet private-operations demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra mainnet private-operations demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   await demo.setup();

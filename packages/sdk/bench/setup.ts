@@ -2,7 +2,7 @@
 // operation needs are registered and their circuits uploaded. Mirrors the
 // skip-if-exists pattern in the Task 2.2/2.4 tests. Controlled by
 // --init-compdefs (default on); pass --no-init-compdefs on a cluster where the
-// definitions are already provisioned (e.g. a shared devnet deployment).
+// definitions are already provisioned (e.g. a shared mainnet deployment).
 
 import { ensureCompDef } from "./program.ts";
 import type { BenchContext } from "./config.ts";

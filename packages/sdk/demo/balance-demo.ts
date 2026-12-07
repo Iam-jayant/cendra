@@ -1,20 +1,20 @@
-// Task 5.7: devnet balance demo.
+// Task 5.7: mainnet balance demo.
 //
-// Runs the whole Position balance path against REAL Arcium devnet MPC:
+// Runs the whole Position balance path against REAL Arcium mainnet MPC:
 //   shield SOL and USDC -> decrypt locally -> unshield USDC (+ an oversized
 //   request that resolves Zero) -> unshield wSOL, then unwrap it to native SOL
 //   in a SECOND, separate transaction.
 //
 // It is idempotent and resumable: progress is persisted under a state
-// directory OUTSIDE the repository (default ~/.walnut-demo/devnet, override
+// directory OUTSIDE the repository (default ~/.cendra-demo/mainnet, override
 // with CENDRA_DEMO_DIR) and every step also re-checks on-chain state, so a
 // rerun skips finished steps and continues. The state directory holds the demo
 // owner keypair; it is never written inside the repository.
 //
 // Usage (RPC and wallet come from ANCHOR_PROVIDER_URL / ANCHOR_WALLET exactly
 // like the benchmarks; the RPC URL is never printed):
-//   pnpm --filter @cendra/sdk demo:balance
-//   pnpm --filter @cendra/sdk demo:balance -- --cluster-offset 456
+//   pnpm --filter @cendrahq/sdk demo:balance
+//   pnpm --filter @cendrahq/sdk demo:balance -- --cluster-offset 2026
 //
 // This is a demonstration tool, not production code.
 
@@ -53,7 +53,7 @@ import {
 
 // ---------------------------------------------------------------- constants
 
-const NETWORK = "devnet";
+const NETWORK = "mainnet";
 const TOKEN_PROGRAM_ID = new PublicKey(
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
 );
@@ -67,7 +67,7 @@ const BPF_LOADER_UPGRADEABLE_ID = new PublicKey(
   "BPFLoaderUpgradeab1e11111111111111111111111",
 );
 const MINT_SIZE = 82;
-const TEST_USDC_NAME = "CENDRA-DEVNET-TEST-USDC (6 decimals, deployer-minted)";
+const TEST_USDC_NAME = "CENDRA-TEST-USDC (6 decimals, deployer-minted)";
 
 /** Circuits this demo needs, with the comp-def initializer of each. */
 const COMP_DEFS: ReadonlyArray<[string, string]> = [
@@ -235,7 +235,7 @@ interface DemoState {
 function stateDir(): string {
   return (
     process.env["CENDRA_DEMO_DIR"] ??
-    path.join(os.homedir(), ".walnut-demo", NETWORK)
+    path.join(os.homedir(), ".cendra-demo", NETWORK)
   );
 }
 
@@ -304,7 +304,7 @@ function sol(lamports: bigint | number): string {
 }
 
 function explorer(signature: string): string {
-  return `https://explorer.solana.com/tx/${signature}?cluster=devnet`;
+  return `https://explorer.solana.com/tx/${signature}`;
 }
 
 function expectEq(label: string, actual: bigint, expected: bigint): void {
@@ -1338,7 +1338,7 @@ class Demo {
   ): void {
     const rows = Object.values(this.state.steps);
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Cendra devnet balance demo ===");
+    log("\n=== Cendra mainnet balance demo ===");
     log(`program        ${this.programId.toBase58()}`);
     log(`market         ${this.market.toBase58()}`);
     log(`test USDC mint ${market.usdcMint.toBase58()}  (${TEST_USDC_NAME})`);
@@ -1371,7 +1371,7 @@ class Demo {
   ): string {
     const dir = path.join(this.ctx.repoRoot, "artifacts");
     fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, "devnet-balance-demo.json");
+    const file = path.join(dir, "mainnet-balance-demo.json");
     const artifact = {
       network: NETWORK,
       generatedAt: new Date().toISOString(),
@@ -1411,7 +1411,7 @@ async function main(): Promise<void> {
   const demo = new Demo(ctx);
 
   log(
-    `Cendra devnet balance demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra mainnet balance demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   if (demo.state.deployerStartLamports === undefined) {

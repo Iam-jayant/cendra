@@ -1,23 +1,23 @@
 // Task 6.5: real Pyth price update, decoded and validated.
 //
 // Reads the REAL, current SOL/USD and USDC/USD `PriceUpdateV2` accounts that
-// Pyth's push oracle keeps on devnet (shard 0 sponsored feeds, owned by the
+// Pyth's push oracle keeps on mainnet (shard 0 sponsored feeds, owned by the
 // Pyth receiver program), parses them with the SDK parser, and runs the
 // TypeScript mirror of the Rust `validate_price` with the launch parameters.
 // It prints the conservative normalized prices: SOL collateral low
 // (price - confidence, floor) and USDC debt high (price + confidence, ceil).
-// This needs only a keyless public devnet RPC.
+// This needs only a keyless public mainnet RPC.
 //
 // Optional: if HERMES_API_KEY is set, it also fetches a signed update from
 // Hermes (which now requires a Pyth API key), decodes the accumulator payload,
-// and validates that too. Posting an update to devnet needs the Pyth receiver
+// and validates that too. Posting an update to mainnet needs the Pyth receiver
 // SDK (@pythnetwork/pyth-solana-receiver, a new dependency that is not approved
 // yet); see docs/ORACLE_CHECKPOINT.md.
 //
 // Usage:
-//   pnpm --filter @cendra/sdk demo:oracle
-// ANCHOR_PROVIDER_URL (optional) overrides the RPC (default: the public devnet
-// RPC from config/networks/devnet.json). It is never printed; api-keys are
+//   pnpm --filter @cendrahq/sdk demo:oracle
+// ANCHOR_PROVIDER_URL (optional) overrides the RPC (default: the public mainnet
+// RPC from config/networks/mainnet.json). It is never printed; api-keys are
 // redacted from all output.
 import { Connection, PublicKey } from "@solana/web3.js";
 import {
@@ -36,7 +36,7 @@ import {
 } from "../src/oracle.ts";
 
 const HERMES = process.env.HERMES_URL ?? "https://hermes.pyth.network";
-const DEFAULT_RPC = "https://api.devnet.solana.com";
+const DEFAULT_RPC = "https://api.mainnet-beta.solana.com";
 /** Pyth push-oracle program: owns the PDA that points a feed at its update. */
 const PUSH_ORACLE_PROGRAM_ID = new PublicKey(
   "pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT",
@@ -89,7 +89,7 @@ async function readOnChain(
   if (!info) throw new Error(`no account at ${address.toBase58()}`);
   const parsed = parsePriceUpdateV2(info.data);
   return {
-    source: `devnet account ${address.toBase58()} (verification ${parsed.verificationLevel})`,
+    source: `mainnet account ${address.toBase58()} (verification ${parsed.verificationLevel})`,
     owner: info.owner,
     message: parsed,
   };
@@ -132,7 +132,7 @@ function report(
   const view = toPriceView(parsePriceUpdateV2(account), observed.owner);
   const strict = validatePrice(view, feedId, LAUNCH_ORACLE_PARAMS, now, use);
   // Age-neutral run: evaluates every other rule as of the publish time, so a
-  // stale-but-real devnet print still proves owner, feed, confidence, exponent,
+  // stale-but-real mainnet print still proves owner, feed, confidence, exponent,
   // normalization, and deviation behave on real data.
   const neutral = validatePrice(
     view,
@@ -175,7 +175,7 @@ async function main(): Promise<void> {
     blockTime === null
       ? BigInt(Math.floor(Date.now() / 1000))
       : BigInt(blockTime);
-  log(`Devnet slot ${slot}, cluster time ${now}`);
+  log(`Mainnet slot ${slot}, cluster time ${now}`);
 
   let allPass = true;
   for (const { name, use } of CASES) {

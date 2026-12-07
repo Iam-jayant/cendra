@@ -1,12 +1,12 @@
 // Configuration, CLI/env resolution, and runtime context for the Task 2.6
 // benchmark harness.
 //
-// The harness runs against a configurable cluster: public devnet by default,
+// The harness runs against a configurable cluster: public mainnet by default,
 // or any RPC (including localnet) via env / flags. It reads the RPC URL and
-// wallet the same way `arcium test --cluster devnet` does -- from the Anchor
+// wallet the same way `arcium test --cluster mainnet` does -- from the Anchor
 // provider environment (ANCHOR_PROVIDER_URL, ANCHOR_WALLET) -- and the Arcium
 // cluster offset from the environment or Arcium.toml. No private endpoint or
-// key is ever hard-coded; the only built-in default is the FREE public devnet
+// key is ever hard-coded; the only built-in default is the FREE public mainnet
 // RPC and the standard Solana CLI keypair path.
 
 import * as anchor from "../src/anchor-shim.ts";
@@ -24,8 +24,8 @@ import { fileURLToPath } from "node:url";
 import type { BenchKind, BenchOp } from "./types.ts";
 import { loadCendraIdl, makeProgram, type BenchMethods } from "./program.ts";
 
-/** Free, keyless public devnet RPC. Used only when no RPC is configured. */
-export const DEFAULT_DEVNET_RPC = "https://api.devnet.solana.com";
+/** Free, keyless public mainnet RPC. Used only when no RPC is configured. */
+export const DEFAULT_MAINNET_RPC = "https://api.mainnet-beta.solana.com";
 const COMMITMENT: Commitment = "confirmed";
 
 /** Fully resolved run options. */
@@ -182,11 +182,9 @@ function resolveClusterOffset(
     // getArciumEnv throws outside an `arcium test` context; fall through.
   }
 
-  const network = rpcUrl.includes("devnet")
-    ? "devnet"
-    : rpcUrl.includes("mainnet")
-      ? "mainnet"
-      : "localnet";
+  const network = /127\.0\.0\.1|localhost/.test(rpcUrl)
+    ? "localnet"
+    : "mainnet";
   const fromToml = clusterOffsetFromToml(
     path.join(root, "Arcium.toml"),
     network,
@@ -201,7 +199,7 @@ function loadKeypair(walletPath: string): Keypair {
   if (!fs.existsSync(resolved)) {
     throw new Error(
       `Wallet keypair not found at ${resolved}. Set ANCHOR_WALLET or ` +
-        `--wallet to a funded devnet keypair.`,
+        `--wallet to a funded mainnet keypair.`,
     );
   }
   const secret = JSON.parse(fs.readFileSync(resolved, "utf8")) as number[];
@@ -246,7 +244,7 @@ export function resolveOptions(argv: string[]): BenchOptions {
     flags,
     "rpc",
     "ANCHOR_PROVIDER_URL",
-    DEFAULT_DEVNET_RPC,
+    DEFAULT_MAINNET_RPC,
   );
   const walletPath = stringFlag(
     flags,
@@ -294,6 +292,15 @@ export function resolveOptions(argv: string[]): BenchOptions {
 export async function createContext(
   options: BenchOptions,
 ): Promise<BenchContext> {
+  // Everything built on this context can spend real SOL on a public network.
+  if (
+    !/127\.0\.0\.1|localhost/.test(options.rpcUrl) &&
+    process.env["CENDRA_MAINNET_CONFIRM"] !== "yes"
+  ) {
+    throw new Error(
+      "This runs on mainnet and spends real SOL. Set CENDRA_MAINNET_CONFIRM=yes",
+    );
+  }
   const root = repoRoot();
   const connection = new Connection(options.rpcUrl, COMMITMENT);
   const payer = loadKeypair(options.walletPath);

@@ -7,13 +7,20 @@
 #   bash scripts/diffn-liquidity.sh 25000      # mints 25,000 USDC
 #
 # Environment overrides: KP (mint authority keypair, default
-# ~/.config/solana/walnut-deployer.json), VAULT (vault token account).
+# ~/.config/solana/cendra-deployer.json), VAULT (vault token account).
 # The RPC URL comes from `solana config`; it is never printed and api-key
 # values are filtered from all output.
 set -uo pipefail
+
+# Everything below spends real SOL.
+if [ "${CENDRA_MAINNET_CONFIRM:-}" != "yes" ]; then
+  echo "STOP: this runs on mainnet and spends real SOL. Re-run with CENDRA_MAINNET_CONFIRM=yes"
+  exit 1
+fi
+export CENDRA_MAINNET_CONFIRM
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 cd "$(dirname "$0")/.."
-KP="${KP:-$HOME/.config/solana/walnut-deployer.json}"
+KP="${KP:-$HOME/.config/solana/cendra-deployer.json}"
 MINT=GHLMq3gCUHkb9sGPouXNo4Lt9QpGCmz5UMrtF7EwVDLT
 AMOUNT="${1:-10000}"
 f() { grep -v -i "api-key"; }
@@ -27,8 +34,8 @@ for tool in solana spl-token node; do
 done
 [ -f "$KP" ] || { echo "mint authority keypair not found: $KP"; exit 2; }
 
-# The market USDC vault from the public devnet profile.
-VAULT="${VAULT:-$(node -e 'console.log(JSON.parse(require("fs").readFileSync("config/networks/devnet.json","utf8")).vaults.usdc)')}"
+# The market USDC vault from the public mainnet profile.
+VAULT="${VAULT:-$(node -e 'console.log(JSON.parse(require("fs").readFileSync("config/networks/mainnet.json","utf8")).vaults.usdc)')}"
 RPC="$(solana config get | awk '/RPC URL/ {print $3}')"
 echo "test USDC mint: $MINT"
 echo "market USDC vault: $VAULT"

@@ -1,14 +1,21 @@
 #!/usr/bin/env bash
-# Cendra-Diffn: reclaim unused circuit rent, upgrade the devnet program, run the private loan demo.
-# Run from WSL:  bash scripts/diffn-devnet.sh 2>&1 | tee ~/diffn.log
+# Cendra-Diffn: reclaim unused circuit rent, upgrade the mainnet program, run the private loan demo.
+# Run from WSL:  bash scripts/diffn-mainnet.sh 2>&1 | tee ~/diffn.log
 set -uo pipefail
+
+# Everything below spends real SOL.
+if [ "${CENDRA_MAINNET_CONFIRM:-}" != "yes" ]; then
+  echo "STOP: this runs on mainnet and spends real SOL. Re-run with CENDRA_MAINNET_CONFIRM=yes"
+  exit 1
+fi
+export CENDRA_MAINNET_CONFIRM
 export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"
 export PATH="$HOME/.local/share/pnpm:$PATH"
 cd "$(dirname "$0")/.."
 
 ID=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea
-KP="${KP:-$HOME/.config/solana/walnut-deployer.json}"
-BUF="$HOME/.config/solana/walnut-buffer.json"
+KP="${KP:-$HOME/.config/solana/cendra-deployer.json}"
+BUF="$HOME/.config/solana/cendra-buffer.json"
 RPC="$(solana config get | awk '/RPC URL/ {print $3}')"
 BAND_OFFSET=1361508387   # comp-def offset of the unused update_utilization_band circuit
 f() { grep -v -i "api-key"; }
@@ -29,7 +36,7 @@ if solana account "$(node -e '
     sleep 90
     arcium close-computation-definition-buffers -o $BAND_OFFSET -p $ID -i 0 -k "$KP" --rpc-url "$RPC" 2>&1 | f
   fi
-  arcium close-computation-definition -o $BAND_OFFSET -p $ID -c 456 -k "$KP" --rpc-url "$RPC" 2>&1 | f
+  arcium close-computation-definition -o $BAND_OFFSET -p $ID -c 2026 -k "$KP" --rpc-url "$RPC" 2>&1 | f
 else
   echo "raw circuit account already gone, skipping"
 fi
@@ -63,7 +70,7 @@ echo "balance after upgrade: $(solana balance)"
 echo "== 3. private loan demo =="
 export ANCHOR_PROVIDER_URL="$RPC"
 export ANCHOR_WALLET="$KP"
-export CENDRA_BENCH_CLUSTER_OFFSET=456
-pnpm --filter @cendra/sdk demo:loan 2>&1 | f
+export CENDRA_BENCH_CLUSTER_OFFSET=2026
+pnpm --filter @cendrahq/sdk demo:loan 2>&1 | f
 echo "demo exit: ${PIPESTATUS[0]}"
 echo "final balance: $(solana balance)"

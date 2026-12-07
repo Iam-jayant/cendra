@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Cendra-Lend: one resumable devnet deployment (cendra-lend task 6.1).
+# Cendra-Lend: one resumable mainnet deployment (cendra-lend task 6.1).
 #
-# Run from WSL:  bash scripts/lend-devnet.sh 2>&1 | tee ~/lend.log
+# Run from WSL:  bash scripts/lend-mainnet.sh 2>&1 | tee ~/lend.log
 #
 # Steps (each checks on-chain state first and skips when done):
 #   1. build program and circuits (pnpm run build)
@@ -17,7 +17,7 @@
 # stop (low balance, RPC error); finished steps are skipped.
 #
 # Flags (environment variables):
-#   KP=<path>               deployer keypair (default ~/.config/solana/walnut-deployer.json)
+#   KP=<path>               deployer keypair (default ~/.config/solana/cendra-deployer.json)
 #   REBUILD=1               rebuild even when the state file says the build is done
 #   RECLAIM_POSITION_OP=1   after a verified upgrade, also reclaim the position_op comp def.
 #                           Default off: the CURRENT web app still queues position_op.
@@ -25,21 +25,28 @@
 #
 # The script never prints the RPC URL, keys or api-key values.
 set -uo pipefail
+
+# Everything below spends real SOL.
+if [ "${CENDRA_MAINNET_CONFIRM:-}" != "yes" ]; then
+  echo "STOP: this runs on mainnet and spends real SOL. Re-run with CENDRA_MAINNET_CONFIRM=yes"
+  exit 1
+fi
+export CENDRA_MAINNET_CONFIRM
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 export PATH="$HOME/.local/share/pnpm:$PATH"
 cd "$(dirname "$0")/.."
 
 ID=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea
-CLUSTER=456
-KP="${KP:-$HOME/.config/solana/walnut-deployer.json}"
-BUF="$HOME/.config/solana/walnut-buffer.json"
+CLUSTER=2026
+KP="${KP:-$HOME/.config/solana/cendra-deployer.json}"
+BUF="$HOME/.config/solana/cendra-buffer.json"
 SO=target/deploy/cendra.so
 STATE=artifacts/lend-deploy-state.json
 DUMP=artifacts/.lend-dump.so
 RPC="$(solana config get | awk '/RPC URL/ {print $3}')"
 RESERVE=1000000000          # 1 SOL kept free before any spending step
 FEE_ONLY=50000000           # 0.05 SOL, enough for reclaim transaction fees
-LAMPORTS_PER_BYTE=6960      # 6.96e-6 SOL per byte (rent-exempt, 2 years)
+LAMPORTS_PER_BYTE=5080      # rent-exempt lamports per byte
 # Comp defs reclaimed before any upload (position_op is handled by step 6).
 RECLAIM_NAMES=(add_together init_position apply_position_delta liquidation_receipts oversized_output rotate_viewing_key)
 NEW_CIRCUITS=(lend_op disclose_position rotate_position_key pool_op position_private liquidate_pool pool_band)
@@ -70,7 +77,7 @@ state_set() { # step status note
   node -e '
     const fs = require("fs");
     const [file, step, status, note, id] = process.argv.slice(1);
-    let s = { version: 1, programId: id, cluster: 456, steps: {} };
+    let s = { version: 1, programId: id, cluster: 2026, steps: {} };
     try { s = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
     s.steps = s.steps || {};
     s.steps[step] = { status, at: new Date().toISOString(), note };
@@ -176,6 +183,9 @@ helper() {
 }
 
 # ---- preflight --------------------------------------------------------------
+MAINNET_GENESIS=5eykt4UsFv8P8NJdTREpY1vzqKqZVKvdpKuc147dw2N8
+[ "$(solana genesis-hash)" = "$MAINNET_GENESIS" ] || { echo "STOP: the Solana CLI RPC is not mainnet"; exit 1; }
+solana program show "$ID" > /dev/null 2>&1 || { echo "STOP: $ID is not deployed. This script upgrades an existing program."; exit 1; }
 [ -f "$KP" ] || { echo "STOP: deployer keypair not found at $KP (set KP=...)"; exit 1; }
 if [ "$(solana address)" != "$(solana address -k "$KP")" ]; then
   echo "STOP: the Solana CLI default keypair is not the deployer keypair. Run: solana config set -k $KP"

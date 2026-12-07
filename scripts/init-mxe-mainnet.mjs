@@ -11,14 +11,19 @@ import { readFileSync } from "fs";
 import { homedir } from "os";
 
 async function main() {
+  if (process.env.CENDRA_MAINNET_CONFIRM !== "yes") {
+    throw new Error(
+      "This runs on mainnet and spends real SOL. Set CENDRA_MAINNET_CONFIRM=yes",
+    );
+  }
   const programId = new PublicKey(
     "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
   );
-  const clusterOffset = 456;
+  const clusterOffset = 2026;
   const rpcUrl =
     process.env.RPC_URL ??
     process.env.ANCHOR_PROVIDER_URL ??
-    "https://api.devnet.solana.com";
+    "https://api.mainnet-beta.solana.com";
 
   console.log("Initializing MXE for program", programId.toBase58());
   console.log("Cluster offset:", clusterOffset);
@@ -29,7 +34,7 @@ async function main() {
     Uint8Array.from(
       JSON.parse(
         readFileSync(
-          homedir() + "/.config/solana/walnut-deployer.json",
+          homedir() + "/.config/solana/cendra-deployer.json",
           "utf-8",
         ),
       ),

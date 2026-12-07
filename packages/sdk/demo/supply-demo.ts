@@ -1,27 +1,27 @@
-// Task 8.5: devnet USDC supply demo.
+// Task 8.5: mainnet USDC supply demo.
 //
-// Runs the supply path against REAL Arcium devnet MPC on the existing devnet
+// Runs the supply path against REAL Arcium mainnet MPC on the existing mainnet
 // Market and test-USDC mint:
 //   shield test USDC -> refresh the utilization band (supply is new risk) ->
 //   supply -> check equity neutrality (the claim stays exactly the supplied
 //   amount while no borrower exists) -> over-withdraw (resolves Zero) ->
 //   withdraw all supply shares -> unshield and verify the USDC arrives.
 //
-// INTEREST HONESTY: devnet has no borrowers until Task 9, so real interest is
+// INTEREST HONESTY: mainnet has no borrowers until Task 9, so real interest is
 // zero and this demo does NOT fake any. Nonzero accrual is demonstrated by the
 // Rust and TypeScript model tests (programs/cendra/src/math/supply/tests.rs,
-// packages/reference-model/test/supply.test.ts) and will be shown on devnet
+// packages/reference-model/test/supply.test.ts) and will be shown on mainnet
 // by the Task 9 demo once borrowing exists.
 //
 // It is idempotent and resumable: progress is persisted under a state
-// directory OUTSIDE the repository (default ~/.walnut-demo/devnet, override
+// directory OUTSIDE the repository (default ~/.cendra-demo/mainnet, override
 // with CENDRA_DEMO_DIR) in `supply-state.json`; the market, test USDC mint,
 // and demo owner of the balance demo (`state.json`) are reused when present.
 // Every step also re-checks on-chain state, so a rerun skips finished steps.
 //
 // Usage (RPC and wallet come from ANCHOR_PROVIDER_URL / ANCHOR_WALLET exactly
 // like the benchmarks; the RPC URL is never printed):
-//   pnpm --filter @cendra/sdk demo:supply
+//   pnpm --filter @cendrahq/sdk demo:supply
 //
 // This is a demonstration tool, not production code.
 import * as anchor from "@anchor-lang/core";
@@ -59,7 +59,7 @@ import {
 
 // ---------------------------------------------------------------- constants
 
-const NETWORK = "devnet";
+const NETWORK = "mainnet";
 const TOKEN_PROGRAM_ID = new PublicKey(
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
 );
@@ -73,7 +73,7 @@ const BPF_LOADER_UPGRADEABLE_ID = new PublicKey(
   "BPFLoaderUpgradeab1e11111111111111111111111",
 );
 const MINT_SIZE = 82;
-const TEST_USDC_NAME = "CENDRA-DEVNET-TEST-USDC (6 decimals, deployer-minted)";
+const TEST_USDC_NAME = "CENDRA-TEST-USDC (6 decimals, deployer-minted)";
 
 /** Circuits this demo needs, with the comp-def initializer of each. */
 const COMP_DEFS: ReadonlyArray<[string, string]> = [
@@ -91,7 +91,7 @@ const USDC_SUPPLY = 1_500_000n;
 const OWNER_FUND_LAMPORTS = 500_000_000;
 const OWNER_LOW_LAMPORTS = 120_000_000;
 const OWNER_TOPUP_TO_LAMPORTS = 300_000_000;
-// Supply is heavier than shield (devnet measured 340-360k for shield).
+// Supply is heavier than shield (a test cluster measured 340-360k for shield).
 const COMPUTE_UNIT_LIMIT = 800_000;
 const INTENT_TIMEOUT_MS = 240_000;
 const STATE_FILE = "supply-state.json";
@@ -249,7 +249,7 @@ interface DemoState {
 function stateDir(): string {
   return (
     process.env["CENDRA_DEMO_DIR"] ??
-    path.join(os.homedir(), ".walnut-demo", NETWORK)
+    path.join(os.homedir(), ".cendra-demo", NETWORK)
   );
 }
 
@@ -327,7 +327,7 @@ function sol(lamports: bigint | number): string {
 }
 
 function explorer(signature: string): string {
-  return `https://explorer.solana.com/tx/${signature}?cluster=devnet`;
+  return `https://explorer.solana.com/tx/${signature}`;
 }
 
 function expectEq(label: string, actual: bigint, expected: bigint): void {
@@ -1509,7 +1509,7 @@ class Demo {
   ): void {
     const rows = Object.values(this.state.steps);
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Cendra devnet supply demo ===");
+    log("\n=== Cendra mainnet supply demo ===");
     log(`program        ${this.programId.toBase58()}`);
     log(`market         ${this.market.toBase58()}`);
     log(`test USDC mint ${market.usdcMint.toBase58()}  (${TEST_USDC_NAME})`);
@@ -1542,7 +1542,7 @@ class Demo {
   ): string {
     const dir = path.join(this.ctx.repoRoot, "artifacts");
     fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, "devnet-supply-demo.json");
+    const file = path.join(dir, "mainnet-supply-demo.json");
     const artifact = {
       network: NETWORK,
       generatedAt: new Date().toISOString(),
@@ -1559,7 +1559,7 @@ class Demo {
         sharesMinted: this.state.minted ?? "0",
       },
       interest:
-        "none: devnet has no borrowers before Task 9; the claim equals the supplied amount",
+        "none: mainnet has no borrowers before Task 9; the claim equals the supplied amount",
       steps: Object.values(this.state.steps).map((s) => ({
         ...s,
         explorer: s.signatures.map(explorer),
@@ -1583,7 +1583,7 @@ async function main(): Promise<void> {
   const demo = new Demo(ctx);
 
   log(
-    `Cendra devnet supply demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra mainnet supply demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   if (demo.state.deployerStartLamports === undefined) {

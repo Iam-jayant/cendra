@@ -3,7 +3,7 @@
 // `arcium deploy` creates and initializes the MXE account, but the computation
 // definitions the benchmarks exercise (add_together, init_position, and
 // apply_position_delta) still have to be registered and their circuits uploaded
-// once per deployment. On a shared devnet deployment it is cleaner to do that
+// once per deployment. On a shared mainnet deployment it is cleaner to do that
 // here, once, and then run the benchmarks with --no-init-compdefs rather than
 // letting every benchmark process re-check the definitions.
 //
@@ -12,9 +12,9 @@
 // exactly the definitions the benchmarked ops need and is fully idempotent:
 // already-provisioned definitions are reported as "exists" and left untouched.
 //
-// Usage (devnet is the default RPC + Arcium.toml [clusters.devnet] offset 456):
-//   pnpm --filter @cendra/sdk bench:init-devnet
-//   pnpm --filter @cendra/sdk bench:init-devnet -- --rpc http://127.0.0.1:8899 --cluster-offset 0
+// Usage (mainnet is the default RPC + Arcium.toml [clusters.mainnet] offset 2026):
+//   pnpm --filter @cendrahq/sdk bench:init
+//   pnpm --filter @cendrahq/sdk bench:init -- --rpc http://127.0.0.1:8899 --cluster-offset 0
 //
 // Building the context fetches the MXE x25519 public key (with retries), so a
 // successful run also confirms the MXE keygen has finalized on the cluster.

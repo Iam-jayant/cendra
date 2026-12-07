@@ -11,17 +11,8 @@ localnet_timeout_secs = 60
 # Written by the init template; ignored by the CLI.
 backends = ["Cerberus"]
 
-# Cluster offsets for non-localnet testing (`arcium test --cluster devnet`).
-# RPC URLs and wallets are configured in Anchor.toml [provider].
-# Offsets are recorded per network in config/networks/ once selected.
-#
-# Devnet uses the shared Arcium devnet cluster (offset 456). Clients, tests, and
-# the benchmark harness derive cluster PDAs from this offset; the MXE and comp
-# def PDAs derive from the program id, not the offset.
-[clusters.devnet]
-offset = 456
-
-# Mainnet uses the shared Arcium mainnet cluster (offset 2026). Kept commented
-# until mainnet deployment (Task 17/18) so it cannot affect devnet or CI.
-# [clusters.mainnet]
-# offset = 2026
+# Cluster offset for the public network. RPC URL and wallet are configured in
+# Anchor.toml [provider] or on the command line. Clients derive cluster PDAs from
+# this offset; the MXE and comp def PDAs derive from the program id.
+[clusters.mainnet]
+offset = 2026

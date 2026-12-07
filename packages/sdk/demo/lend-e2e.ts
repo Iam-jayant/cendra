@@ -1,10 +1,10 @@
-// cendra-lend task 6.2: devnet end-to-end lending demo.
+// cendra-lend task 6.2: mainnet end-to-end lending demo.
 //
-// Run it AFTER the deployer ran `bash scripts/lend-devnet.sh` (one program
+// Run it AFTER the deployer ran `bash scripts/lend-mainnet.sh` (one program
 // upgrade, `init_lending_pool`, and the `lend_op`, `disclose_position` and
 // `rotate_position_key` circuits registered):
 //
-//   pnpm --filter @cendra/sdk demo:lend
+//   pnpm --filter @cendrahq/sdk demo:lend
 //
 // Steps (each one compares decrypted or public values with the expected
 // values and fails with a message that names the step):
@@ -28,11 +28,11 @@
 // used for pure maths (applyLendOp, share helpers, pool decode and index
 // projection), PDA derivation, Viewing Key and disclosure decryption.
 //
-// State lives under ~/.walnut-demo/devnet (override CENDRA_DEMO_DIR): the demo
+// State lives under ~/.cendra-demo/mainnet (override CENDRA_DEMO_DIR): the demo
 // owner (owner.json, shared with demo:balance and demo:loan) and the third
 // keypair (lend-target.json). RPC and wallet come from ANCHOR_PROVIDER_URL and
 // ANCHOR_WALLET like the other demos; the RPC URL and any api-key are never
-// printed. Output: artifacts/devnet-lend-e2e.json.
+// printed. Output: artifacts/mainnet-lend-e2e.json.
 
 import * as anchor from "@anchor-lang/core";
 import { BN } from "@anchor-lang/core";
@@ -95,7 +95,7 @@ import {
   type ViewingKeyMaterial,
 } from "../src/viewing-key.ts";
 
-const NETWORK = "devnet";
+const NETWORK = "mainnet";
 const TOKEN_PROGRAM_ID = new PublicKey(
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
 );
@@ -271,7 +271,7 @@ interface StepOutcome {
 function stateDir(): string {
   return (
     process.env["CENDRA_DEMO_DIR"] ??
-    path.join(os.homedir(), ".walnut-demo", NETWORK)
+    path.join(os.homedir(), ".cendra-demo", NETWORK)
   );
 }
 function statusName(status: Json): string {
@@ -284,7 +284,7 @@ function usdc(base: bigint): string {
   return (Number(base) / 1e6).toFixed(6);
 }
 function explorer(signature: string): string {
-  return `https://explorer.solana.com/tx/${signature}?cluster=devnet`;
+  return `https://explorer.solana.com/tx/${signature}`;
 }
 function signMessage(keypair: Keypair, message: Uint8Array): Uint8Array {
   const prefix = Buffer.from("302e020100300506032b657004220420", "hex");
@@ -1024,7 +1024,7 @@ class LendE2E {
       this.ctx.connection.getAccountInfo(this.lendingPool, "confirmed"),
     );
     if (info === null) {
-      throw new Error("LendingPool missing: run scripts/lend-devnet.sh first");
+      throw new Error("LendingPool missing: run scripts/lend-mainnet.sh first");
     }
     return decodeLendingPool(info.data);
   }
@@ -1792,7 +1792,7 @@ class LendE2E {
   writeArtifact(passed: boolean): string {
     const dir = path.join(this.ctx.repoRoot, "artifacts");
     fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, "devnet-lend-e2e.json");
+    const file = path.join(dir, "mainnet-lend-e2e.json");
     fs.writeFileSync(
       file,
       JSON.stringify(
@@ -1824,7 +1824,7 @@ class LendE2E {
 
   summary(): string {
     const pad = (s: string, n: number): string => s.padEnd(n).slice(0, n);
-    log("\n=== Cendra devnet lending end-to-end run ===");
+    log("\n=== Cendra mainnet lending end-to-end run ===");
     log(`program  ${this.programId.toBase58()}`);
     log(`pool     ${this.lendingPool.toBase58()}`);
     log("");
@@ -1846,7 +1846,7 @@ async function main(): Promise<void> {
   anchor.setProvider(ctx.provider);
   const demo = new LendE2E(ctx);
   log(
-    `Cendra devnet lending demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
+    `Cendra mainnet lending demo: program ${ctx.programId.toBase58()}, cluster offset ${ctx.clusterOffset}`,
   );
   log(`deployer ${ctx.payer.publicKey.toBase58()}`);
   await demo.setup();

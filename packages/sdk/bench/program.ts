@@ -91,7 +91,7 @@ export function loadCendraIdl(repoRoot: string): anchor.Idl {
 
 /**
  * The call that registers `circuit`'s computation definition. The default
- * build, and the program on devnet today, have one initializer per circuit
+ * build, and the program on mainnet today, have one initializer per circuit
  * (`perCircuit`). The slim mainnet build has only `init_comp_def`, which takes
  * the circuit as an enum variant. Returns undefined when the IDL has neither.
  */
