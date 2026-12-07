@@ -17,7 +17,7 @@ async function main() {
     );
   }
   const programId = new PublicKey(
-    "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
+    "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn",
   );
   const clusterOffset = 2026;
   const rpcUrl =

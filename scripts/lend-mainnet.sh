@@ -36,7 +36,7 @@ export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 export PATH="$HOME/.local/share/pnpm:$PATH"
 cd "$(dirname "$0")/.."
 
-ID=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea
+ID=AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn
 CLUSTER=2026
 KP="${KP:-$HOME/.config/solana/cendra-deployer.json}"
 BUF="$HOME/.config/solana/cendra-buffer.json"

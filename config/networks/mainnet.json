@@ -11,7 +11,7 @@
     "note": "Arcium mainnet cluster offset."
   },
   "program": {
-    "cendra": "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
+    "cendra": "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn",
     "note": "Must match declare_id! in programs/cendra/src/lib.rs."
   },
   "mints": {

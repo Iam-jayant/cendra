@@ -9,7 +9,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-cendra = "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea"
+cendra = "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn"
 
 [provider]
 cluster = "localnet"

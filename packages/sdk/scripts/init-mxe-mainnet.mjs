@@ -15,7 +15,7 @@ async function main() {
     );
   }
   console.log(
-    "Initializing MXE for program 5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea...",
+    "Initializing MXE for program AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn...",
   );
   console.log("Cluster offset: 2026");
 
@@ -38,7 +38,7 @@ async function main() {
 
   const arciumProgram = getArciumProgram(provider);
   const programId = new PublicKey(
-    "5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea",
+    "AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn",
   );
   const clusterOffset = 2026;
 

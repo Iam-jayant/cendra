@@ -13,7 +13,7 @@ export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"
 export PATH="$HOME/.local/share/pnpm:$PATH"
 cd "$(dirname "$0")/.."
 
-ID=5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea
+ID=AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn
 KP="${KP:-$HOME/.config/solana/cendra-deployer.json}"
 BUF="$HOME/.config/solana/cendra-buffer.json"
 RPC="$(solana config get | awk '/RPC URL/ {print $3}')"

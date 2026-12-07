@@ -157,7 +157,7 @@ const COMP_DEF_OFFSET_POOL_BAND: u32 = comp_def_offset("pool_band");
 /// PDA seed for the Task 2.2 `SpikePosition` account: one per owner.
 const POSITION_SEED: &[u8] = b"spike_position";
 
-declare_id!("5EunnixqNofjZDMwZudttJCKq675d99dwjqR8jTcjea");
+declare_id!("AWEGaPVJwaCkrzraWNxGQDtH2k6NdUYL8xJDBAkLakUn");
 
 /// Where Arx nodes read a circuit's bytes. By default `None`: the bytes are
 /// uploaded to on-chain accounts. With `offchain-circuits` the computation
